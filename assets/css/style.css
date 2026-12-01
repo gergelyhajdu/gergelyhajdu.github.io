@@ -142,6 +142,16 @@ img {
   border-color: var(--blue);
 }
 
+/* Etnoxia navigation item */
+.nav a.etnoxia-nav {
+  color: #dc2626;
+}
+
+.nav a.etnoxia-nav:hover {
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
 .header-actions {
   display: flex;
   gap: 10px;
