@@ -38,7 +38,7 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://gergelyhajdu.hu/hu/projects.html</ns0:loc>
-    <ns0:lastmod>2026-11-14</ns0:lastmod>
+    <ns0:lastmod>2026-12-14</ns0:lastmod>
     <ns0:changefreq>monthly</ns0:changefreq>
     <ns0:priority>0.8</ns0:priority>
     <html:link rel="alternate" hreflang="hu" href="https://gergelyhajdu.hu/hu/projects.html" />
@@ -47,7 +47,7 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://gergelyhajdu.hu/en/projects.html</ns0:loc>
-    <ns0:lastmod>2026-11-14</ns0:lastmod>
+    <ns0:lastmod>2026-12-14</ns0:lastmod>
     <ns0:changefreq>monthly</ns0:changefreq>
     <ns0:priority>0.8</ns0:priority>
     <html:link rel="alternate" hreflang="hu" href="https://gergelyhajdu.hu/hu/projects.html" />
@@ -124,6 +124,24 @@
     <ns0:priority>0.8</ns0:priority>
     <html:link rel="alternate" hreflang="hu" href="https://gergelyhajdu.hu/hu/etnoxia-network-lab.html" />
     <html:link rel="alternate" hreflang="en" href="https://gergelyhajdu.hu/en/etnoxia-network-lab.html" />
+    <html:link rel="alternate" hreflang="x-default" href="https://gergelyhajdu.hu/" />
+  </ns0:url>
+  <ns0:url>
+    <ns0:loc>https://gergelyhajdu.hu/hu/gdportal.html</ns0:loc>
+    <ns0:lastmod>2026-12-14</ns0:lastmod>
+    <ns0:changefreq>monthly</ns0:changefreq>
+    <ns0:priority>0.8</ns0:priority>
+    <html:link rel="alternate" hreflang="hu" href="https://gergelyhajdu.hu/hu/gdportal.html" />
+    <html:link rel="alternate" hreflang="en" href="https://gergelyhajdu.hu/en/gdportal.html" />
+    <html:link rel="alternate" hreflang="x-default" href="https://gergelyhajdu.hu/" />
+  </ns0:url>
+  <ns0:url>
+    <ns0:loc>https://gergelyhajdu.hu/en/gdportal.html</ns0:loc>
+    <ns0:lastmod>2026-12-14</ns0:lastmod>
+    <ns0:changefreq>monthly</ns0:changefreq>
+    <ns0:priority>0.8</ns0:priority>
+    <html:link rel="alternate" hreflang="hu" href="https://gergelyhajdu.hu/hu/gdportal.html" />
+    <html:link rel="alternate" hreflang="en" href="https://gergelyhajdu.hu/en/gdportal.html" />
     <html:link rel="alternate" hreflang="x-default" href="https://gergelyhajdu.hu/" />
   </ns0:url>
 </ns0:urlset>

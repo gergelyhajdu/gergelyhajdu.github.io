@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0b63f3" name="theme-color" />
+    <meta
+      content="GDPortal: a self-developed PHP portal engine and website. Development began in 2005–2007; the featured v3.0 dates from 2010–2013."
+      name="description"
+    />
+    <link href="../favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="../favicon.ico" rel="icon" sizes="any" />
+    <link href="../favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="../favicon-192.png" rel="icon" sizes="192x192" type="image/png" />
+    <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+    <link href="../assets/css/project-documentation.css" rel="stylesheet" />
+    <title>GDPortal v3.0 | Gergely Hajdu</title>
+    <meta content="GDPortal v3.0 | Gergely Hajdu" property="og:title" />
+    <meta
+      content="A self-developed portal engine and website. Beginnings: 2005–2007; v3.0: 2010–2013."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://gergelyhajdu.hu/en/gdportal.html" property="og:url" />
+    <meta content="https://gergelyhajdu.hu/assets/img/gdportal/gdportal-hero.webp" property="og:image" />
+    <meta content="Gergely Hajdu" property="og:site_name" />
+    <meta content="en_US" property="og:locale" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="GDPortal v3.0 home page" property="og:image:alt" />
+    <meta content="hu_HU" property="og:locale:alternate" />
+    <meta content="GDPortal v3.0 home page" name="twitter:image:alt" />
+    <meta content="https://gergelyhajdu.hu/assets/img/gdportal/gdportal-hero.webp" name="twitter:image" />
+    <meta
+      content="A self-developed portal engine and website. Beginnings: 2005–2007; v3.0: 2010–2013."
+      name="twitter:description"
+    />
+    <meta content="GDPortal v3.0 | Gergely Hajdu" name="twitter:title" />
+    <link href="https://gergelyhajdu.hu/en/gdportal.html" rel="canonical" />
+    <link href="https://gergelyhajdu.hu/" hreflang="x-default" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/en/gdportal.html" hreflang="en" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/hu/gdportal.html" hreflang="hu" rel="alternate" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"> GH </span>
+          <span>
+            <span class="brand-name"> GERGELY HAJDU </span>
+            <span class="brand-sub"> Oracle DWH Developer | SQL &amp; ETL/ELT </span>
+          </span>
+        </a>
+        <nav class="nav" data-nav="">
+          <a class="" href="index.html"> Home </a>
+          <a class="" href="about.html"> About </a>
+          <a class="active" href="projects.html"> Projects </a>
+          <a class="" href="learning.html"> Learning </a>
+          <a class="" href="notes.html"> Notes </a>
+          <a class="" href="contact.html"> Contact </a>
+        </nav>
+        <div class="header-actions">
+          <a class="lang-link" href="../hu/gdportal.html"> HU </a>
+          <button aria-expanded="false" aria-label="Menu" class="menu-btn" data-menu="" type="button">☰</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <div class="eyebrow">Project showcase</div>
+            <h1>GDPortal <span class="accent">v3.0</span></h1>
+            <p>
+              GDPortal was a hobby project I developed over several years, writing its PHP-based portal engine from
+              scratch. Originally intended to organize tutorials, the site gradually expanded to include content
+              management, community services and administration interfaces. The featured version 3.0 dates
+              from around 2010–2013.
+            </p>
+          </div>
+          <div class="page-hero-art">
+            <img
+              alt="GDPortal v3.0 home page"
+              decoding="async"
+              height="576"
+              src="../assets/img/gdportal/gdportal-hero.webp"
+              width="768"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="documentation-section">
+        <div class="container">
+          <div class="documentation-flow">
+            <section class="doc-chapter doc-toc" id="table-of-contents">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · NAVIGATION</div>
+                <h2>Table of contents</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>Use the table of contents below to jump to the main parts of the project page.</p>
+                <div class="doc-toc-grid">
+                  <a class="doc-toc-link" href="#chapter-1"><span>1.</span> Introduction</a>
+                  <a class="doc-toc-link" href="#chapter-2"><span>2.</span> Project overview</a>
+                  <a class="doc-toc-link" href="#chapter-3"><span>3.</span> Main features and capabilities</a>
+                  <a class="doc-toc-link" href="#chapter-4"><span>4.</span> Screenshots and video reference</a>
+                  <a class="doc-toc-link" href="#chapter-5"><span>5.</span> Development experience</a>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-1">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 1</div>
+                <h2>1. Introduction</h2>
+              </header>
+              <article class="card documentation-card">
+                <p class="doc-lead">
+                  During my vocational training as a multimedia developer from 2005 to 2007, I became increasingly
+                  interested in web development. It was during this period that I began developing the first version of
+                  GDPortal (v1.0).
+                </p>
+                <p>
+                  The system evolved over several years using PHP and MySQL, with hand-written source code rather than a
+                  ready-made framework, well before the era of generative AI. Alongside the server-side functionality, I
+                  worked on the user interface, data handling and the integration of new services.
+                </p>
+                <p>
+                  The site is no longer online, but its functionality is documented in a
+                  <a class="doc-link" href="#video-reference">public YouTube demo</a> and the project’s preserved
+                  <a class="doc-link" href="#screenshots">screenshots</a>. These provide an overview of content
+                  management, user interactions, editing workflows and administrative tasks.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-2">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 2</div>
+                <h2>2. Project overview</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>2.1 Short summary</h3>
+                <p>
+                  The aim was to create a web platform that would not only publish IT-related content but also allow
+                  visitors to participate. Public, authenticated user and administrative features were brought together
+                  within a single system.
+                </p>
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Aspect</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Project name</td>
+                      <td>GDPortal v3.0</td>
+                    </tr>
+                    <tr>
+                      <td>Development began (v1.0)</td>
+                      <td>2005–2007</td>
+                    </tr>
+                    <tr>
+                      <td>Period of the featured v3.0</td>
+                      <td>Approximately 2010–2013</td>
+                    </tr>
+                    <tr>
+                      <td>Project type</td>
+                      <td>Custom-built portal engine and content publishing website</td>
+                    </tr>
+                    <tr>
+                      <td>My role</td>
+                      <td>Project initiator, designer and developer</td>
+                    </tr>
+                    <tr>
+                      <td>Technologies</td>
+                      <td>PHP, MySQL, HTML, CSS, JavaScript, XML</td>
+                    </tr>
+                    <tr>
+                      <td>Status</td>
+                      <td>No longer online; a demo video and screenshots have been preserved.</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <h3>2.2 Growth and visitor traffic</h3>
+                <p>
+                  Initially focused on tutorials and IT-related articles, the site gradually expanded to cover more
+                  topics and services. Over the years, the portal reached hundreds of visits per day. Its built-in
+                  statistics module recorded 6,640 visits and 6,464 unique visitors in January 2013, with a daily peak
+                  of 478 visits. These historical figures come from the portal’s own measurement system, which also
+                  included bot filtering.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-3">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 3</div>
+                <h2>3. Main features and capabilities</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>3.1 Content and portal features</h3>
+                <p>
+                  The following features supported the organization and publication of content:
+                </p>
+                <ul>
+                  <li>Thematic home page and category-based content organization.</li>
+                  <li>Article lists, software reviews and descriptive content with sorting options.</li>
+                  <li>Article creation, editing and review by administrators.</li>
+                  <li>Poll management and related content modules.</li>
+                </ul>
+
+                <h3>3.2 User and community-facing elements</h3>
+                <p>
+                  The portal offered registered users a range of personal and community features, and a further service was also developed:
+                </p>
+                <ul>
+                  <li>Registration, login, user profiles and account-related operations.</li>
+                  <li>Private messages, notes, favorites and custom lists.</li>
+                  <li>Image gallery and additional user-facing service modules.</li>
+                  <li>A dating module developed as a separate service, but never launched before the site was discontinued.</li>
+                </ul>
+
+                <h3>3.3 Administration and operational support</h3>
+                <p>
+                  Dedicated administrative features supported site operations and content management:
+                </p>
+                <ul>
+                  <li>Newsletter composition and sending from an admin interface.</li>
+                  <li>User and content moderation capabilities.</li>
+                  <li>Site statistics and traffic monitoring.</li>
+                  <li>Form validation and basic protective steps for user-facing actions.</li>
+                </ul>
+                <div class="doc-callout">
+                  <strong>Overall picture</strong>
+                  Public content, user services and administrative operations worked together within
+                  the same portal.
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-4">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 4</div>
+                <h2>4. Screenshots and video reference</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3 id="screenshots" style="scroll-margin-top: 110px;">4.1 Screenshots</h3>
+                <p>
+                  The gallery contains six preserved screenshots: the home page, visitor statistics, a content listing,
+                  the registration form, the article editor and the newsletter editor. The images can be browsed and
+                  enlarged.
+                </p>
+                <div aria-label="GDPortal image gallery" class="project-history-gallery" data-project-gallery="">
+                  <div class="project-gallery-toolbar">
+                    <div>
+                      <strong data-project-toolbar-title="">1. Home page and thematic entry view</strong>
+                      <span data-project-toolbar-description="">The portal home page with categories and highlighted content.</span>
+                    </div>
+                    <div aria-live="polite" class="project-gallery-counter">
+                      <span data-project-current="">1</span> / <span data-project-total="">6</span>
+                    </div>
+                  </div>
+                  <div class="project-gallery-stage">
+                    <button aria-label="Previous image" class="project-gallery-nav project-gallery-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-gallery-viewport">
+                      <div class="project-gallery-track" data-project-track="">
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The portal home page with categories, highlighted items and a multi-module layout."
+                          data-project-slide="0"
+                          data-project-title="Home page and thematic entry view"
+                        >
+                          <button
+                            aria-label="Open home page and thematic entry view in large size"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal home page"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-home.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The built-in statistics page displayed visits, unique visitors and page-load figures."
+                          data-project-slide="1"
+                          data-project-title="Statistics and traffic data"
+                        >
+                          <button
+                            aria-label="Open statistics and traffic data in large size"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal statistics"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-statistics.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The software review page presented sortable content lists and richer article previews."
+                          data-project-slide="2"
+                          data-project-title="Content listing and software reviews"
+                        >
+                          <button
+                            aria-label="Open content listing and software reviews in large size"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal software review page"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-program-analysis.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The registration view contained multiple fields, validation steps and a confirmation element."
+                          data-project-slide="3"
+                          data-project-title="Registration and form validation"
+                        >
+                          <button
+                            aria-label="Open registration and form validation in large size"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal registration"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-registration.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The article editor allowed managing title, tags, short description and full content from the admin side."
+                          data-project-slide="4"
+                          data-project-title="Article editor admin view"
+                        >
+                          <button
+                            aria-label="Open article editor admin view in large size"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal article editor"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-article-editor.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The newsletter module supported composing, testing and sending messages from a dedicated admin page."
+                          data-project-slide="5"
+                          data-project-title="Newsletter composition and sending"
+                        >
+                          <button
+                            aria-label="Open newsletter composition and sending in large size"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal newsletter admin page"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-newsletter.webp"
+                            />
+                          </button>
+                        </figure>
+                      </div>
+                    </div>
+                    <button aria-label="Next image" class="project-gallery-nav project-gallery-next" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  aria-label="Enlarged image"
+                  aria-modal="true"
+                  class="project-lightbox"
+                  data-project-lightbox=""
+                  hidden=""
+                  role="dialog"
+                >
+                  <div class="project-lightbox-backdrop" data-project-close=""></div>
+                  <div class="project-lightbox-panel" role="document">
+                    <button
+                      aria-label="Close enlarged image"
+                      class="project-lightbox-close"
+                      data-project-close=""
+                      type="button"
+                    >
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M6 6l12 12"></path>
+                        <path d="M18 6L6 18"></path>
+                      </svg>
+                    </button>
+                    <button aria-label="Previous image" class="project-lightbox-nav project-lightbox-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-media">
+                      <img alt="" data-project-lightbox-image="" decoding="async" loading="lazy" src="" />
+                    </div>
+                    <button aria-label="Next image" class="project-lightbox-nav project-lightbox-next" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-caption">
+                      <strong data-project-lightbox-title=""></strong>
+                      <span data-project-lightbox-description=""></span>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 id="video-reference" style="scroll-margin-top: 110px;">4.2 Public video reference</h3>
+                <p>
+                  The demo video, published on 14 March 2021, shows GDPortal’s user and administration interfaces in
+                  operation. The recording has no narration; chapter markers on YouTube provide direct access to
+                  individual features.
+                </p>
+                <p>
+                  The video demonstrates the following features and workflows, among others:
+                </p>
+                <ul>
+                  <li>Main menu and site map.</li>
+                  <li>Statistics.</li>
+                  <li>Article handling and comments.</li>
+                  <li>Azerty tests and image gallery.</li>
+                  <li>User login, private messages and notes.</li>
+                  <li>Dating service (unreleased module).</li>
+                  <li>Administrator views, poll editor and newsletter sending.</li>
+                </ul>
+                <div class="project-video-embed">
+                  <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/x4ik4LUV49g"
+                    title="GDPortal v3.0 – functionality demo"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-5">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 5</div>
+                <h2>5. Development experience</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  Developing GDPortal was my first real introduction to the world of web development. I particularly
+                  enjoyed creating things and seeing how building one feature on another gradually formed an
+                  increasingly complex system. Connecting the database, server-side logic, user interface and administration
+                  presented many new challenges.
+                </p>
+                <p>
+                  My first book on the subject was PHP 24 óra alatt (PHP in 24 Hours), which I picked up from my father’s
+                  bookshelf. He also worked in IT, first as a teacher and later as a system administrator, and took
+                  up programming at several points in his career. Developing the portal motivated me to study more
+                  books on PHP, MySQL and other IT topics. I could immediately put what I learned into practice.
+                </p>
+                <p>
+                  My awareness of security also developed gradually. In the first few days of working on the
+                  earliest version, I stored passwords in plain text. I soon recognized the risk and switched to
+                  MD5-based password handling, later experimenting with other approaches. These were steps in my
+                  learning process at the time; MD5 is not suitable today for secure password storage. As my
+                  knowledge grew, I paid increasing attention to protection against code injection and to separating
+                  visitor, user and administrator permissions.
+                </p>
+                <p>
+                  I used cookies to manage the login state. Each login generated a new access key, invalidated the
+                  previous one and ensured that the keys expired on the server side. I also worked on protecting the login interfaces
+                  and developed a basic CAPTCHA for registration. Article publication was supported by a locking
+                  mechanism: an administrator with editorial privileges could claim an article so that others could
+                  not edit it while it was being processed.
+                </p>
+                <p>
+                  One of my greatest rewards came from the statistics system I developed, which included filtering
+                  of known bot traffic. Seeing that the website could attract several hundred visits in a day meant
+                  a great deal to me at the time. It was rewarding to see other people using something I had spent
+                  years building.
+                </p>
+                <p>
+                  In the final phase of the portal, the dating module was already functional in my own tests, but I
+                  never launched it publicly. My focus had shifted to my 2011–2015 BSc studies in Computer Engineering,
+                  with a specialization in Software Development, and I decided to discontinue the website. Even today, I sometimes wonder how the project might have evolved had I launched and
+                  continued developing that service.
+                </p>
+                <p>
+                  I feel that the programming experience and understanding of user workflows I gained back then
+                  have stayed with me to this day, and I still draw on them in my current data-focused and
+                  AI-assisted development projects.
+                </p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand footer-brand">
+              <span class="brand-mark"> GH </span>
+              <span>
+                <span class="brand-name"> GERGELY HAJDU </span>
+                <span class="brand-sub"> Data &amp; Analytics · Oracle DWH · AI </span>
+              </span>
+            </div>
+            <p>
+              Experience, learning and personal projects in one place. My goal is to show how I work with real
+              examples across data, systems and AI-assisted environments.
+            </p>
+            <div class="social-row">
+              <a
+                aria-label="GitHub"
+                class="social-btn"
+                href="https://github.com/gergelyhajdu"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/github.svg"
+                  width="24"
+                />
+                <span> GitHub </span>
+              </a>
+              <a
+                aria-label="YouTube"
+                class="social-btn"
+                href="https://www.youtube.com/@GergelyHajduData"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/youtube.svg"
+                  width="24"
+                />
+                <span> YouTube </span>
+              </a>
+              <a
+                aria-label="LinkedIn"
+                class="social-btn"
+                href="https://www.linkedin.com/in/gergely-hajdu-data/"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/linkedin.svg"
+                  width="24"
+                />
+                <span> LinkedIn </span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <a href="index.html"> Home </a>
+            <a href="about.html"> About </a>
+            <a href="projects.html"> Projects </a>
+            <a href="learning.html"> Learning </a>
+            <a href="notes.html"> Notes </a>
+            <a href="contact.html"> Contact </a>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <p>
+              For professional contact, experience exchange or portfolio-related feedback, you can find my
+              details on the Contact page.
+            </p>
+            <a class="btn btn-secondary" href="contact.html"> Contact details → </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span> © 2026 Gergely Hajdu. All rights reserved. </span>
+          <span> AI-assisted development. </span>
+        </div>
+      </div>
+    </footer>
+    <button aria-label="Back to top" class="back-to-top" data-back-to-top="" type="button">↑</button>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/project-documentation-gallery.js"></script>
+  </body>
+</html>

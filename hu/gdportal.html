@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0b63f3" name="theme-color" />
+    <meta
+      content="A GDPortal saját fejlesztésű PHP-portálmotor és weboldal bemutatása. A fejlesztés 2005–2007 között indult; a bemutatott v3.0 verzió a 2010–2013 közötti időszakra tehető."
+      name="description"
+    />
+    <link href="../favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="../favicon.ico" rel="icon" sizes="any" />
+    <link href="../favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="../favicon-192.png" rel="icon" sizes="192x192" type="image/png" />
+    <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+    <link href="../assets/css/project-documentation.css" rel="stylesheet" />
+    <title>GDPortal v3.0 | Hajdu Gergely</title>
+    <meta content="GDPortal v3.0 | Hajdu Gergely" property="og:title" />
+    <meta
+      content="Saját fejlesztésű portálmotor és weboldal. Kezdetek: 2005–2007; v3.0: 2010–2013."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://gergelyhajdu.hu/hu/gdportal.html" property="og:url" />
+    <meta content="https://gergelyhajdu.hu/assets/img/gdportal/gdportal-hero.webp" property="og:image" />
+    <meta content="Hajdu Gergely" property="og:site_name" />
+    <meta content="hu_HU" property="og:locale" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="GDPortal v3.0 főoldal" property="og:image:alt" />
+    <meta content="en_US" property="og:locale:alternate" />
+    <meta content="GDPortal v3.0 főoldal" name="twitter:image:alt" />
+    <meta content="https://gergelyhajdu.hu/assets/img/gdportal/gdportal-hero.webp" name="twitter:image" />
+    <meta
+      content="Saját fejlesztésű portálmotor és weboldal. Kezdetek: 2005–2007; v3.0: 2010–2013."
+      name="twitter:description"
+    />
+    <meta content="GDPortal v3.0 | Hajdu Gergely" name="twitter:title" />
+    <link href="https://gergelyhajdu.hu/hu/gdportal.html" rel="canonical" />
+    <link href="https://gergelyhajdu.hu/" hreflang="x-default" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/en/gdportal.html" hreflang="en" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/hu/gdportal.html" hreflang="hu" rel="alternate" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"> GH </span>
+          <span>
+            <span class="brand-name"> HAJDU GERGELY </span>
+            <span class="brand-sub"> Oracle DWH Developer | SQL &amp; ETL/ELT </span>
+          </span>
+        </a>
+        <nav class="nav" data-nav="">
+          <a class="" href="index.html"> Főoldal </a>
+          <a class="" href="about.html"> Bemutatkozás </a>
+          <a class="active" href="projects.html"> Projektek </a>
+          <a class="" href="learning.html"> Képzések </a>
+          <a class="" href="notes.html"> Jegyzetek </a>
+          <a class="" href="contact.html"> Kapcsolat </a>
+        </nav>
+        <div class="header-actions">
+          <a class="lang-link" href="../en/gdportal.html"> EN </a>
+          <button aria-expanded="false" aria-label="Menü" class="menu-btn" data-menu="" type="button">☰</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <div class="eyebrow">Projektbemutató</div>
+            <h1>GDPortal <span class="accent">v3.0</span></h1>
+            <p>
+              A GDPortal egy több éven át fejlesztett hobbiprojektem volt, amelynek PHP-alapú portálmotorját az
+              alapoktól én írtam meg. Az eredetileg oktatóanyagok rendszerezésére szánt honlap idővel tartalomkezelő
+              és közösségi szolgáltatásokkal, valamint adminisztrációs felületekkel bővült. Az itt bemutatott 3.0-s
+              verzió a 2010–2013 közötti időszakra tehető.
+            </p>
+          </div>
+          <div class="page-hero-art">
+            <img
+              alt="A GDPortal v3.0 főoldala"
+              decoding="async"
+              height="576"
+              src="../assets/img/gdportal/gdportal-hero.webp"
+              width="768"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="documentation-section">
+        <div class="container">
+          <div class="documentation-flow">
+            <section class="doc-chapter doc-toc" id="tartalomjegyzek">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · NAVIGÁCIÓ</div>
+                <h2>Tartalomjegyzék</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>A tartalomjegyzékből közvetlenül elérhetők a projektbemutató fő részei.</p>
+                <div class="doc-toc-grid">
+                  <a class="doc-toc-link" href="#fejezet-1"><span>1.</span> Bevezető</a>
+                  <a class="doc-toc-link" href="#fejezet-2"><span>2.</span> Projektáttekintés</a>
+                  <a class="doc-toc-link" href="#fejezet-3"><span>3.</span> Fő funkciók és képességek</a>
+                  <a class="doc-toc-link" href="#fejezet-4"><span>4.</span> Képernyőképek és videós referencia</a>
+                  <a class="doc-toc-link" href="#fejezet-5"><span>5.</span> Fejlesztői tapasztalatok</a>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-1">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 1. FEJEZET</div>
+                <h2>1. Bevezető</h2>
+              </header>
+              <article class="card documentation-card">
+                <p class="doc-lead">
+                  A 2005–2007 közötti multimédia-fejlesztő OKJ-s képzésem során kezdtem el intenzívebben foglalkozni a
+                  honlapfejlesztéssel. Ekkor indult a GDPortal első, 1.0-s verziójának fejlesztése is.
+                </p>
+                <p>
+                  A több éven át formálódó rendszer PHP és MySQL alapokon, kész keretrendszer nélkül, kézzel írt
+                  forráskóddal készült, még a generatív AI előtti időszakban. A szerveroldali működés mellett a
+                  felhasználói felület kialakításával, az adatkezeléssel és az új szolgáltatások beillesztésével is
+                  foglalkoztam.
+                </p>
+                <p>
+                  A honlap ma már nem üzemel, de működését a
+                  <a class="doc-link" href="#videoreferencia">nyilvános YouTube-videó</a> és a projektből megőrzött
+                  <a class="doc-link" href="#kepernyokepek">képernyőképek</a> dokumentálják. Ezek betekintést nyújtanak
+                  a tartalomkezelésbe, a felhasználói műveletekbe, a szerkesztési folyamatokba és az adminisztrációs
+                  feladatokba.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-2">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 2. FEJEZET</div>
+                <h2>2. Projektáttekintés</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>2.1 Rövid összefoglaló</h3>
+                <p>
+                  A portál fejlesztésének célja egy olyan webes felület kialakítása volt, amely az informatikai
+                  tartalmak publikálása mellett a látogatók aktív részvételét is lehetővé teszi. A nyilvános, a
+                  bejelentkezett felhasználói és az adminisztrációs funkciók egy közös rendszerben kaptak helyet.
+                </p>
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Szempont</th>
+                      <th>Információ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Projekt neve</td>
+                      <td>GDPortal v3.0</td>
+                    </tr>
+                    <tr>
+                      <td>Fejlesztés kezdete (v1.0)</td>
+                      <td>2005–2007</td>
+                    </tr>
+                    <tr>
+                      <td>A bemutatott v3.0 időszaka</td>
+                      <td>Körülbelül 2010–2013</td>
+                    </tr>
+                    <tr>
+                      <td>Projekt típusa</td>
+                      <td>Saját fejlesztésű portálmotor és tartalomszolgáltató weboldal</td>
+                    </tr>
+                    <tr>
+                      <td>Szerepem</td>
+                      <td>Ötletgazda, tervező és fejlesztő</td>
+                    </tr>
+                    <tr>
+                      <td>Technológiák</td>
+                      <td>PHP, MySQL, HTML, CSS, JavaScript, XML</td>
+                    </tr>
+                    <tr>
+                      <td>Állapot</td>
+                      <td>Már nem üzemel; videós bemutató és képernyőképek maradtak fenn.</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <h3>2.2 A portál bővülése és látogatottsága</h3>
+                <p>
+                  A kezdetben oktatási anyagokat és informatikai leírásokat rendszerező oldal fokozatosan több
+                  témakörrel és szolgáltatással bővült. A portál az évek során napi több száz látogatást is elért. A
+                  saját statisztikai modul 2013 januárjában 6 640 látogatást és 6 464 egyedi látogatót jelzett; a
+                  legforgalmasabb napon 478 látogatást rögzített. Ezek korabeli, saját mérési adatok, amelyek gyűjtését
+                  a robotforgalom szűrése is kiegészítette.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-3">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 3. FEJEZET</div>
+                <h2>3. Fő funkciók és képességek</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>3.1 Tartalomkezelés és portálfunkciók</h3>
+                <p>
+                  A tartalmak rendszerezését és publikálását a következő funkciók támogatták:
+                </p>
+                <ul>
+                  <li>Tematikus főoldal és kategóriák szerinti tartalomrendezés.</li>
+                  <li>Cikklisták, programelemzések és ismertetők megjelenítése többféle rendezési lehetőséggel.</li>
+                  <li>Cikkírás, szerkesztés és adminisztrátori lektorálás.</li>
+                  <li>Szavazások kezelése és kapcsolódó tartalmi modulok.</li>
+                </ul>
+
+                <h3>3.2 Felhasználói és közösségi elemek</h3>
+                <p>
+                  A portál több közösségi és személyes funkciót kínált a regisztrált felhasználóknak, és egy további szolgáltatás is készült:
+                </p>
+                <ul>
+                  <li>Regisztráció, bejelentkezés, felhasználói adatlapok és profilkezelés.</li>
+                  <li>Személyes üzenetek, jegyzetek, kedvencek és saját listák.</li>
+                  <li>Képgaléria és egyéb felhasználói szolgáltatások.</li>
+                  <li>Társkereső modul, amely külön szolgáltatásként készült, de a honlap megszűnéséig nem került élesítésre.</li>
+                </ul>
+
+                <h3>3.3 Adminisztráció és üzemeltetési funkciók</h3>
+                <p>
+                  A rendszer működésének felügyeletét és a tartalmak kezelését külön adminisztrációs lehetőségek
+                  segítették:
+                </p>
+                <ul>
+                  <li>Hírlevélkészítés és küldés adminfelületről.</li>
+                  <li>Felhasználói és tartalmi moderációs lehetőségek.</li>
+                  <li>Oldalstatisztikák és látogatási adatok követése.</li>
+                  <li>Űrlapellenőrzések és alapvető védelmi elemek a felhasználói műveleteknél.</li>
+                </ul>
+                <div class="doc-callout">
+                  <strong>Összkép</strong>
+                  A nyilvános tartalmak, a felhasználói szolgáltatások és az adminisztrációs műveletek
+                  egymásra épülve működtek ugyanazon a portálon belül.
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-4">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 4. FEJEZET</div>
+                <h2>4. Képernyőképek és videós referencia</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3 id="kepernyokepek" style="scroll-margin-top: 110px;">4.1 Képernyőképek</h3>
+                <p>
+                  A galériában hat fennmaradt képernyőkép látható: a főoldal, a látogatottsági statisztika, a
+                  tartalomlista, a regisztrációs felület, valamint a cikk- és a hírlevélszerkesztő. A képek lapozhatók
+                  és nagyíthatók.
+                </p>
+                <div
+                  aria-label="GDPortal képgaléria"
+                  class="project-history-gallery"
+                  data-project-gallery=""
+                >
+                  <div class="project-gallery-toolbar">
+                    <div>
+                      <strong data-project-toolbar-title="">1. Főoldal és tematikus nyitófelület</strong>
+                      <span data-project-toolbar-description="">A portál főoldala kategóriákkal és kiemelt tartalmakkal.</span>
+                    </div>
+                    <div aria-live="polite" class="project-gallery-counter">
+                      <span data-project-current="">1</span> / <span data-project-total="">6</span>
+                    </div>
+                  </div>
+                  <div class="project-gallery-stage">
+                    <button aria-label="Előző kép" class="project-gallery-nav project-gallery-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-gallery-viewport">
+                      <div class="project-gallery-track" data-project-track="">
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A portál főoldala kategóriákkal, kiemelt tartalmakkal és többmodulos elrendezéssel."
+                          data-project-slide="0"
+                          data-project-title="Főoldal és tematikus nyitófelület"
+                        >
+                          <button
+                            aria-label="Főoldal és tematikus nyitófelület megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal főoldal"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-home.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A saját statisztikai oldal látogatásokat, egyedi látogatókat és oldalletöltési adatokat is megjelenített."
+                          data-project-slide="1"
+                          data-project-title="Oldalstatisztika és forgalmi adatok"
+                        >
+                          <button
+                            aria-label="Oldalstatisztika és forgalmi adatok megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal oldalstatisztika"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-statistics.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A programelemzés oldal rendezhető tartalomlistát és részletes bejegyzés-előnézetet mutat."
+                          data-project-slide="2"
+                          data-project-title="Tartalomlista és programelemzések"
+                        >
+                          <button
+                            aria-label="Tartalomlista és programelemzések megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal programelemzések"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-program-analysis.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A regisztrációs felület több mezőt, ellenőrzést és megerősítési lépést is tartalmazott."
+                          data-project-slide="3"
+                          data-project-title="Regisztráció és űrlapellenőrzés"
+                        >
+                          <button
+                            aria-label="Regisztráció és űrlapellenőrzés megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal regisztráció"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-registration.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A cikkszerkesztő felületen cím, címke, rövid ismertető és a teljes tartalom is kezelhető volt."
+                          data-project-slide="4"
+                          data-project-title="Cikkszerkesztő adminnézet"
+                        >
+                          <button
+                            aria-label="Cikkszerkesztő adminnézet megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal cikkszerkesztő"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-article-editor.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A hírlevélküldő modul külön adminfelületen támogatta a tartalom összeállítását, tesztelését és kiküldését."
+                          data-project-slide="5"
+                          data-project-title="Hírlevélkészítés és küldés"
+                        >
+                          <button
+                            aria-label="Hírlevélkészítés és küldés megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="GDPortal hírlevélküldő"
+                              decoding="async"
+                              loading="lazy"
+                              height="900"
+                              width="980"
+                              src="../assets/img/gdportal/gdportal-newsletter.webp"
+                            />
+                          </button>
+                        </figure>
+                      </div>
+                    </div>
+                    <button
+                      aria-label="Következő kép"
+                      class="project-gallery-nav project-gallery-next"
+                      type="button"
+                    >
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  aria-label="Nagyított kép"
+                  aria-modal="true"
+                  class="project-lightbox"
+                  data-project-lightbox=""
+                  hidden=""
+                  role="dialog"
+                >
+                  <div class="project-lightbox-backdrop" data-project-close=""></div>
+                  <div class="project-lightbox-panel" role="document">
+                    <button
+                      aria-label="Nagyított kép bezárása"
+                      class="project-lightbox-close"
+                      data-project-close=""
+                      type="button"
+                    >
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M6 6l12 12"></path>
+                        <path d="M18 6L6 18"></path>
+                      </svg>
+                    </button>
+                    <button aria-label="Előző kép" class="project-lightbox-nav project-lightbox-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-media">
+                      <img alt="" data-project-lightbox-image="" decoding="async" loading="lazy" src="" />
+                    </div>
+                    <button aria-label="Következő kép" class="project-lightbox-nav project-lightbox-next" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-caption">
+                      <strong data-project-lightbox-title=""></strong>
+                      <span data-project-lightbox-description=""></span>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 id="videoreferencia" style="scroll-margin-top: 110px;">4.2 Nyilvános videós referencia</h3>
+                <p>
+                  A 2021. március 14-én közzétett bemutatóvideó működés közben mutatja be a GDPortal felhasználói és
+                  adminisztrációs felületeit. A felvétel narráció nélkül készült; a YouTube-on található
+                  fejezetjelölések segítségével az egyes funkciók közvetlenül elérhetők.
+                </p>
+                <p>
+                  A videóban többek között a következő funkciók és munkafolyamatok láthatók:
+                </p>
+                <ul>
+                  <li>Főmenü és webhelytérkép.</li>
+                  <li>Statisztika.</li>
+                  <li>Cikkek és hozzászólások kezelése.</li>
+                  <li>Azerty tesztek és képgaléria.</li>
+                  <li>Felhasználói bejelentkezés, személyes üzenetek és jegyzetek.</li>
+                  <li>Társkereső szolgáltatás (nem élesített modul).</li>
+                  <li>Adminisztrátori felületek, szavazásszerkesztő és hírlevélküldő.</li>
+                </ul>
+                <div class="project-video-embed">
+                  <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/x4ik4LUV49g"
+                    title="GDPortal v3.0 – működési bemutató"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-5">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 5. FEJEZET</div>
+                <h2>5. Fejlesztői tapasztalatok</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  A GDPortal fejlesztése során ismerkedtem meg igazán a webfejlesztés világával. Különösen jó élmény
+                  volt alkotni, és látni, ahogy az egyes funkciók egymásra építésével egyre összetettebb rendszer
+                  állt össze. Az adatbázis, a szerveroldali működés, a felhasználói felület és az adminisztráció
+                  összekapcsolása sok új feladat elé állított.
+                </p>
+                <p>
+                  Az első kapcsolódó könyvem a PHP 24 óra alatt volt, amelyet édesapám könyvespolcáról emeltem le. Ő is
+                  informatikusként dolgozott, először tanárként, később rendszergazdaként, és pályája során több
+                  időszakban foglalkozott programozással. A portál fejlesztése arra ösztönzött, hogy további PHP-,
+                  MySQL- és más informatikai témájú könyveket tanulmányozzak végig. Az így megszerzett ismereteket
+                  rögtön alkalmazni is tudtam a gyakorlatban.
+                </p>
+                <p>
+                  A biztonsági szemléletem is fokozatosan alakult ki. A legelső változat fejlesztésének első
+                  napjaiban még egyszerű szövegként tároltam a jelszavakat. Hamar felismertem ennek kockázatát,
+                  ezért áttértem az MD5-alapú jelszókezelésre, majd más megoldásokkal is kísérleteztem. Ezek az
+                  akkori tanulási folyamat állomásai voltak; az MD5 ma már nem alkalmas biztonságos jelszótárolásra.
+                  Ahogy bővült a tudásom, egyre nagyobb figyelmet fordítottam a kódinjektálás elleni védekezésre,
+                  valamint a látogatói, felhasználói és adminisztrátori jogosultságok elkülönítésére.
+                </p>
+                <p>
+                  A bejelentkezési állapot kezeléséhez sütiket használtam. Minden bejelentkezéskor új hozzáférési
+                  kulcsot generáltam, a korábbit érvénytelenítettem, és a kulcsok szerveroldali lejáratásáról is gondoskodtam. A
+                  bejelentkezési felületek védelmével is foglalkoztam, a regisztrációhoz pedig egy saját,
+                  kezdetleges CAPTCHA-megoldást készítettem. A cikkek publikálását zárolási mechanizmus segítette:
+                  egy szerkesztői jogosultságú adminisztrátor magához rendelhette a cikket, így a feldolgozás idején
+                  más nem szerkeszthette azt.
+                </p>
+                <p>
+                  Az egyik legnagyobb sikerélményt a saját fejlesztésű, az ismert robotforgalom szűrésével
+                  kiegészített statisztikai rendszer adta. Amikor azt láttam, hogy naponta akár több százan is
+                  meglátogatják a honlapot, az számomra akkoriban nagyon sokat jelentett. Jó érzés volt
+                  megtapasztalni, hogy amit évek óta építek, mások is használják.
+                </p>
+                <p>
+                  A portál utolsó időszakában a társkereső modul a saját tesztjeim során már működött, de
+                  nyilvánosan végül nem élesítettem. A fókuszom időközben a 2011–2015 közötti mérnökinformatikus
+                  BSc-tanulmányaimra és a szoftverfejlesztés szakirányon szerzett diploma megszerzésére helyeződött
+                  át. A honlap leállítása mellett döntöttem. Néha ma is elgondolkodom azon, milyen irányt vehetett
+                  volna a projekt, ha akkor ezt a szolgáltatást is elindítom és továbbfejlesztem.
+                </p>
+                <p>
+                  Úgy érzem, hogy az akkoriban megszerzett programozói tapasztalatok és a felhasználói folyamatok
+                  megértése a mai napig elkísérnek, és a jelenlegi adatközpontú és AI-támogatott fejlesztéseim
+                  során is sokat merítek belőlük.
+                </p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand footer-brand">
+              <span class="brand-mark"> GH </span>
+              <span>
+                <span class="brand-name"> HAJDU GERGELY </span>
+                <span class="brand-sub"> Data &amp; Analytics · Oracle DWH · AI </span>
+              </span>
+            </div>
+            <p>
+              Tapasztalat, tanulás és saját projektek egy helyen. A célom, hogy valós példákon keresztül mutassam meg,
+              hogyan dolgozom adat-, rendszer- és AI-támogatott környezetekben.
+            </p>
+            <div class="social-row">
+              <a
+                aria-label="GitHub"
+                class="social-btn"
+                href="https://github.com/gergelyhajdu"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/github.svg"
+                  width="24"
+                />
+                <span> GitHub </span>
+              </a>
+              <a
+                aria-label="YouTube"
+                class="social-btn"
+                href="https://www.youtube.com/@GergelyHajduData"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/youtube.svg"
+                  width="24"
+                />
+                <span> YouTube </span>
+              </a>
+              <a
+                aria-label="LinkedIn"
+                class="social-btn"
+                href="https://www.linkedin.com/in/gergely-hajdu-data/"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/linkedin.svg"
+                  width="24"
+                />
+                <span> LinkedIn </span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4>Navigáció</h4>
+            <a href="index.html"> Főoldal </a>
+            <a href="about.html"> Bemutatkozás </a>
+            <a href="projects.html"> Projektek </a>
+            <a href="learning.html"> Képzések </a>
+            <a href="notes.html"> Jegyzetek </a>
+            <a href="contact.html"> Kapcsolat </a>
+          </div>
+          <div>
+            <h4>Kapcsolat</h4>
+            <p>
+              Szakmai kapcsolatfelvételhez, tapasztalatcseréhez vagy portfólióval kapcsolatos visszajelzéshez az
+              elérhetőségeimet a Kapcsolat oldalon találod.
+            </p>
+            <a class="btn btn-secondary" href="contact.html"> Kapcsolati adatok → </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span> © 2026 Hajdu Gergely. Minden jog fenntartva. </span>
+          <span> AI-támogatott fejlesztés. </span>
+        </div>
+      </div>
+    </footer>
+    <button aria-label="Vissza az oldal tetejére" class="back-to-top" data-back-to-top="" type="button">↑</button>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/project-documentation-gallery.js"></script>
+  </body>
+</html>
