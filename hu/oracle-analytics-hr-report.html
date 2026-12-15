@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0b63f3" name="theme-color" />
+    <meta
+      content="Oracle Analytics-alapú HR riport bemutatása. A 2023-as gyakorlati projekt az Oracle HR sémára épül, és térképes, táblázatos, valamint grafikus elemzéseket tartalmaz."
+      name="description"
+    />
+    <link href="../favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="../favicon.ico" rel="icon" sizes="any" />
+    <link href="../favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="../favicon-192.png" rel="icon" sizes="192x192" type="image/png" />
+    <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+    <link href="../assets/css/project-documentation.css" rel="stylesheet" />
+    <title>HR riport – Oracle Analytics | Hajdu Gergely</title>
+    <meta content="HR riport – Oracle Analytics | Hajdu Gergely" property="og:title" />
+    <meta
+      content="2023-as Oracle Analytics gyakorlati projekt az Oracle HR sémára építve, térképes, táblázatos és grafikus riportnézetekkel."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://gergelyhajdu.hu/hu/oracle-analytics-hr-report.html" property="og:url" />
+    <meta content="https://gergelyhajdu.hu/assets/img/hr-report/hrrip-hero.webp" property="og:image" />
+    <meta content="Hajdu Gergely" property="og:site_name" />
+    <meta content="hu_HU" property="og:locale" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="HR riport – Oracle Analytics" property="og:image:alt" />
+    <meta content="en_US" property="og:locale:alternate" />
+    <meta content="HR riport – Oracle Analytics" name="twitter:image:alt" />
+    <meta content="https://gergelyhajdu.hu/assets/img/hr-report/hrrip-hero.webp" name="twitter:image" />
+    <meta
+      content="2023-as Oracle Analytics gyakorlati projekt az Oracle HR sémára építve, térképes, táblázatos és grafikus riportnézetekkel."
+      name="twitter:description"
+    />
+    <meta content="HR riport – Oracle Analytics | Hajdu Gergely" name="twitter:title" />
+    <link href="https://gergelyhajdu.hu/hu/oracle-analytics-hr-report.html" rel="canonical" />
+    <link href="https://gergelyhajdu.hu/" hreflang="x-default" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/en/oracle-analytics-hr-report.html" hreflang="en" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/hu/oracle-analytics-hr-report.html" hreflang="hu" rel="alternate" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"> GH </span>
+          <span>
+            <span class="brand-name"> HAJDU GERGELY </span>
+            <span class="brand-sub"> Oracle DWH Developer | SQL &amp; ETL/ELT </span>
+          </span>
+        </a>
+        <nav class="nav" data-nav="">
+          <a class="" href="index.html"> Főoldal </a>
+          <a class="" href="about.html"> Bemutatkozás </a>
+          <a class="active" href="projects.html"> Projektek </a>
+          <a class="" href="learning.html"> Képzések </a>
+          <a class="" href="notes.html"> Jegyzetek </a>
+          <a class="" href="contact.html"> Kapcsolat </a>
+        </nav>
+        <div class="header-actions">
+          <a class="lang-link" href="../en/oracle-analytics-hr-report.html"> EN </a>
+          <button aria-expanded="false" aria-label="Menü" class="menu-btn" data-menu="" type="button">☰</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <div class="eyebrow">Projektbemutató</div>
+            <h1>HR riport <span class="accent">Oracle Analytics</span></h1>
+            <p>
+              Ez a 2023-as gyakorlati projektem az Oracle Analytics megismerését szolgálta az Oracle HR-séma adataira építve.
+              A cél olyan riportoldalak kialakítása volt, amelyek térképes, grafikus és táblázatos nézetekben segítik az adatok
+              gyors áttekintését és üzleti szempontú értelmezését.
+            </p>
+          </div>
+          <div class="page-hero-art">
+            <img
+              alt="Oracle Analytics HR riport – térképes és grafikus áttekintés"
+              decoding="async"
+              height="576"
+              src="../assets/img/hr-report/hrrip-hero.webp"
+              width="768"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="documentation-section">
+        <div class="container">
+          <div class="documentation-flow">
+            <section class="doc-chapter doc-toc" id="tartalomjegyzek">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · NAVIGÁCIÓ</div>
+                <h2>Tartalomjegyzék</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>A tartalomjegyzékből közvetlenül elérhetők a projektbemutató fő részei.</p>
+                <div class="doc-toc-grid">
+                  <a class="doc-toc-link" href="#fejezet-1"><span>1.</span> Bevezető</a>
+                  <a class="doc-toc-link" href="#fejezet-2"><span>2.</span> Projektáttekintés</a>
+                  <a class="doc-toc-link" href="#fejezet-3"><span>3.</span> Riportfókusz és vizualizációk</a>
+                  <a class="doc-toc-link" href="#fejezet-4"><span>4.</span> Képernyőképek és videós referencia</a>
+                  <a class="doc-toc-link" href="#fejezet-5"><span>5.</span> Fejlesztési fókusz</a>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-1">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 1. FEJEZET</div>
+                <h2>1. Bevezető</h2>
+              </header>
+              <article class="card documentation-card">
+                <p class="doc-lead">
+                  A projekt célja az Oracle Analytics eszközkészletének gyakorlati megismerése volt, ugyanarra az Oracle HR mintasémára építve,
+                  amelyre több tanulóprojektem is támaszkodik.
+                </p>
+                <p>
+                  A riport kialakítása során arra koncentráltam, hogy az alapadatokból ne csak egyszerű listák készüljenek,
+                  hanem vizuálisan is jól értelmezhető elemzések. Ennek megfelelően térképes nézetek, diagramok, összesítő mutatók
+                  és részletező táblázatok egyaránt megjelentek.
+                </p>
+                <p>
+                  A projekt eredménye egy több nézetből álló riport, amely országok, városok, osztályok és foglalkozások szerint
+                  mutatja be a HR-adatok összefüggéseit.
+                </p>
+                <p>
+                  A projekt működését a <a class="doc-link" href="#kepernyokepek">képernyőképek</a> és a
+                  <a class="doc-link" href="#videoreferencia">YouTube-videó</a> mutatják be.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-2">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 2. FEJEZET</div>
+                <h2>2. Projektáttekintés</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>2.1 Rövid összefoglaló</h3>
+                <p>
+                  A HR riport egy Oracle Analytics-alapú demonstrációs projekt, amely az Oracle HR-séma adataiból készít
+                  üzleti jellegű vizualizációkat. A fókusz az adatok összesítésén, szemléletes bemutatásán és a különböző nézőpontokból
+                  történő elemzésén volt.
+                </p>
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Szempont</th>
+                      <th>Információ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Projekt neve</td>
+                      <td>HR riport – Oracle Analytics</td>
+                    </tr>
+                    <tr>
+                      <td>Fejlesztés éve</td>
+                      <td>2023</td>
+                    </tr>
+                    <tr>
+                      <td>Projekt típusa</td>
+                      <td>Adatvizualizációs és riportálási gyakorlati projekt</td>
+                    </tr>
+                    <tr>
+                      <td>Adatforrás alapja</td>
+                      <td>Oracle Database HR-séma</td>
+                    </tr>
+                    <tr>
+                      <td>Technológiák</td>
+                      <td>Oracle Analytics, PL/SQL, Oracle Database</td>
+                    </tr>
+                    <tr>
+                      <td>Fő nézőpontok</td>
+                      <td>Országok, városok, osztályok, foglalkozások</td>
+                    </tr>
+                    <tr>
+                      <td>Szerepem</td>
+                      <td>Riporttervezés, vizualizációk kialakítása, tesztelés</td>
+                    </tr>
+                    <tr>
+                      <td>Állapot</td>
+                      <td>Nyilvános videó és képernyőképek dokumentálják a működését.</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <h3>2.2 A fejlesztési cél</h3>
+                <p>
+                  A projektben az volt a legfontosabb, hogy a relációs mintaséma adatait jól áttekinthető, vizuálisan is informatív
+                  riportoldalakká alakítsam. Így nemcsak az Oracle Analytics használatát tudtam gyakorolni, hanem azt is,
+                  hogyan lehet üzleti szempontból könnyebben értelmezhető formában bemutatni a mögöttes adatokat.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-3">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 3. FEJEZET</div>
+                <h2>3. Riportfókusz és vizualizációk</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>3.1 Földrajzi nézőpontok: országok és városok</h3>
+                <p>
+                  A riport több nézete földrajzi bontásban mutatja az adatokat. A térképes vizualizációk segítenek abban,
+                  hogy az országokhoz és városokhoz kapcsolódó mutatók gyorsan összehasonlíthatók legyenek.
+                </p>
+                <h3>3.2 Szervezeti bontás: osztályok és foglalkozások</h3>
+                <p>
+                  A szervezeti struktúrához kötődő oldalak az osztályokat és a foglalkozásokat külön elemzési nézőpontként kezelik.
+                  Ez jól mutatja, hogyan lehet ugyanazt az alapadatkört különböző üzleti kérdések szerint rendezni.
+                </p>
+                <h3>3.3 Diagramok, összesítő mutatók és részletező táblázatok</h3>
+                <p>
+                  A nézetekben a grafikonok nem önmagukban jelennek meg, hanem táblázatokkal és összesítő mutatókkal együtt.
+                  Így a vizuális áttekintés és a részletes adatszint egyszerre érhető el.
+                </p>
+                <h3>3.4 Adatértelmezés vizuális eszközökkel</h3>
+                <p>
+                  A projektben azt gyakoroltam, hogyan lehet azonos adatforrást többféle nézetben úgy megjeleníteni,
+                  hogy az egyszerre legyen informatív, gyorsan értelmezhető és vizuálisan rendezett.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-4">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 4. FEJEZET</div>
+                <h2>4. Képernyőképek és videós referencia</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3 id="kepernyokepek" style="scroll-margin-top: 110px;">4.1 Képernyőképek</h3>
+                <p>
+                  Az alábbi képek a HR riport különböző elemzési nézeteit mutatják be: földrajzi, szervezeti és részletező riportoldalakat egyaránt.
+                </p>
+                <div
+                  aria-label="HR riport képgaléria"
+                  class="project-history-gallery"
+                  data-project-gallery=""
+                >
+                  <div class="project-gallery-toolbar">
+                    <div>
+                      <strong data-project-toolbar-title="">1. Országok nézet</strong>
+                      <span data-project-toolbar-description="">Az országok nézete térképen és grafikonokon keresztül foglalja össze a földrajzi adatokat.</span>
+                    </div>
+                    <div aria-live="polite" class="project-gallery-counter">
+                      <span data-project-current="">1</span> / <span data-project-total="">4</span>
+                    </div>
+                  </div>
+                  <div class="project-gallery-stage">
+                    <button aria-label="Előző kép" class="project-gallery-nav project-gallery-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-gallery-viewport">
+                      <div class="project-gallery-track" data-project-track="">
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="Az országok nézete térképen és grafikonokon keresztül foglalja össze a földrajzi adatokat."
+                          data-project-slide="0"
+                          data-project-title="Országok nézet"
+                        >
+                          <button
+                            aria-label="Országok nézet megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle Analytics HR riport – országok nézet"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-report/hrrip01.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A városokhoz kapcsolódó nézet földrajzi és összehasonlító megközelítésben jeleníti meg az adatokat."
+                          data-project-slide="1"
+                          data-project-title="Városok nézet"
+                        >
+                          <button
+                            aria-label="Városok nézet megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle Analytics HR riport – városok nézet"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-report/hrrip02.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="Az osztályokhoz kapcsolódó nézet összesítő mutatókat, részletező táblázatot és további grafikonokat is tartalmaz."
+                          data-project-slide="2"
+                          data-project-title="Osztályok nézet"
+                        >
+                          <button
+                            aria-label="Osztályok nézet megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle Analytics HR riport – osztályok nézet"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-report/hrrip03.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A foglalkozások nézet a kategóriák eloszlását és egymáshoz viszonyított súlyát emeli ki."
+                          data-project-slide="3"
+                          data-project-title="Foglalkozások nézet"
+                        >
+                          <button
+                            aria-label="Foglalkozások nézet megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle Analytics HR riport – foglalkozások nézet"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-report/hrrip04.webp"
+                            />
+                          </button>
+                        </figure>
+                      </div>
+                    </div>
+                    <button
+                      aria-label="Következő kép"
+                      class="project-gallery-nav project-gallery-next"
+                      type="button"
+                    >
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  aria-label="Nagyított kép"
+                  aria-modal="true"
+                  class="project-lightbox"
+                  data-project-lightbox=""
+                  hidden=""
+                  role="dialog"
+                >
+                  <div class="project-lightbox-backdrop" data-project-close=""></div>
+                  <div class="project-lightbox-panel" role="document">
+                    <button
+                      aria-label="Nagyított kép bezárása"
+                      class="project-lightbox-close"
+                      data-project-close=""
+                      type="button"
+                    >
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M6 6l12 12"></path>
+                        <path d="M18 6L6 18"></path>
+                      </svg>
+                    </button>
+                    <button aria-label="Előző kép" class="project-lightbox-nav project-lightbox-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-media">
+                      <img
+                        alt=""
+                        data-project-lightbox-image=""
+                        decoding="async"
+                        loading="lazy"
+                        src=""
+                      />
+                    </div>
+                    <button aria-label="Következő kép" class="project-lightbox-nav project-lightbox-next" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-caption">
+                      <strong data-project-lightbox-title=""></strong>
+                      <span data-project-lightbox-description=""></span>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 id="videoreferencia" style="scroll-margin-top: 110px;">4.2 Nyilvános videós referencia</h3>
+                <p>
+                  A 2023. november 1-jén közzétett videó bemutatja a riport fő nézeteit és az egyes elemzési oldalakat.
+                  A felvétel narráció nélkül készült; a YouTube-on található
+                  fejezetjelölések segítségével az egyes funkciók közvetlenül elérhetők.
+                </p>
+                <p>
+                  A videóban a következő főbb szakaszok láthatók:
+                </p>
+                <ul>
+                  <li>Bevezető.</li>
+                  <li>Országok.</li>
+                  <li>Városok.</li>
+                  <li>Osztályok.</li>
+                  <li>Foglalkozások.</li>
+                </ul>
+                <div class="project-video-embed">
+                  <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/QzXJO_mheqM"
+                    title="HR riport – Oracle Analytics"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-5">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 5. FEJEZET</div>
+                <h2>5. Fejlesztési fókusz</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  Az Oracle Analytics alapú riportot azért készítettem el, mert az Oracle-adatbázisokkal végzett
+                  munkámhoz szorosan kapcsolódó területnek tartom az üzleti intelligenciát (BI). Szerettem volna
+                  gyakorlati tapasztalatot szerezni a riportkészítésben, és jobban megérteni, hogyan lehet a
+                  relációs adatbázisokban tárolt adatokat üzleti szempontból jól értelmezhető formában
+                  megjeleníteni.
+                </p>
+                <p>
+                  Adattárházi fejlesztőként fontosnak tartom, hogy ne csak az adatok előállításának technikai
+                  oldalát ismerjem, hanem azt is, hogy a megrendelők milyen célokra szeretnék felhasználni azokat. A
+                  riportkészítés lehetőségeinek megismerése segít jobban megérteni az üzleti igényeket, valamint
+                  azt, hogy miért van szükség bizonyos adatokra, összesítésekre vagy meghatározott bontásokra.
+                </p>
+                <p>
+                  A projekt során azt is gyakoroltam, hogyan lehet ugyanazt az adatállományt több nézőpontból
+                  bemutatni, és hogyan egészíthetik ki egymást a vizuális összefoglalók és a részletes adatok. Az
+                  Oracle Analytics mellett a Microsoft Power BI-t és más BI-eszközöket is kipróbáltam, részben
+                  képzések keretében, részben önálló tanulás során.
+                </p>
+                <p>
+                  Úgy gondolom, hogy egy adatokkal foglalkozó szakembernek legalább alapvető szinten érdemes
+                  ismernie a riportkészítés és az adatvizualizáció lehetőségeit is. Ezeket az ismereteket a későbbi
+                  munkám során is hasznosnak tartom, hiszen az adatok feldolgozása mellett azok üzleti értékének és
+                  felhasználási módjának megértése is fontos része az adatközpontú gondolkodásnak.
+                </p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand footer-brand">
+              <span class="brand-mark"> GH </span>
+              <span>
+                <span class="brand-name"> HAJDU GERGELY </span>
+                <span class="brand-sub"> Data &amp; Analytics · Oracle DWH · AI </span>
+              </span>
+            </div>
+            <p>
+              Tapasztalat, tanulás és saját projektek egy helyen. A célom, hogy valós példákon keresztül mutassam meg,
+              hogyan dolgozom adat-, rendszer- és AI-támogatott környezetekben.
+            </p>
+            <div class="social-row">
+              <a
+                aria-label="GitHub"
+                class="social-btn"
+                href="https://github.com/gergelyhajdu"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/github.svg"
+                  width="24"
+                />
+                <span> GitHub </span>
+              </a>
+              <a
+                aria-label="YouTube"
+                class="social-btn"
+                href="https://www.youtube.com/@GergelyHajduData"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/youtube.svg"
+                  width="24"
+                />
+                <span> YouTube </span>
+              </a>
+              <a
+                aria-label="LinkedIn"
+                class="social-btn"
+                href="https://www.linkedin.com/in/gergely-hajdu-data/"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/linkedin.svg"
+                  width="24"
+                />
+                <span> LinkedIn </span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4>Navigáció</h4>
+            <a href="index.html"> Főoldal </a>
+            <a href="about.html"> Bemutatkozás </a>
+            <a href="projects.html"> Projektek </a>
+            <a href="learning.html"> Képzések </a>
+            <a href="notes.html"> Jegyzetek </a>
+            <a href="contact.html"> Kapcsolat </a>
+          </div>
+          <div>
+            <h4>Kapcsolat</h4>
+            <p>
+              Szakmai kapcsolatfelvételhez, tapasztalatcseréhez vagy portfólióval kapcsolatos visszajelzéshez az
+              elérhetőségeimet a Kapcsolat oldalon találod.
+            </p>
+            <a class="btn btn-secondary" href="contact.html"> Kapcsolati adatok → </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span> © 2026 Hajdu Gergely. Minden jog fenntartva. </span>
+          <span> AI-támogatott fejlesztés. </span>
+        </div>
+      </div>
+    </footer>
+    <button aria-label="Vissza az oldal tetejére" class="back-to-top" data-back-to-top="" type="button">↑</button>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/project-documentation-gallery.js"></script>
+  </body>
+</html>

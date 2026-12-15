@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0b63f3" name="theme-color" />
+    <meta
+      content="Oracle APEX-alapú HR alkalmazás bemutatása. A 2022-es gyakorlati projekt az Oracle HR sémára épül, és áttekintő oldalakat, listanézeteket, valamint karbantartó űrlapokat tartalmaz."
+      name="description"
+    />
+    <link href="../favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="../favicon.ico" rel="icon" sizes="any" />
+    <link href="../favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="../favicon-192.png" rel="icon" sizes="192x192" type="image/png" />
+    <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+    <link href="../assets/css/project-documentation.css" rel="stylesheet" />
+    <title>HR alkalmazás – Oracle APEX | Hajdu Gergely</title>
+    <meta content="HR alkalmazás – Oracle APEX | Hajdu Gergely" property="og:title" />
+    <meta
+      content="2022-es Oracle APEX gyakorlati projekt az Oracle HR sémára építve, áttekintő oldalakkal, listanézetekkel és adatkarbantartó felületekkel."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://gergelyhajdu.hu/hu/oracle-apex-hr-application.html" property="og:url" />
+    <meta content="https://gergelyhajdu.hu/assets/img/hr-application/hr-hero.webp" property="og:image" />
+    <meta content="Hajdu Gergely" property="og:site_name" />
+    <meta content="hu_HU" property="og:locale" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="HR alkalmazás – Oracle APEX" property="og:image:alt" />
+    <meta content="en_US" property="og:locale:alternate" />
+    <meta content="HR alkalmazás – Oracle APEX" name="twitter:image:alt" />
+    <meta content="https://gergelyhajdu.hu/assets/img/hr-application/hr-hero.webp" name="twitter:image" />
+    <meta
+      content="2022-es Oracle APEX gyakorlati projekt az Oracle HR sémára építve, áttekintő oldalakkal, listanézetekkel és adatkarbantartó felületekkel."
+      name="twitter:description"
+    />
+    <meta content="HR alkalmazás – Oracle APEX | Hajdu Gergely" name="twitter:title" />
+    <link href="https://gergelyhajdu.hu/hu/oracle-apex-hr-application.html" rel="canonical" />
+    <link href="https://gergelyhajdu.hu/" hreflang="x-default" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/en/oracle-apex-hr-application.html" hreflang="en" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/hu/oracle-apex-hr-application.html" hreflang="hu" rel="alternate" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"> GH </span>
+          <span>
+            <span class="brand-name"> HAJDU GERGELY </span>
+            <span class="brand-sub"> Oracle DWH Developer | SQL &amp; ETL/ELT </span>
+          </span>
+        </a>
+        <nav class="nav" data-nav="">
+          <a class="" href="index.html"> Főoldal </a>
+          <a class="" href="about.html"> Bemutatkozás </a>
+          <a class="active" href="projects.html"> Projektek </a>
+          <a class="" href="learning.html"> Képzések </a>
+          <a class="" href="notes.html"> Jegyzetek </a>
+          <a class="" href="contact.html"> Kapcsolat </a>
+        </nav>
+        <div class="header-actions">
+          <a class="lang-link" href="../en/oracle-apex-hr-application.html"> EN </a>
+          <button aria-expanded="false" aria-label="Menü" class="menu-btn" data-menu="" type="button">☰</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <div class="eyebrow">Projektbemutató</div>
+            <h1>HR alkalmazás <span class="accent">Oracle APEX</span></h1>
+            <p>
+              Ez a 2022-es gyakorlati projektem az Oracle APEX megismerését szolgálta az Oracle HR-séma alapján.
+              A cél egy áttekinthető, több összekapcsolódó entitást kezelő webes alkalmazás kialakítása volt,
+              amely áttekintő oldalakat, listanézeteket és adminisztrációs jellegű adatkarbantartó űrlapokat egyaránt tartalmaz.
+            </p>
+          </div>
+          <div class="page-hero-art">
+            <img
+              alt="Oracle APEX HR alkalmazás – alkalmazott hozzáadása és telephelyválasztás"
+              decoding="async"
+              height="576"
+              src="../assets/img/hr-application/hr-hero.webp"
+              width="768"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="documentation-section">
+        <div class="container">
+          <div class="documentation-flow">
+            <section class="doc-chapter doc-toc" id="tartalomjegyzek">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · NAVIGÁCIÓ</div>
+                <h2>Tartalomjegyzék</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>A tartalomjegyzékből közvetlenül elérhetők a projektbemutató fő részei.</p>
+                <div class="doc-toc-grid">
+                  <a class="doc-toc-link" href="#fejezet-1"><span>1.</span> Bevezető</a>
+                  <a class="doc-toc-link" href="#fejezet-2"><span>2.</span> Projektáttekintés</a>
+                  <a class="doc-toc-link" href="#fejezet-3"><span>3.</span> Fő funkciók és képességek</a>
+                  <a class="doc-toc-link" href="#fejezet-4"><span>4.</span> Képernyőképek és videós referencia</a>
+                  <a class="doc-toc-link" href="#fejezet-5"><span>5.</span> Fejlesztési fókusz</a>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-1">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 1. FEJEZET</div>
+                <h2>1. Bevezető</h2>
+              </header>
+              <article class="card documentation-card">
+                <p class="doc-lead">
+                  A projekt az Oracle APEX low-code környezetének gyakorlati megismerésére épült, az Oracle Database
+                  ismert HR mintasémáját felhasználva.
+                </p>
+                <p>
+                  A fejlesztés során arra törekedtem, hogy a mintaadatokat ne csupán egyszerű táblalisták formájában
+                  jelenítsem meg, hanem olyan webes alkalmazássá alakítsam, amelyben az összefüggő adatok,
+                  az áttekintő nézetek és a karbantartási feladatok is jól követhetők.
+                </p>
+                <p>
+                  Az elkészült felületek így egyszerre mutatják meg az APEX navigációs lehetőségeit,
+                  az interaktív riportok használatát, az űrlapos adatkezelést és azokat a logikai kapcsolatokat,
+                  amelyek egy klasszikus HR jellegű alkalmazásban fontosak.
+                </p>
+                <p>
+                  A projekt működését a <a class="doc-link" href="#kepernyokepek">képernyőképek</a> és a
+                  <a class="doc-link" href="#videoreferencia">YouTube-videó</a> mutatják be.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-2">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 2. FEJEZET</div>
+                <h2>2. Projektáttekintés</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>2.1 Rövid összefoglaló</h3>
+                <p>
+                  A projekt célja egy HR témájú, több entitást összekapcsoló Oracle APEX alkalmazás létrehozása volt.
+                  A megoldás az Oracle HR sémára épül, és az alapvető üzleti adatstruktúrák mellett
+                  áttekintő oldalt, listanézeteket és adatrögzítő felületeket is tartalmaz.
+                </p>
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Szempont</th>
+                      <th>Információ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Projekt neve</td>
+                      <td>HR alkalmazás – Oracle APEX</td>
+                    </tr>
+                    <tr>
+                      <td>Fejlesztés éve</td>
+                      <td>2022</td>
+                    </tr>
+                    <tr>
+                      <td>Projekt típusa</td>
+                      <td>Low-code webes alkalmazás HR témájú mintaadattal</td>
+                    </tr>
+                    <tr>
+                      <td>Adatmodell alapja</td>
+                      <td>Oracle Database HR-séma</td>
+                    </tr>
+                    <tr>
+                      <td>Technológiák</td>
+                      <td>Oracle APEX, PL/SQL, Oracle Database</td>
+                    </tr>
+                    <tr>
+                      <td>Fő modulok</td>
+                      <td>Régiók, országok, telephelyek, osztályok, foglalkozások, alkalmazottak</td>
+                    </tr>
+                    <tr>
+                      <td>Szerepem</td>
+                      <td>Tervezés, felületkialakítás, konfiguráció, tesztelés</td>
+                    </tr>
+                    <tr>
+                      <td>Állapot</td>
+                      <td>Nyilvános videó és képernyőképek dokumentálják a működését.</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <h3>2.2 A fejlesztési cél</h3>
+                <p>
+                  A projektben az volt a fontos számomra, hogy egy kész relációs mintasémából olyan alkalmazást
+                  hozzak létre, amelyben az adatok nem elszigetelten, hanem üzleti folyamatokat idéző szerkezetben
+                  jelennek meg. Így az APEX használatának megtanulása mellett a képernyők közötti logikai összhangra
+                  és a kezelhetőségre is figyelmet fordítottam.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-3">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 3. FEJEZET</div>
+                <h2>3. Fő funkciók és képességek</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>3.1 Bejelentkezés és információs kezdőképernyő</h3>
+                <p>
+                  A rendszer bejelentkezési felülettel indul, majd egy rövid információs oldallal vezeti be a felhasználót.
+                  Ez letisztult nyitóélményt ad, és jól keretezi az alkalmazás további moduljait.
+                </p>
+                <h3>3.2 Áttekintő oldal és vizuális összefoglalás</h3>
+                <p>
+                  Az áttekintés oldalon táblázatos és grafikus elemek együtt jelennek meg. A régiókhoz, országokhoz
+                  és irodákhoz kapcsolódó adatok így nemcsak listázhatók, hanem gyorsan értelmezhetők is.
+                </p>
+                <h3>3.3 Törzsadatok karbantartása</h3>
+                <p>
+                  A régiók, országok, telephelyek, osztályok, foglalkozások és alkalmazottak külön modulokban kaptak helyet.
+                  Az oldalak a HR séma fő entitásait járják körül, és tipikus karbantartási műveletekhez illeszkednek.
+                </p>
+                <h3>3.4 Alkalmazotti adatkezelés és űrlaplogika</h3>
+                <p>
+                  Az alkalmazottak felvétele űrlapon történik, a kapcsolódó mezők pedig egymáshoz kötött
+                  kiválasztási logikával működnek. A képernyőképeken látható lokációválasztó és az ellenőrzések azt mutatják,
+                  hogy a projektben az adatkapcsolatok gyakorlati megjelenítésére is hangsúlyt fektettem.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-4">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 4. FEJEZET</div>
+                <h2>4. Képernyőképek és videós referencia</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3 id="kepernyokepek" style="scroll-margin-top: 110px;">4.1 Képernyőképek</h3>
+                <p>
+                  Az alábbi képek a HR alkalmazás különböző nézeteit mutatják be: a bejelentkezéstől és az
+                  áttekintő oldaltól kezdve a listanézeteken át egészen az alkalmazotti űrlapokig.
+                </p>
+                <div
+                  aria-label="HR alkalmazás képgaléria"
+                  class="project-history-gallery"
+                  data-project-gallery=""
+                >
+                  <div class="project-gallery-toolbar">
+                    <div>
+                      <strong data-project-toolbar-title="">1. Bejelentkezési felület</strong>
+                      <span data-project-toolbar-description="">A bejelentkezési képernyő egyszerű belépési pontot ad az alkalmazás használatához.</span>
+                    </div>
+                    <div aria-live="polite" class="project-gallery-counter">
+                      <span data-project-current="">1</span> / <span data-project-total="">4</span>
+                    </div>
+                  </div>
+                  <div class="project-gallery-stage">
+                    <button aria-label="Előző kép" class="project-gallery-nav project-gallery-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-gallery-viewport">
+                      <div class="project-gallery-track" data-project-track="">
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A bejelentkezési képernyő egyszerű belépési pontot ad az alkalmazás használatához."
+                          data-project-slide="0"
+                          data-project-title="Bejelentkezési felület"
+                        >
+                          <button
+                            aria-label="Bejelentkezési felület megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle APEX HR alkalmazás – bejelentkezési képernyő"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-application/hr01.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="Az áttekintő oldal táblázatos és grafikus összegzést ad a régiókhoz és irodákhoz kapcsolódó adatokról."
+                          data-project-slide="1"
+                          data-project-title="Áttekintő oldal"
+                        >
+                          <button
+                            aria-label="Áttekintő oldal megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle APEX HR alkalmazás – áttekintő oldal"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-application/hr02.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="A telephelyek listanézete a HR séma egyik fontos törzsadatcsoportját jeleníti meg táblázatos formában."
+                          data-project-slide="2"
+                          data-project-title="Telephelyek listanézete"
+                        >
+                          <button
+                            aria-label="Telephelyek listanézete megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle APEX HR alkalmazás – telephelyek listanézete"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-application/hr04.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="Az alkalmazott hozzáadása űrlap a mezőkapcsolatokat, ellenőrzéseket és az adatbeviteli folyamatot is jól szemlélteti."
+                          data-project-slide="3"
+                          data-project-title="Alkalmazott hozzáadása űrlap"
+                        >
+                          <button
+                            aria-label="Alkalmazott hozzáadása űrlap megnyitása nagy méretben"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle APEX HR alkalmazás – alkalmazott hozzáadása űrlap"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-application/hr05.webp"
+                            />
+                          </button>
+                        </figure>
+                      </div>
+                    </div>
+                    <button
+                      aria-label="Következő kép"
+                      class="project-gallery-nav project-gallery-next"
+                      type="button"
+                    >
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  aria-label="Nagyított kép"
+                  aria-modal="true"
+                  class="project-lightbox"
+                  data-project-lightbox=""
+                  hidden=""
+                  role="dialog"
+                >
+                  <div class="project-lightbox-backdrop" data-project-close=""></div>
+                  <div class="project-lightbox-panel" role="document">
+                    <button
+                      aria-label="Nagyított kép bezárása"
+                      class="project-lightbox-close"
+                      data-project-close=""
+                      type="button"
+                    >
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M6 6l12 12"></path>
+                        <path d="M18 6L6 18"></path>
+                      </svg>
+                    </button>
+                    <button aria-label="Előző kép" class="project-lightbox-nav project-lightbox-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-media">
+                      <img
+                        alt=""
+                        data-project-lightbox-image=""
+                        decoding="async"
+                        loading="lazy"
+                        src=""
+                      />
+                    </div>
+                    <button aria-label="Következő kép" class="project-lightbox-nav project-lightbox-next" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-caption">
+                      <strong data-project-lightbox-title=""></strong>
+                      <span data-project-lightbox-description=""></span>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 id="videoreferencia" style="scroll-margin-top: 110px;">4.2 Nyilvános videós referencia</h3>
+                <p>
+                  A 2022. december 11-én közzétett videó végigvezet az alkalmazás fő oldalain, a bejelentkezéstől
+                  az egyes HR modulokig.
+                  A felvétel narráció nélkül készült; a YouTube-on található
+                  fejezetjelölések segítségével az egyes funkciók közvetlenül elérhetők.
+                </p>
+                <p>
+                  A videóban a következő főbb szakaszok láthatók:
+                </p>
+                <ul>
+                  <li>Bejelentkezés.</li>
+                  <li>Információ.</li>
+                  <li>Áttekintés.</li>
+                  <li>Régiók.</li>
+                  <li>Országok.</li>
+                  <li>Telephelyek.</li>
+                  <li>Osztályok.</li>
+                  <li>Foglalkozások.</li>
+                  <li>Alkalmazottak.</li>
+                </ul>
+                <div class="project-video-embed">
+                  <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/ASXL3PSNzQk"
+                    title="HR alkalmazás – Oracle APEX"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="fejezet-5">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOKUMENTÁCIÓ · 5. FEJEZET</div>
+                <h2>5. Fejlesztési fókusz</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  Az Oracle APEX iránti érdeklődésemet az adattárházi fejlesztői munkám során felmerülő igények
+                  indították el. Számos esetben szükség van arra, hogy a felhasználók kontrollált keretek között
+                  módosíthassanak bizonyos adatokat vagy beállításokat, amelyek aztán egy riport elkészítését
+                  vagy egy adatbetöltési folyamat működését határozzák meg. Szerettem volna megismerni, hogyan
+                  lehet ezekhez a feladatokhoz közvetlenül az Oracle-adatbázisra épülő alkalmazásokat
+                  kialakítani.
+                </p>
+                <p>
+                  Úgy gondolom, hogy hosszú távon hatékonyabb lehet egy megfelelő jogosultságokkal és
+                  adatellenőrzésekkel ellátott felületet biztosítani a megrendelők számára, mint minden egyes
+                  változtatáshoz külön bekérni az adatokat és fejlesztői közreműködést igényelni. Egy ilyen
+                  megoldás kezdetben nagyobb fejlesztési ráfordítással járhat, de a rendszeresen ismétlődő
+                  manuális feladatok kiváltásával, a hibalehetőségek csökkentésével és a felhasználói önállóság
+                  növelésével idővel megtérülhet.
+                </p>
+                <p>
+                  Az ilyen alkalmazásoknál gyakran fontos a gyors megvalósítás, miközben a feladat összetettsége
+                  nem feltétlenül indokol egy nagyobb, egyedi szoftverfejlesztési projektet. Az Oracle APEX és a
+                  hasonló low-code fejlesztőeszközök megfelelő körülmények között hatékony megoldást kínálhatnak
+                  erre, különösen akkor, ha a szükséges adatmodell és adatbázisoldali üzleti logika már
+                  rendelkezésre áll.
+                </p>
+                <p>
+                  A HR alkalmazás elkészítése során azt gyakoroltam, hogyan lehet egy meglévő relációs
+                  adatmodellre áttekinthető felhasználói felületet, egységes navigációt és adatkarbantartó
+                  űrlapokat építeni. Számomra a projekt legfontosabb tanulsága az volt, hogy az
+                  adatbázis-fejlesztői ismeretek alkalmazásfejlesztési szemlélettel kiegészítve nemcsak az
+                  adatok feldolgozását, hanem az üzleti folyamatok egyszerűsítését és automatizálását is
+                  támogathatják.
+                </p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand footer-brand">
+              <span class="brand-mark"> GH </span>
+              <span>
+                <span class="brand-name"> HAJDU GERGELY </span>
+                <span class="brand-sub"> Data &amp; Analytics · Oracle DWH · AI </span>
+              </span>
+            </div>
+            <p>
+              Tapasztalat, tanulás és saját projektek egy helyen. A célom, hogy valós példákon keresztül mutassam meg,
+              hogyan dolgozom adat-, rendszer- és AI-támogatott környezetekben.
+            </p>
+            <div class="social-row">
+              <a
+                aria-label="GitHub"
+                class="social-btn"
+                href="https://github.com/gergelyhajdu"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/github.svg"
+                  width="24"
+                />
+                <span> GitHub </span>
+              </a>
+              <a
+                aria-label="YouTube"
+                class="social-btn"
+                href="https://www.youtube.com/@GergelyHajduData"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/youtube.svg"
+                  width="24"
+                />
+                <span> YouTube </span>
+              </a>
+              <a
+                aria-label="LinkedIn"
+                class="social-btn"
+                href="https://www.linkedin.com/in/gergely-hajdu-data/"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/linkedin.svg"
+                  width="24"
+                />
+                <span> LinkedIn </span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4>Navigáció</h4>
+            <a href="index.html"> Főoldal </a>
+            <a href="about.html"> Bemutatkozás </a>
+            <a href="projects.html"> Projektek </a>
+            <a href="learning.html"> Képzések </a>
+            <a href="notes.html"> Jegyzetek </a>
+            <a href="contact.html"> Kapcsolat </a>
+          </div>
+          <div>
+            <h4>Kapcsolat</h4>
+            <p>
+              Szakmai kapcsolatfelvételhez, tapasztalatcseréhez vagy portfólióval kapcsolatos visszajelzéshez az
+              elérhetőségeimet a Kapcsolat oldalon találod.
+            </p>
+            <a class="btn btn-secondary" href="contact.html"> Kapcsolati adatok → </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span> © 2026 Hajdu Gergely. Minden jog fenntartva. </span>
+          <span> AI-támogatott fejlesztés. </span>
+        </div>
+      </div>
+    </footer>
+    <button aria-label="Vissza az oldal tetejére" class="back-to-top" data-back-to-top="" type="button">↑</button>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/project-documentation-gallery.js"></script>
+  </body>
+</html>

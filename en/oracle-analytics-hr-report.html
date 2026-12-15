@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0b63f3" name="theme-color" />
+    <meta
+      content="Oracle Analytics-based HR report project. Built in 2023 on top of the Oracle HR schema, featuring map, chart and table-based analysis views."
+      name="description"
+    />
+    <link href="../favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="../favicon.ico" rel="icon" sizes="any" />
+    <link href="../favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="../favicon-192.png" rel="icon" sizes="192x192" type="image/png" />
+    <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+    <link href="../assets/css/project-documentation.css" rel="stylesheet" />
+    <title>HR Report – Oracle Analytics | Gergely Hajdu</title>
+    <meta content="HR Report – Oracle Analytics | Gergely Hajdu" property="og:title" />
+    <meta
+      content="A 2023 Oracle Analytics practice project built on the Oracle HR schema, with map-based, tabular and chart-driven report views."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://gergelyhajdu.hu/en/oracle-analytics-hr-report.html" property="og:url" />
+    <meta content="https://gergelyhajdu.hu/assets/img/hr-report/hrrip-hero.webp" property="og:image" />
+    <meta content="Gergely Hajdu" property="og:site_name" />
+    <meta content="en_US" property="og:locale" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="HR Report – Oracle Analytics" property="og:image:alt" />
+    <meta content="hu_HU" property="og:locale:alternate" />
+    <meta content="HR Report – Oracle Analytics" name="twitter:image:alt" />
+    <meta content="https://gergelyhajdu.hu/assets/img/hr-report/hrrip-hero.webp" name="twitter:image" />
+    <meta
+      content="A 2023 Oracle Analytics practice project built on the Oracle HR schema, with map-based, tabular and chart-driven report views."
+      name="twitter:description"
+    />
+    <meta content="HR Report – Oracle Analytics | Gergely Hajdu" name="twitter:title" />
+    <link href="https://gergelyhajdu.hu/en/oracle-analytics-hr-report.html" rel="canonical" />
+    <link href="https://gergelyhajdu.hu/" hreflang="x-default" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/en/oracle-analytics-hr-report.html" hreflang="en" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/hu/oracle-analytics-hr-report.html" hreflang="hu" rel="alternate" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"> GH </span>
+          <span>
+            <span class="brand-name"> GERGELY HAJDU </span>
+            <span class="brand-sub"> Oracle DWH Developer | SQL &amp; ETL/ELT </span>
+          </span>
+        </a>
+        <nav class="nav" data-nav="">
+          <a class="" href="index.html"> Home </a>
+          <a class="" href="about.html"> About </a>
+          <a class="active" href="projects.html"> Projects </a>
+          <a class="" href="learning.html"> Learning </a>
+          <a class="" href="notes.html"> Notes </a>
+          <a class="" href="contact.html"> Contact </a>
+        </nav>
+        <div class="header-actions">
+          <a class="lang-link" href="../hu/oracle-analytics-hr-report.html"> HU </a>
+          <button aria-expanded="false" aria-label="Menu" class="menu-btn" data-menu="" type="button">☰</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <div class="eyebrow">Project Overview</div>
+            <h1>HR Report <span class="accent">Oracle Analytics</span></h1>
+            <p>
+              This 2023 practice project was created to explore Oracle Analytics using data from the Oracle HR schema.
+              The goal was to design report pages that support quick overview and business-style interpretation through map,
+              chart and tabular views.
+            </p>
+          </div>
+          <div class="page-hero-art">
+            <img
+              alt="Oracle Analytics HR report – map and chart overview"
+              decoding="async"
+              height="576"
+              src="../assets/img/hr-report/hrrip-hero.webp"
+              width="768"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="documentation-section">
+        <div class="container">
+          <div class="documentation-flow">
+            <section class="doc-chapter doc-toc" id="table-of-contents">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · NAVIGATION</div>
+                <h2>Table of Contents</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>The table of contents provides direct access to the main parts of this project overview.</p>
+                <div class="doc-toc-grid">
+                  <a class="doc-toc-link" href="#chapter-1"><span>1.</span> Introduction</a>
+                  <a class="doc-toc-link" href="#chapter-2"><span>2.</span> Project Overview</a>
+                  <a class="doc-toc-link" href="#chapter-3"><span>3.</span> Reporting Focus and Visualisations</a>
+                  <a class="doc-toc-link" href="#chapter-4"><span>4.</span> Screenshots and Video Reference</a>
+                  <a class="doc-toc-link" href="#chapter-5"><span>5.</span> Development Focus</a>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-1">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 1</div>
+                <h2>1. Introduction</h2>
+              </header>
+              <article class="card documentation-card">
+                <p class="doc-lead">
+                  The goal of the project was to gain practical experience with Oracle Analytics, using data from the Oracle HR sample schema.
+                </p>
+                <p>
+                  During the implementation I focused on turning the underlying data into more than simple lists.
+                  The intention was to build visually readable analyses with maps, charts, summary indicators and detailed tables.
+                </p>
+                <p>
+                  The result is a multi-view report that presents HR data from the perspective of countries, cities, departments and jobs.
+                </p>
+                <p>
+                  The project is illustrated by the <a class="doc-link" href="#screenshots">screenshots</a> and
+                  the <a class="doc-link" href="#video-reference">YouTube video</a>.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-2">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 2</div>
+                <h2>2. Project Overview</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>2.1 Summary</h3>
+                <p>
+                  The HR report is an Oracle Analytics demonstration project that turns Oracle HR schema data into business-style visualisations.
+                  The main focus was on aggregation, clarity and presenting the same data from multiple analytical perspectives.
+                </p>
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Aspect</th>
+                      <th>Information</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Project name</td>
+                      <td>HR Report – Oracle Analytics</td>
+                    </tr>
+                    <tr>
+                      <td>Year</td>
+                      <td>2023</td>
+                    </tr>
+                    <tr>
+                      <td>Project type</td>
+                      <td>Data visualisation and reporting practice project</td>
+                    </tr>
+                    <tr>
+                      <td>Data source basis</td>
+                      <td>Oracle Database HR schema</td>
+                    </tr>
+                    <tr>
+                      <td>Technologies</td>
+                      <td>Oracle Analytics, PL/SQL, Oracle Database</td>
+                    </tr>
+                    <tr>
+                      <td>Main perspectives</td>
+                      <td>Countries, cities, departments, jobs</td>
+                    </tr>
+                    <tr>
+                      <td>My role</td>
+                      <td>Report design, visualisation setup, testing</td>
+                    </tr>
+                    <tr>
+                      <td>Status</td>
+                      <td>Its functionality is documented by a public video and screenshots.</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <h3>2.2 Development aim</h3>
+                <p>
+                  The central aim of the project was to transform the relational sample schema into report pages that are easy to read and visually informative.
+                  This provided practice not only in Oracle Analytics itself, but also in presenting structured data in a form that is easier to interpret from a business perspective.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-3">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 3</div>
+                <h2>3. Reporting Focus and Visualisations</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>3.1 Geographic perspectives: countries and cities</h3>
+                <p>
+                  Several views present the data in geographic form. Map-based visualisations help compare metrics related to countries and cities more quickly.
+                </p>
+                <h3>3.2 Organisational breakdown: departments and jobs</h3>
+                <p>
+                  The organisational views treat departments and jobs as separate analytical perspectives. This shows how the same underlying data can be reorganised according to different business questions.
+                </p>
+                <h3>3.3 Charts, KPIs and detailed tables</h3>
+                <p>
+                  The pages do not rely on charts alone. Visual summaries appear together with tables and aggregate indicators, so overview and detail remain available at the same time.
+                </p>
+                <h3>3.4 Interpreting data through visual tools</h3>
+                <p>
+                  One of the main exercises in the project was showing how the same data source can be presented through multiple report views in a way that remains informative, readable and visually organised.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-4">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 4</div>
+                <h2>4. Screenshots and Video Reference</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3 id="screenshots" style="scroll-margin-top: 110px;">4.1 Screenshots</h3>
+                <p>
+                  The following images present different analytical views of the HR report, including geographic, organisational and detailed report pages.
+                </p>
+                <div aria-label="HR report image gallery" class="project-history-gallery" data-project-gallery="">
+                  <div class="project-gallery-toolbar">
+                    <div>
+                      <strong data-project-toolbar-title="">1. Countries view</strong>
+                      <span data-project-toolbar-description="">The countries view summarises geographic data through maps and charts.</span>
+                    </div>
+                    <div aria-live="polite" class="project-gallery-counter">
+                      <span data-project-current="">1</span> / <span data-project-total="">4</span>
+                    </div>
+                  </div>
+                  <div class="project-gallery-stage">
+                    <button aria-label="Previous image" class="project-gallery-nav project-gallery-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-gallery-viewport">
+                      <div class="project-gallery-track" data-project-track="">
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The countries view summarises geographic data through maps and charts."
+                          data-project-slide="0"
+                          data-project-title="Countries view"
+                        >
+                          <button
+                            aria-label="Open countries view in large view"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle Analytics HR report – countries view"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-report/hrrip01.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The cities view presents the data through both geographic and comparative visual analysis."
+                          data-project-slide="1"
+                          data-project-title="Cities view"
+                        >
+                          <button
+                            aria-label="Open cities view in large view"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle Analytics HR report – cities view"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-report/hrrip02.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The departments view combines KPI elements, a detailed table and additional charts."
+                          data-project-slide="2"
+                          data-project-title="Departments view"
+                        >
+                          <button
+                            aria-label="Open departments view in large view"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle Analytics HR report – departments view"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-report/hrrip03.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The jobs view highlights category distribution and the relative weight of each group."
+                          data-project-slide="3"
+                          data-project-title="Jobs view"
+                        >
+                          <button
+                            aria-label="Open jobs view in large view"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle Analytics HR report – jobs view"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-report/hrrip04.webp"
+                            />
+                          </button>
+                        </figure>
+                      </div>
+                    </div>
+                    <button aria-label="Next image" class="project-gallery-nav project-gallery-next" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  aria-label="Enlarged image"
+                  aria-modal="true"
+                  class="project-lightbox"
+                  data-project-lightbox=""
+                  hidden=""
+                  role="dialog"
+                >
+                  <div class="project-lightbox-backdrop" data-project-close=""></div>
+                  <div class="project-lightbox-panel" role="document">
+                    <button
+                      aria-label="Close enlarged image"
+                      class="project-lightbox-close"
+                      data-project-close=""
+                      type="button"
+                    >
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M6 6l12 12"></path>
+                        <path d="M18 6L6 18"></path>
+                      </svg>
+                    </button>
+                    <button aria-label="Previous image" class="project-lightbox-nav project-lightbox-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-media">
+                      <img
+                        alt=""
+                        data-project-lightbox-image=""
+                        decoding="async"
+                        loading="lazy"
+                        src=""
+                      />
+                    </div>
+                    <button aria-label="Next image" class="project-lightbox-nav project-lightbox-next" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-caption">
+                      <strong data-project-lightbox-title=""></strong>
+                      <span data-project-lightbox-description=""></span>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 id="video-reference" style="scroll-margin-top: 110px;">4.2 Public video reference</h3>
+                <p>
+                  The video, published on 1 November 2023, presents the main report views and individual analysis pages.
+                  The recording has no narration; chapter markers on YouTube provide direct access to
+                  individual features.
+                </p>
+                <p>
+                  The video covers the following main sections:
+                </p>
+                <ul>
+                  <li>Introduction.</li>
+                  <li>Countries.</li>
+                  <li>Cities.</li>
+                  <li>Departments.</li>
+                  <li>Jobs.</li>
+                </ul>
+                <div class="project-video-embed">
+                  <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/QzXJO_mheqM"
+                    title="HR Report – Oracle Analytics"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-5">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 5</div>
+                <h2>5. Development Focus</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  I created this Oracle Analytics report because I see business intelligence (BI) as a field closely
+                  related to my work with Oracle databases. I wanted to gain practical experience in reporting and
+                  better understand how data stored in relational databases can be presented in a way that is
+                  meaningful from a business perspective.
+                </p>
+                <p>
+                  As a data warehouse developer, I believe it is important to understand not only the technical
+                  aspects of producing data, but also how business stakeholders intend to use it. Exploring
+                  reporting capabilities helps me better understand business requirements and why specific data,
+                  aggregations or breakdowns are needed.
+                </p>
+                <p>
+                  Through this project, I also practised presenting the same dataset from multiple perspectives and
+                  combining visual summaries with detailed information. Alongside Oracle Analytics, I have explored
+                  Microsoft Power BI and other BI tools, both through training courses and independent learning.
+                </p>
+                <p>
+                  I believe data professionals should have at least a basic understanding of reporting and data
+                  visualisation. I consider this knowledge valuable for my future work, as data-oriented thinking
+                  involves not only processing data but also understanding its business value and how it is used.
+                </p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand footer-brand">
+              <span class="brand-mark"> GH </span>
+              <span>
+                <span class="brand-name"> GERGELY HAJDU </span>
+                <span class="brand-sub"> Data &amp; Analytics · Oracle DWH · AI </span>
+              </span>
+            </div>
+            <p>
+              Experience, learning and personal projects in one place. My goal is to show how I work with real
+              examples across data, systems and AI-assisted environments.
+            </p>
+            <div class="social-row">
+              <a
+                aria-label="GitHub"
+                class="social-btn"
+                href="https://github.com/gergelyhajdu"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/github.svg"
+                  width="24"
+                />
+                <span> GitHub </span>
+              </a>
+              <a
+                aria-label="YouTube"
+                class="social-btn"
+                href="https://www.youtube.com/@GergelyHajduData"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/youtube.svg"
+                  width="24"
+                />
+                <span> YouTube </span>
+              </a>
+              <a
+                aria-label="LinkedIn"
+                class="social-btn"
+                href="https://www.linkedin.com/in/gergely-hajdu-data/"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/linkedin.svg"
+                  width="24"
+                />
+                <span> LinkedIn </span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <a href="index.html"> Home </a>
+            <a href="about.html"> About </a>
+            <a href="projects.html"> Projects </a>
+            <a href="learning.html"> Learning </a>
+            <a href="notes.html"> Notes </a>
+            <a href="contact.html"> Contact </a>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <p>
+              For professional contact, experience exchange or portfolio-related feedback, you can find my
+              details on the Contact page.
+            </p>
+            <a class="btn btn-secondary" href="contact.html"> Contact details → </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span> © 2026 Gergely Hajdu. All rights reserved. </span>
+          <span> AI-assisted development. </span>
+        </div>
+      </div>
+    </footer>
+    <button aria-label="Back to top" class="back-to-top" data-back-to-top="" type="button">↑</button>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/project-documentation-gallery.js"></script>
+  </body>
+</html>

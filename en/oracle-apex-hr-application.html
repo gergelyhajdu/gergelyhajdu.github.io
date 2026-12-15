@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#0b63f3" name="theme-color" />
+    <meta
+      content="Oracle APEX-based HR application project. Built in 2022 on top of the Oracle HR schema, featuring dashboards, list views and maintenance forms."
+      name="description"
+    />
+    <link href="../favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="../favicon.ico" rel="icon" sizes="any" />
+    <link href="../favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="../favicon-192.png" rel="icon" sizes="192x192" type="image/png" />
+    <link href="../apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="../assets/css/style.css" rel="stylesheet" />
+    <link href="../assets/css/project-documentation.css" rel="stylesheet" />
+    <title>HR Application – Oracle APEX | Gergely Hajdu</title>
+    <meta content="HR Application – Oracle APEX | Gergely Hajdu" property="og:title" />
+    <meta
+      content="A 2022 Oracle APEX practice project built on the Oracle HR schema, with dashboards, list views and data maintenance screens."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://gergelyhajdu.hu/en/oracle-apex-hr-application.html" property="og:url" />
+    <meta content="https://gergelyhajdu.hu/assets/img/hr-application/hr-hero.webp" property="og:image" />
+    <meta content="Gergely Hajdu" property="og:site_name" />
+    <meta content="en_US" property="og:locale" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="HR Application – Oracle APEX" property="og:image:alt" />
+    <meta content="hu_HU" property="og:locale:alternate" />
+    <meta content="HR Application – Oracle APEX" name="twitter:image:alt" />
+    <meta content="https://gergelyhajdu.hu/assets/img/hr-application/hr-hero.webp" name="twitter:image" />
+    <meta
+      content="A 2022 Oracle APEX practice project built on the Oracle HR schema, with dashboards, list views and data maintenance screens."
+      name="twitter:description"
+    />
+    <meta content="HR Application – Oracle APEX | Gergely Hajdu" name="twitter:title" />
+    <link href="https://gergelyhajdu.hu/en/oracle-apex-hr-application.html" rel="canonical" />
+    <link href="https://gergelyhajdu.hu/" hreflang="x-default" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/en/oracle-apex-hr-application.html" hreflang="en" rel="alternate" />
+    <link href="https://gergelyhajdu.hu/hu/oracle-apex-hr-application.html" hreflang="hu" rel="alternate" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"> GH </span>
+          <span>
+            <span class="brand-name"> GERGELY HAJDU </span>
+            <span class="brand-sub"> Oracle DWH Developer | SQL &amp; ETL/ELT </span>
+          </span>
+        </a>
+        <nav class="nav" data-nav="">
+          <a class="" href="index.html"> Home </a>
+          <a class="" href="about.html"> About </a>
+          <a class="active" href="projects.html"> Projects </a>
+          <a class="" href="learning.html"> Learning </a>
+          <a class="" href="notes.html"> Notes </a>
+          <a class="" href="contact.html"> Contact </a>
+        </nav>
+        <div class="header-actions">
+          <a class="lang-link" href="../hu/oracle-apex-hr-application.html"> HU </a>
+          <button aria-expanded="false" aria-label="Menu" class="menu-btn" data-menu="" type="button">☰</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <div class="eyebrow">Project Overview</div>
+            <h1>HR Application <span class="accent">Oracle APEX</span></h1>
+            <p>
+              This 2022 practice project was created to explore Oracle APEX using the Oracle HR sample schema.
+              The goal was to build a clear web application that manages multiple related entities and combines
+              dashboards, list views and administration-oriented maintenance forms in a single solution.
+            </p>
+          </div>
+          <div class="page-hero-art">
+            <img
+              alt="Oracle APEX HR application – employee entry and location selection"
+              decoding="async"
+              height="576"
+              src="../assets/img/hr-application/hr-hero.webp"
+              width="768"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="documentation-section">
+        <div class="container">
+          <div class="documentation-flow">
+            <section class="doc-chapter doc-toc" id="table-of-contents">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · NAVIGATION</div>
+                <h2>Table of Contents</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>The table of contents provides direct access to the main parts of this project overview.</p>
+                <div class="doc-toc-grid">
+                  <a class="doc-toc-link" href="#chapter-1"><span>1.</span> Introduction</a>
+                  <a class="doc-toc-link" href="#chapter-2"><span>2.</span> Project Overview</a>
+                  <a class="doc-toc-link" href="#chapter-3"><span>3.</span> Main Functions and Capabilities</a>
+                  <a class="doc-toc-link" href="#chapter-4"><span>4.</span> Screenshots and Video Reference</a>
+                  <a class="doc-toc-link" href="#chapter-5"><span>5.</span> Development Focus</a>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-1">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 1</div>
+                <h2>1. Introduction</h2>
+              </header>
+              <article class="card documentation-card">
+                <p class="doc-lead">
+                  The project was built to gain practical experience with Oracle APEX using the well-known
+                  Oracle Database HR sample schema.
+                </p>
+                <p>
+                  During the implementation I wanted to do more than simply list tables and records. The aim was to turn the sample
+                  data into a web application where related entities, overview pages and maintenance tasks work together in a clear structure.
+                </p>
+                <p>
+                  The resulting screens show APEX navigation, interactive reporting, form-based data handling and the logical relationships
+                  that matter in a classic HR-style application.
+                </p>
+                <p>
+                  The project is illustrated by the <a class="doc-link" href="#screenshots">screenshots</a> and
+                  the <a class="doc-link" href="#video-reference">YouTube video</a>.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-2">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 2</div>
+                <h2>2. Project Overview</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>2.1 Summary</h3>
+                <p>
+                  The goal of the project was to create an HR-themed Oracle APEX application that connects multiple entities.
+                  The solution is based on the Oracle HR schema and includes an overview page, list views and data entry screens
+                  alongside the core business data structures.
+                </p>
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Aspect</th>
+                      <th>Information</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Project name</td>
+                      <td>HR Application – Oracle APEX</td>
+                    </tr>
+                    <tr>
+                      <td>Year</td>
+                      <td>2022</td>
+                    </tr>
+                    <tr>
+                      <td>Project type</td>
+                      <td>Low-code web application with HR sample data</td>
+                    </tr>
+                    <tr>
+                      <td>Data model basis</td>
+                      <td>Oracle Database HR schema</td>
+                    </tr>
+                    <tr>
+                      <td>Technologies</td>
+                      <td>Oracle APEX, PL/SQL, Oracle Database</td>
+                    </tr>
+                    <tr>
+                      <td>Main modules</td>
+                      <td>Regions, countries, locations, departments, jobs, employees</td>
+                    </tr>
+                    <tr>
+                      <td>My role</td>
+                      <td>Design, screen implementation, configuration, testing</td>
+                    </tr>
+                    <tr>
+                      <td>Status</td>
+                      <td>Its functionality is documented by a public video and screenshots.</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <h3>2.2 Development aim</h3>
+                <p>
+                  What mattered most in this project was transforming a ready-made relational sample schema into an application where data is not only stored,
+                  but presented in a way that resembles real business usage. This meant paying attention not just to learning APEX itself,
+                  but also to consistency between screens and overall usability.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-3">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 3</div>
+                <h2>3. Main Functions and Capabilities</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3>3.1 Login and introductory screen</h3>
+                <p>
+                  The application starts with a login page, followed by a short information screen. This provides a clean entry point and frames the remaining modules.
+                </p>
+                <h3>3.2 Overview dashboard and visual summary</h3>
+                <p>
+                  The overview page combines tabular and graphical elements. Region-, country- and office-related data can be reviewed not only through lists,
+                  but also through quick visual summaries.
+                </p>
+                <h3>3.3 Master data maintenance</h3>
+                <p>
+                  Regions, countries, locations, departments, jobs and employees each appear as dedicated modules. These screens cover the main entities of the HR schema
+                  and fit typical maintenance-oriented workflows.
+                </p>
+                <h3>3.4 Employee data handling and form logic</h3>
+                <p>
+                  Employee creation takes place through a structured form, while related fields use linked selection logic.
+                  The screenshots also show location selection and validation behaviour, highlighting the practical use of entity relationships.
+                </p>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-4">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 4</div>
+                <h2>4. Screenshots and Video Reference</h2>
+              </header>
+              <article class="card documentation-card">
+                <h3 id="screenshots" style="scroll-margin-top: 110px;">4.1 Screenshots</h3>
+                <p>
+                  The following images present different views of the HR application, from login and the overview dashboard to list screens and employee forms.
+                </p>
+                <div aria-label="HR application image gallery" class="project-history-gallery" data-project-gallery="">
+                  <div class="project-gallery-toolbar">
+                    <div>
+                      <strong data-project-toolbar-title="">1. Login screen</strong>
+                      <span data-project-toolbar-description="">The login page provides a simple and focused entry point for the application.</span>
+                    </div>
+                    <div aria-live="polite" class="project-gallery-counter">
+                      <span data-project-current="">1</span> / <span data-project-total="">4</span>
+                    </div>
+                  </div>
+                  <div class="project-gallery-stage">
+                    <button aria-label="Previous image" class="project-gallery-nav project-gallery-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-gallery-viewport">
+                      <div class="project-gallery-track" data-project-track="">
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The login page provides a simple and focused entry point for the application."
+                          data-project-slide="0"
+                          data-project-title="Login screen"
+                        >
+                          <button
+                            aria-label="Open login screen in large view"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle APEX HR application – login screen"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-application/hr01.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The overview page combines tables and charts to summarise region- and office-related data."
+                          data-project-slide="1"
+                          data-project-title="Overview dashboard"
+                        >
+                          <button
+                            aria-label="Open overview dashboard in large view"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle APEX HR application – overview dashboard"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-application/hr02.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The locations screen presents one of the core master data groups of the HR schema in list form."
+                          data-project-slide="2"
+                          data-project-title="Locations list view"
+                        >
+                          <button
+                            aria-label="Open locations list view in large view"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle APEX HR application – locations list view"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-application/hr04.webp"
+                            />
+                          </button>
+                        </figure>
+                        <figure
+                          class="project-gallery-slide"
+                          data-project-description="The employee entry form highlights field relationships, validations and the input workflow."
+                          data-project-slide="3"
+                          data-project-title="Employee entry form"
+                        >
+                          <button
+                            aria-label="Open employee entry form in large view"
+                            class="project-gallery-open"
+                            type="button"
+                          >
+                            <img
+                              alt="Oracle APEX HR application – employee entry form"
+                              decoding="async"
+                              loading="lazy"
+                              height="1080"
+                              width="1920"
+                              src="../assets/img/hr-application/hr05.webp"
+                            />
+                          </button>
+                        </figure>
+                      </div>
+                    </div>
+                    <button aria-label="Next image" class="project-gallery-nav project-gallery-next" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div
+                  aria-label="Enlarged image"
+                  aria-modal="true"
+                  class="project-lightbox"
+                  data-project-lightbox=""
+                  hidden=""
+                  role="dialog"
+                >
+                  <div class="project-lightbox-backdrop" data-project-close=""></div>
+                  <div class="project-lightbox-panel" role="document">
+                    <button
+                      aria-label="Close enlarged image"
+                      class="project-lightbox-close"
+                      data-project-close=""
+                      type="button"
+                    >
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M6 6l12 12"></path>
+                        <path d="M18 6L6 18"></path>
+                      </svg>
+                    </button>
+                    <button aria-label="Previous image" class="project-lightbox-nav project-lightbox-prev" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-media">
+                      <img
+                        alt=""
+                        data-project-lightbox-image=""
+                        decoding="async"
+                        loading="lazy"
+                        src=""
+                      />
+                    </div>
+                    <button aria-label="Next image" class="project-lightbox-nav project-lightbox-next" type="button">
+                      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                        <path d="M9 6l6 6-6 6"></path>
+                      </svg>
+                    </button>
+                    <div class="project-lightbox-caption">
+                      <strong data-project-lightbox-title=""></strong>
+                      <span data-project-lightbox-description=""></span>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 id="video-reference" style="scroll-margin-top: 110px;">4.2 Public video reference</h3>
+                <p>
+                  The video, published on 11 December 2022, walks through the main pages of the application, from login
+                  to the different HR modules.
+                  The recording has no narration; chapter markers on YouTube provide direct access to
+                  individual features.
+                </p>
+                <p>
+                  The video covers the following main sections:
+                </p>
+                <ul>
+                  <li>Login.</li>
+                  <li>Information.</li>
+                  <li>Overview.</li>
+                  <li>Regions.</li>
+                  <li>Countries.</li>
+                  <li>Locations.</li>
+                  <li>Departments.</li>
+                  <li>Jobs.</li>
+                  <li>Employees.</li>
+                </ul>
+                <div class="project-video-embed">
+                  <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube.com/embed/ASXL3PSNzQk"
+                    title="HR Application – Oracle APEX"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </article>
+            </section>
+
+            <section class="doc-chapter" id="chapter-5">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 5</div>
+                <h2>5. Development Focus</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  My interest in Oracle APEX grew out of requirements I encountered in my work as a data
+                  warehouse developer. In many cases, users need a controlled way to modify certain data or
+                  settings that determine how a report is generated or how a data loading process operates. I
+                  wanted to explore how applications built directly on Oracle Database could support these
+                  tasks.
+                </p>
+                <p>
+                  I believe that, in the long term, providing customers with a user interface equipped with
+                  appropriate access controls and data validation can be more efficient than requesting data
+                  separately for every change and requiring developer involvement. Such a solution may require
+                  more initial development effort, but it can pay off over time by replacing repetitive manual
+                  tasks, reducing the potential for errors and giving users greater independence.
+                </p>
+                <p>
+                  These applications often need to be delivered quickly, while the complexity of the task may
+                  not justify a larger custom software development project. Oracle APEX and similar low-code
+                  development tools can offer an efficient solution in suitable circumstances, particularly when
+                  the required data model and database-side business logic are already in place.
+                </p>
+                <p>
+                  While building the HR application, I practised creating a clear user interface, consistent
+                  navigation and data maintenance forms on top of an existing relational data model. For me, the
+                  main lesson was that combining database development skills with an application development
+                  mindset can support not only data processing but also the simplification and automation of
+                  business processes.
+                </p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand footer-brand">
+              <span class="brand-mark"> GH </span>
+              <span>
+                <span class="brand-name"> GERGELY HAJDU </span>
+                <span class="brand-sub"> Data &amp; Analytics · Oracle DWH · AI </span>
+              </span>
+            </div>
+            <p>
+              Experience, learning and personal projects in one place. My goal is to show how I work with real
+              examples across data, systems and AI-assisted environments.
+            </p>
+            <div class="social-row">
+              <a
+                aria-label="GitHub"
+                class="social-btn"
+                href="https://github.com/gergelyhajdu"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/github.svg"
+                  width="24"
+                />
+                <span> GitHub </span>
+              </a>
+              <a
+                aria-label="YouTube"
+                class="social-btn"
+                href="https://www.youtube.com/@GergelyHajduData"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/youtube.svg"
+                  width="24"
+                />
+                <span> YouTube </span>
+              </a>
+              <a
+                aria-label="LinkedIn"
+                class="social-btn"
+                href="https://www.linkedin.com/in/gergely-hajdu-data/"
+                rel="noopener"
+                target="_blank"
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  height="24"
+                  loading="lazy"
+                  src="../assets/img/social/linkedin.svg"
+                  width="24"
+                />
+                <span> LinkedIn </span>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4>Navigation</h4>
+            <a href="index.html"> Home </a>
+            <a href="about.html"> About </a>
+            <a href="projects.html"> Projects </a>
+            <a href="learning.html"> Learning </a>
+            <a href="notes.html"> Notes </a>
+            <a href="contact.html"> Contact </a>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <p>
+              For professional contact, experience exchange or portfolio-related feedback, you can find my
+              details on the Contact page.
+            </p>
+            <a class="btn btn-secondary" href="contact.html"> Contact details → </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span> © 2026 Gergely Hajdu. All rights reserved. </span>
+          <span> AI-assisted development. </span>
+        </div>
+      </div>
+    </footer>
+    <button aria-label="Back to top" class="back-to-top" data-back-to-top="" type="button">↑</button>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/project-documentation-gallery.js"></script>
+  </body>
+</html>
