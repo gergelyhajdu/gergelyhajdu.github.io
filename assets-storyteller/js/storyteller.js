@@ -1,0 +1,1370 @@
+/* Fejlesztette: Hajdu Gergely, gergelyhajdu.hu */
+(() => {
+  'use strict';
+
+  const STAT_KEYS = ['health', 'attack', 'defense'];
+  const DEFEAT_SCENE_ID = 9999999;
+  const VIDEO_EXTENSIONS = ['.mp4', '.webm', '.ogg', '.ogv', '.mov', '.m4v'];
+  const AUDIO_EXTENSIONS = ['.mp3', '.wav', '.m4a', '.aac', '.flac'];
+
+  const MESSAGES = {
+    hu: {
+      sceneBadge: (id) => `Jelenet #${id}`,
+      restart: 'Újrakezdés',
+      endingNotice: 'A kaland véget ért. Újrakezdéssel felfedezhetsz egy másik utat.',
+      defeatNotice: 'A hős életereje 0-ra csökkent, ezért a kaland véget ért. Kezdd újra, és próbálj másik utat!',
+      translationFallbackNotice: '',
+      healthBarAria: (hp, max) => `Életerő: ${hp} / ${max}`,
+      narrationAudioAria: 'Jelenet hangalámondása',
+      enemyLabel: 'Ellenség',
+      enemyStatLabels: {
+        health: 'Életerő',
+        attack: 'Támadás',
+        defense: 'Védelem'
+      },
+      combat: {
+        enemyHit: (enemyAtk, heroDef, dmg) =>
+          `Az ellenfél megütött (támadása ${enemyAtk} > védelmed ${heroDef}): -${dmg} életerő.`,
+        enemyBlocked: (enemyAtk, heroDef) =>
+          `Kivédted az ellenfél csapását (védelmed ${heroDef} ≥ támadása ${enemyAtk}): nem veszítettél életerőt.`,
+        heroCounterWeak: (heroAtk, enemyDef) =>
+          `A támadásod nem haladta meg az ellenfél védelmét (${heroAtk} ≤ ${enemyDef}): -1 életerő.`,
+        heroCounterStrong: (heroAtk, enemyDef) =>
+          `A támadásod áttörte az ellenfél védelmét (${heroAtk} > ${enemyDef}): nem veszítettél életerőt.`,
+        defeatedSummary: 'Az összecsapásban az életerőd 0-ra csökkent.'
+      },
+      errors: {
+        loadFailed: 'A történet adatfájlja nem tölthető be. Ellenőrizd a fájl elérhetőségét, és próbáld újra később.',
+        fileProtocolBlocked:
+          'A történet JSON adatfájlja közvetlen fájlmegnyitáskor (file://) a böngésző biztonsági korlátozása miatt nem tölthető be. Nyisd meg az oldalt helyi statikus HTTP-kiszolgálón vagy GitHub Pages-en.',
+        invalidData: 'A történet adatfájlja hibás vagy hiányos szerkezetű.',
+        missingStartScene: (id) => `A kezdőjelenet (ID: ${id}) nem található a történet adatfájljában.`,
+        missingNextScene: (id) => `Hibás választás: a(z) ${id} azonosítójú jelenet nem található a történetben.`,
+        mediaLoadFailed: 'A jelenethez tartozó médiafájl nem tölthető be.'
+      }
+    },
+    en: {
+      sceneBadge: (id) => `Scene #${id}`,
+      restart: 'Restart',
+      endingNotice: 'The adventure has ended. Restart to explore a different path.',
+      defeatNotice: 'Your hero’s health has dropped to 0, ending the adventure. Restart to try a different path.',
+      translationFallbackNotice:
+        'Note: Parts of this scene are currently shown in Hungarian while the English translation is in progress.',
+      healthBarAria: (hp, max) => `Health: ${hp} / ${max}`,
+      narrationAudioAria: 'Scene narration audio',
+      enemyLabel: 'Enemy',
+      enemyStatLabels: {
+        health: 'Health',
+        attack: 'Attack',
+        defense: 'Defense'
+      },
+      combat: {
+        enemyHit: (enemyAtk, heroDef, dmg) =>
+          `The enemy struck you (attack ${enemyAtk} > your defense ${heroDef}): -${dmg} health.`,
+        enemyBlocked: (enemyAtk, heroDef) =>
+          `You blocked the enemy’s strike (your defense ${heroDef} ≥ attack ${enemyAtk}): 0 damage.`,
+        heroCounterWeak: (heroAtk, enemyDef) =>
+          `Your attack did not exceed the enemy’s defense (${heroAtk} ≤ ${enemyDef}): -1 health.`,
+        heroCounterStrong: (heroAtk, enemyDef) =>
+          `Your attack broke through the enemy’s defense (${heroAtk} > ${enemyDef}): no health lost.`,
+        defeatedSummary: 'Your health dropped to 0 during the encounter.'
+      },
+      errors: {
+        loadFailed: 'The story data file could not be loaded. Please check the file path and try again later.',
+        fileProtocolBlocked:
+          'The story JSON file cannot be loaded when opened directly via file:// due to browser security restrictions. Open the page through a local static HTTP server or GitHub Pages.',
+        invalidData: 'The story data file has an invalid or incomplete structure.',
+        missingStartScene: (id) => `The starting scene (ID: ${id}) could not be found in the story data file.`,
+        missingNextScene: (id) => `Invalid choice: scene ID ${id} could not be found in the story.`,
+        mediaLoadFailed: 'The media file for this scene could not be loaded.'
+      }
+    }
+  };
+
+  function getLanguage(root) {
+    const raw = (root.getAttribute('data-lang') || document.documentElement.lang || 'hu').trim().toLowerCase();
+    return raw.startsWith('hu') ? 'hu' : 'en';
+  }
+
+  function isFiniteNumber(value) {
+    return typeof value === 'number' && Number.isFinite(value);
+  }
+
+  function isValidLocalizedText(value) {
+    if (typeof value === 'string') {
+      return true;
+    }
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      return false;
+    }
+    const hasHu = typeof value.hu === 'string';
+    const hasEn = typeof value.en === 'string';
+    const validHu = value.hu === undefined || value.hu === null || hasHu;
+    const validEn = value.en === undefined || value.en === null || hasEn;
+    return (hasHu || hasEn) && validHu && validEn;
+  }
+
+  function resolveLocalizedText(value, lang) {
+    if (typeof value === 'string') {
+      return { text: value, usedHungarianFallback: false };
+    }
+    if (!value || typeof value !== 'object') {
+      return { text: '', usedHungarianFallback: false };
+    }
+
+    const huText = typeof value.hu === 'string' ? value.hu : '';
+    const enText = typeof value.en === 'string' ? value.en : '';
+
+    if (lang === 'en') {
+      if (enText.trim().length > 0) {
+        return { text: enText, usedHungarianFallback: false };
+      }
+      if (huText.trim().length > 0) {
+        return { text: huText, usedHungarianFallback: true };
+      }
+      return { text: '', usedHungarianFallback: false };
+    }
+
+    if (huText.trim().length > 0) {
+      return { text: huText, usedHungarianFallback: false };
+    }
+    return { text: enText, usedHungarianFallback: false };
+  }
+
+  function isSafeRelativePath(src) {
+    if (typeof src !== 'string') {
+      return false;
+    }
+    const trimmed = src.trim();
+    if (!trimmed) {
+      return false;
+    }
+    // Reject backslashes, control characters, protocol-relative URLs, and URI schemes (http:, https:, javascript:, data:, etc.)
+    if (
+      trimmed.includes('\\') ||
+      /[\u0000-\u001f\u007f]/.test(trimmed) ||
+      trimmed.startsWith('//') ||
+      /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)
+    ) {
+      return false;
+    }
+    return true;
+  }
+
+  function isSafeHttpsUrl(src) {
+    if (typeof src !== 'string') {
+      return false;
+    }
+    const trimmed = src.trim();
+    if (!trimmed) {
+      return false;
+    }
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'https:' && Boolean(parsed.hostname);
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function isSafeImageSrc(src) {
+    return isSafeRelativePath(src) || isSafeHttpsUrl(src);
+  }
+
+  function isSafeAudioSrc(src) {
+    return isSafeRelativePath(src) || isSafeHttpsUrl(src);
+  }
+
+  function parseYouTubeVideoId(src) {
+    if (typeof src !== 'string') {
+      return null;
+    }
+    const trimmed = src.trim();
+    if (!trimmed) {
+      return null;
+    }
+    let parsed;
+    try {
+      parsed = new URL(trimmed);
+    } catch (_err) {
+      return null;
+    }
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return null;
+    }
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '').replace(/^m\./, '');
+    let candidate = '';
+
+    if (host === 'youtu.be') {
+      candidate = parsed.pathname.replace(/^\/+/, '').split('/')[0] || '';
+    } else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+      const parts = parsed.pathname.split('/').filter(Boolean);
+      if (parsed.pathname === '/watch') {
+        candidate = parsed.searchParams.get('v') || '';
+      } else if (parts.length >= 2 && (parts[0] === 'embed' || parts[0] === 'shorts' || parts[0] === 'live')) {
+        candidate = parts[1];
+      }
+    } else {
+      return null;
+    }
+
+    return /^[a-zA-Z0-9_-]{11}$/.test(candidate) ? candidate : null;
+  }
+
+  function detectMediaType(media) {
+    if (media.type === 'image' || media.type === 'audio') {
+      return media.type;
+    }
+    if (media.type === 'video' || media.type === 'youtube') {
+      return 'video';
+    }
+    if (parseYouTubeVideoId(media.src)) {
+      return 'video';
+    }
+    const cleanPath = String(media.src || '').split(/[?#]/)[0].toLowerCase();
+    if (AUDIO_EXTENSIONS.some((ext) => cleanPath.endsWith(ext))) {
+      return 'audio';
+    }
+    if (VIDEO_EXTENSIONS.some((ext) => cleanPath.endsWith(ext))) {
+      return 'video';
+    }
+    return 'image';
+  }
+
+  function validateStoryData(data, ui) {
+    if (!data || typeof data !== 'object') {
+      return { error: ui.errors.invalidData };
+    }
+
+    if (!isFiniteNumber(data.startSceneId)) {
+      return { error: ui.errors.invalidData };
+    }
+
+    if (!data.initialStats || typeof data.initialStats !== 'object') {
+      return { error: ui.errors.invalidData };
+    }
+
+    for (const key of STAT_KEYS) {
+      if (!isFiniteNumber(data.initialStats[key])) {
+        return { error: ui.errors.invalidData };
+      }
+    }
+
+    if (!Array.isArray(data.scenes) || data.scenes.length === 0) {
+      return { error: ui.errors.invalidData };
+    }
+
+    const sceneMap = new Map();
+    for (const scene of data.scenes) {
+      if (
+        !scene ||
+        typeof scene !== 'object' ||
+        !isFiniteNumber(scene.id) ||
+        !isValidLocalizedText(scene.title) ||
+        !isValidLocalizedText(scene.text)
+      ) {
+        return { error: ui.errors.invalidData };
+      }
+      if (scene.enemy !== undefined && scene.enemy !== null) {
+        if (
+          typeof scene.enemy !== 'object' ||
+          Array.isArray(scene.enemy) ||
+          !isValidLocalizedText(scene.enemy.name) ||
+          !isFiniteNumber(scene.enemy.health) ||
+          !isFiniteNumber(scene.enemy.attack) ||
+          !isFiniteNumber(scene.enemy.defense)
+        ) {
+          return { error: ui.errors.invalidData };
+        }
+      }
+      if (scene.choices !== undefined) {
+        if (!Array.isArray(scene.choices)) {
+          return { error: ui.errors.invalidData };
+        }
+        for (const choice of scene.choices) {
+          if (!choice || typeof choice !== 'object' || !isValidLocalizedText(choice.text)) {
+            return { error: ui.errors.invalidData };
+          }
+        }
+      }
+      if (sceneMap.has(scene.id)) {
+        return { error: ui.errors.invalidData };
+      }
+      sceneMap.set(scene.id, scene);
+    }
+
+    if (!sceneMap.has(data.startSceneId)) {
+      return { error: ui.errors.missingStartScene(data.startSceneId) };
+    }
+
+    return {
+      story: {
+        startSceneId: data.startSceneId,
+        enableSceneJump: data.enableSceneJump === true,
+        initialStats: {
+          health: Math.max(0, data.initialStats.health),
+          attack: Math.max(0, data.initialStats.attack),
+          defense: Math.max(0, data.initialStats.defense)
+        }
+      },
+      sceneMap
+    };
+  }
+
+  function getSceneEnemy(scene) {
+    if (!scene || !scene.enemy || typeof scene.enemy !== 'object') {
+      return null;
+    }
+    return {
+      name: scene.enemy.name,
+      health: Math.max(0, scene.enemy.health),
+      attack: Math.max(0, scene.enemy.attack),
+      defense: Math.max(0, scene.enemy.defense)
+    };
+  }
+
+  function resolveEnemyCombat(heroStats, enemy) {
+    const nextStats = {
+      health: heroStats.health,
+      attack: heroStats.attack,
+      defense: heroStats.defense
+    };
+    let enemyHitDamage = 0;
+    let counterDamage = 0;
+    let defeated = false;
+    let defeatedAtStep = 0;
+
+    // Step 1: Enemy strikes first upon arrival
+    if (nextStats.defense < enemy.attack) {
+      enemyHitDamage = enemy.attack - nextStats.defense;
+      nextStats.health = Math.max(0, nextStats.health - enemyHitDamage);
+      if (nextStats.health <= 0) {
+        defeated = true;
+        defeatedAtStep = 1;
+      }
+    }
+
+    // Step 2: Hero counter-attacks (only if hero survived Step 1)
+    if (!defeated) {
+      if (nextStats.attack <= enemy.defense) {
+        counterDamage = 1;
+        nextStats.health = Math.max(0, nextStats.health - 1);
+        if (nextStats.health <= 0) {
+          defeated = true;
+          defeatedAtStep = 2;
+        }
+      }
+    }
+
+    return {
+      stats: nextStats,
+      combat: {
+        enemyName: enemy.name,
+        enemyStats: {
+          health: enemy.health,
+          attack: enemy.attack,
+          defense: enemy.defense
+        },
+        heroDefense: nextStats.defense,
+        heroAttack: nextStats.attack,
+        enemyHitDamage,
+        counterDamage,
+        defeated,
+        defeatedAtStep
+      }
+    };
+  }
+
+  function sanitizeSavedCombat(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return null;
+    }
+    if (
+      !isFiniteNumber(raw.sourceSceneId) ||
+      !raw.enemyStats ||
+      typeof raw.enemyStats !== 'object' ||
+      !isFiniteNumber(raw.enemyStats.health) ||
+      !isFiniteNumber(raw.enemyStats.attack) ||
+      !isFiniteNumber(raw.enemyStats.defense) ||
+      !isFiniteNumber(raw.heroDefense) ||
+      !isFiniteNumber(raw.heroAttack) ||
+      !isFiniteNumber(raw.enemyHitDamage) ||
+      !isFiniteNumber(raw.counterDamage)
+    ) {
+      return null;
+    }
+    return {
+      sourceSceneId: raw.sourceSceneId,
+      enemyName: isValidLocalizedText(raw.enemyName) ? raw.enemyName : { hu: '', en: '' },
+      enemyStats: {
+        health: Math.max(0, raw.enemyStats.health),
+        attack: Math.max(0, raw.enemyStats.attack),
+        defense: Math.max(0, raw.enemyStats.defense)
+      },
+      heroDefense: Math.max(0, raw.heroDefense),
+      heroAttack: Math.max(0, raw.heroAttack),
+      enemyHitDamage: Math.max(0, raw.enemyHitDamage),
+      counterDamage: Math.max(0, raw.counterDamage),
+      defeated: raw.defeated === true,
+      defeatedAtStep: isFiniteNumber(raw.defeatedAtStep) ? raw.defeatedAtStep : 0
+    };
+  }
+
+  function createInitialState(story) {
+    return {
+      sceneId: story.startSceneId,
+      stats: {
+        health: story.initialStats.health,
+        attack: story.initialStats.attack,
+        defense: story.initialStats.defense
+      },
+      maxHealth: Math.max(story.initialStats.health, 1),
+      combat: null
+    };
+  }
+
+  function loadSavedState(storageKey, story, sceneMap) {
+    try {
+      const raw = window.localStorage.getItem(storageKey);
+      if (!raw) {
+        return { state: createInitialState(story), wasRestored: false };
+      }
+      const parsed = JSON.parse(raw);
+      if (
+        !parsed ||
+        typeof parsed !== 'object' ||
+        !isFiniteNumber(parsed.sceneId) ||
+        !sceneMap.has(parsed.sceneId) ||
+        !parsed.stats ||
+        typeof parsed.stats !== 'object'
+      ) {
+        return { state: createInitialState(story), wasRestored: false };
+      }
+
+      const restoredStats = {};
+      for (const key of STAT_KEYS) {
+        if (!isFiniteNumber(parsed.stats[key])) {
+          return { state: createInitialState(story), wasRestored: false };
+        }
+        restoredStats[key] = Math.max(0, parsed.stats[key]);
+      }
+
+      const restoredMaxHealth = isFiniteNumber(parsed.maxHealth)
+        ? Math.max(parsed.maxHealth, restoredStats.health, 1)
+        : Math.max(story.initialStats.health, restoredStats.health, 1);
+
+      return {
+        state: {
+          sceneId: parsed.sceneId,
+          stats: restoredStats,
+          maxHealth: restoredMaxHealth,
+          combat: sanitizeSavedCombat(parsed.combat)
+        },
+        wasRestored: true
+      };
+    } catch (_err) {
+      return { state: createInitialState(story), wasRestored: false };
+    }
+  }
+
+  function saveState(storageKey, state) {
+    try {
+      const payload = {
+        sceneId: state.sceneId,
+        stats: state.stats,
+        maxHealth: state.maxHealth
+      };
+      if (state.combat) {
+        payload.combat = state.combat;
+      }
+      window.localStorage.setItem(storageKey, JSON.stringify(payload));
+    } catch (_err) {
+      // Ignore storage quota or privacy-mode failures so gameplay continues smoothly.
+    }
+  }
+
+  function isModifiedFromStart(state, story) {
+    if (state.sceneId !== story.startSceneId) {
+      return true;
+    }
+    return STAT_KEYS.some((key) => state.stats[key] !== story.initialStats[key]);
+  }
+
+  function renderPlainText(container, text) {
+    container.textContent = '';
+    const normalized = String(text).replace(/\r\n/g, '\n');
+    const paragraphs = normalized.split(/\n{2,}/);
+
+    for (const paragraph of paragraphs) {
+      const trimmed = paragraph.trim();
+      if (!trimmed) {
+        continue;
+      }
+      const p = document.createElement('p');
+      const lines = trimmed.split('\n');
+      lines.forEach((line, index) => {
+        if (index > 0) {
+          p.appendChild(document.createElement('br'));
+        }
+        p.appendChild(document.createTextNode(line));
+      });
+      container.appendChild(p);
+    }
+  }
+
+  function extractImageAttachedAudio(media) {
+    if (!media || typeof media !== 'object') {
+      return null;
+    }
+    const raw = media.audio;
+    if (typeof raw === 'string') {
+      const trimmed = raw.trim();
+      return trimmed ? { src: trimmed, alt: '' } : null;
+    }
+    if (raw && typeof raw === 'object' && typeof raw.src === 'string') {
+      const trimmed = raw.src.trim();
+      return trimmed ? { src: trimmed, alt: raw.alt } : null;
+    }
+    return null;
+  }
+
+  function renderMedia(container, media, lang, ui) {
+    container.querySelectorAll('audio, video').forEach((el) => {
+      try {
+        el.pause();
+      } catch (_err) {
+        // Ignore pause errors on detached elements.
+      }
+    });
+    container.textContent = '';
+
+    if (!media || typeof media !== 'object') {
+      container.hidden = true;
+      return { usedHungarianFallback: false };
+    }
+
+    const src = typeof media.src === 'string' ? media.src.trim() : '';
+    const mediaType = detectMediaType(media);
+    const attachedAudio = mediaType === 'image' ? extractImageAttachedAudio(media) : null;
+    const hasSafeAttachedAudio = Boolean(attachedAudio && isSafeAudioSrc(attachedAudio.src));
+
+    if (!src && !hasSafeAttachedAudio) {
+      container.hidden = true;
+      return { usedHungarianFallback: false };
+    }
+
+    const youtubeId = mediaType === 'video' ? parseYouTubeVideoId(src) : null;
+    const hasSafeImage = mediaType === 'image' && Boolean(src) && isSafeImageSrc(src);
+
+    if (mediaType === 'image' && !hasSafeImage && !hasSafeAttachedAudio) {
+      container.hidden = true;
+      return { usedHungarianFallback: false };
+    }
+    if (mediaType === 'audio' && !isSafeAudioSrc(src)) {
+      container.hidden = true;
+      return { usedHungarianFallback: false };
+    }
+    if (mediaType === 'video' && !youtubeId && !isSafeRelativePath(src)) {
+      container.hidden = true;
+      return { usedHungarianFallback: false };
+    }
+
+    const figure = document.createElement('figure');
+    if (mediaType === 'audio') {
+      figure.className = 'storyteller-media storyteller-media--audio';
+    } else if (mediaType === 'image' && hasSafeAttachedAudio) {
+      figure.className = 'storyteller-media storyteller-media--image-audio';
+    } else {
+      figure.className = 'storyteller-media';
+    }
+
+    const showTargetFallback = (targetEl) => {
+      targetEl.textContent = '';
+      const fallback = document.createElement('p');
+      fallback.className = 'storyteller-media-fallback';
+      fallback.textContent = ui.errors.mediaLoadFailed;
+      targetEl.appendChild(fallback);
+    };
+
+    const resolvedAltObj = resolveLocalizedText(media.alt, lang);
+    const resolvedAlt = resolvedAltObj.text;
+    let usedHungarianFallback = false;
+
+    if (mediaType === 'audio') {
+      if (resolvedAlt.trim()) {
+        const caption = document.createElement('figcaption');
+        caption.className = 'storyteller-audio-caption';
+        caption.textContent = resolvedAlt.trim();
+        if (resolvedAltObj.usedHungarianFallback) {
+          caption.setAttribute('lang', 'hu');
+          usedHungarianFallback = true;
+        }
+        figure.appendChild(caption);
+      }
+
+      const audio = document.createElement('audio');
+      audio.className = 'storyteller-audio-el';
+      audio.controls = true;
+      audio.preload = 'metadata';
+      audio.setAttribute('src', src);
+      audio.setAttribute('aria-label', resolvedAlt.trim() || ui.narrationAudioAria);
+      audio.addEventListener('error', () => showTargetFallback(figure), { once: true });
+      figure.appendChild(audio);
+    } else if (mediaType === 'video' && youtubeId) {
+      const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${youtubeId}`);
+      embedUrl.searchParams.set('rel', '0');
+      if (lang === 'en') {
+        embedUrl.searchParams.set('cc_load_policy', '1');
+        embedUrl.searchParams.set('cc_lang_pref', 'en');
+        embedUrl.searchParams.set('hl', 'en');
+      } else {
+        embedUrl.searchParams.set('hl', 'hu');
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'storyteller-embed-wrap';
+
+      const iframe = document.createElement('iframe');
+      iframe.className = 'storyteller-embed-frame';
+      iframe.src = embedUrl.toString();
+      iframe.title = resolvedAlt.trim() || (lang === 'hu' ? 'Beágyazott YouTube videó' : 'Embedded YouTube video');
+      iframe.loading = 'lazy';
+      iframe.allowFullscreen = true;
+      iframe.setAttribute(
+        'allow',
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+      );
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+
+      wrap.appendChild(iframe);
+      figure.appendChild(wrap);
+    } else if (mediaType === 'video') {
+      const video = document.createElement('video');
+      video.className = 'storyteller-media-el';
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('src', src);
+      if (typeof media.poster === 'string' && isSafeImageSrc(media.poster)) {
+        video.setAttribute('poster', media.poster.trim());
+      }
+      if (resolvedAlt.trim()) {
+        video.setAttribute('aria-label', resolvedAlt.trim());
+      }
+
+      const enSubtitleSrc =
+        lang === 'en' &&
+        media.subtitles &&
+        typeof media.subtitles === 'object' &&
+        typeof media.subtitles.en === 'string'
+          ? media.subtitles.en.trim()
+          : '';
+
+      if (enSubtitleSrc && isSafeRelativePath(enSubtitleSrc)) {
+        const track = document.createElement('track');
+        track.kind = 'subtitles';
+        track.srclang = 'en';
+        track.label = 'English';
+        track.src = enSubtitleSrc;
+        track.default = true;
+        video.appendChild(track);
+
+        const enableTrack = () => {
+          if (track.track && track.track.mode !== 'showing') {
+            track.track.mode = 'showing';
+          }
+        };
+        if (track.track) {
+          track.track.mode = 'showing';
+        }
+        video.addEventListener('loadedmetadata', enableTrack, { once: true });
+        track.addEventListener('load', enableTrack, { once: true });
+      }
+
+      video.addEventListener('error', () => showTargetFallback(figure), { once: true });
+      figure.appendChild(video);
+    } else {
+      if (hasSafeImage) {
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'storyteller-media-img-wrap';
+
+        const img = document.createElement('img');
+        img.className = 'storyteller-media-el';
+        if (isSafeHttpsUrl(src)) {
+          img.referrerPolicy = 'no-referrer';
+        }
+        img.setAttribute('src', src);
+        img.alt = resolvedAlt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.addEventListener('error', () => showTargetFallback(imgWrap), { once: true });
+        imgWrap.appendChild(img);
+        figure.appendChild(imgWrap);
+      }
+
+      if (hasSafeAttachedAudio) {
+        const audioBar = document.createElement('div');
+        audioBar.className = hasSafeImage
+          ? 'storyteller-media-audio-bar'
+          : 'storyteller-media-audio-bar storyteller-media-audio-bar--solo';
+        audioBar.setAttribute('data-st-image-audio', '');
+
+        const audioAltRes = resolveLocalizedText(attachedAudio.alt, lang);
+        if (audioAltRes.text.trim()) {
+          const audioCap = document.createElement('div');
+          audioCap.className = 'storyteller-audio-caption';
+          audioCap.textContent = audioAltRes.text.trim();
+          if (audioAltRes.usedHungarianFallback) {
+            audioCap.setAttribute('lang', 'hu');
+            usedHungarianFallback = true;
+          }
+          audioBar.appendChild(audioCap);
+        }
+
+        const audio = document.createElement('audio');
+        audio.className = 'storyteller-audio-el';
+        audio.controls = true;
+        audio.preload = 'metadata';
+        audio.setAttribute('src', attachedAudio.src);
+        audio.setAttribute('aria-label', audioAltRes.text.trim() || ui.narrationAudioAria);
+        audio.addEventListener('error', () => showTargetFallback(audioBar), { once: true });
+        audioBar.appendChild(audio);
+        figure.appendChild(audioBar);
+      }
+    }
+
+    container.appendChild(figure);
+    container.hidden = false;
+    return { usedHungarianFallback };
+  }
+
+  function renderEnemyBox(container, scene, combat, lang, ui) {
+    container.textContent = '';
+
+    const sceneEnemy = getSceneEnemy(scene);
+    const isCombatDefeatView = Boolean(
+      !sceneEnemy && scene && scene.id === DEFEAT_SCENE_ID && combat && combat.defeated
+    );
+
+    if (!sceneEnemy && !isCombatDefeatView) {
+      container.hidden = true;
+      return { usedHungarianFallback: false };
+    }
+
+    const matchingCombat =
+      combat && (isCombatDefeatView || (scene && combat.sourceSceneId === scene.id)) ? combat : null;
+
+    const enemyNameSource = sceneEnemy ? sceneEnemy.name : matchingCombat.enemyName;
+    const enemyStats = sceneEnemy ? sceneEnemy : matchingCombat.enemyStats;
+    const nameRes = resolveLocalizedText(enemyNameSource, lang);
+    const tookDamage = Boolean(
+      matchingCombat && (matchingCombat.enemyHitDamage > 0 || matchingCombat.counterDamage > 0)
+    );
+
+    container.className = tookDamage || isCombatDefeatView
+      ? 'storyteller-enemy-box'
+      : 'storyteller-enemy-box storyteller-enemy-box--safe';
+
+    const header = document.createElement('div');
+    header.className = 'storyteller-enemy-header';
+
+    const titleGroup = document.createElement('div');
+    titleGroup.className = 'storyteller-enemy-title-group';
+
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'storyteller-enemy-eyebrow';
+    eyebrow.textContent = ui.enemyLabel;
+    titleGroup.appendChild(eyebrow);
+
+    const nameEl = document.createElement('h3');
+    nameEl.className = 'storyteller-enemy-name';
+    nameEl.textContent = nameRes.text || ui.enemyLabel;
+    if (nameRes.usedHungarianFallback) {
+      nameEl.setAttribute('lang', 'hu');
+    }
+    titleGroup.appendChild(nameEl);
+    header.appendChild(titleGroup);
+
+    const statsRow = document.createElement('div');
+    statsRow.className = 'storyteller-enemy-stats';
+    for (const key of STAT_KEYS) {
+      const chip = document.createElement('span');
+      chip.className = 'storyteller-enemy-stat';
+      chip.appendChild(document.createTextNode(`${ui.enemyStatLabels[key]} `));
+      const strong = document.createElement('strong');
+      strong.setAttribute(`data-st-enemy-${key}`, '');
+      strong.textContent = String(enemyStats[key]);
+      chip.appendChild(strong);
+      statsRow.appendChild(chip);
+    }
+    header.appendChild(statsRow);
+    container.appendChild(header);
+
+    if (matchingCombat) {
+      const logList = document.createElement('ul');
+      logList.className = 'storyteller-combat-log';
+      logList.setAttribute('data-st-combat-log', '');
+
+      const li1 = document.createElement('li');
+      if (matchingCombat.enemyHitDamage > 0) {
+        li1.className = 'storyteller-combat-line storyteller-combat-line--hit';
+        li1.textContent = ui.combat.enemyHit(
+          matchingCombat.enemyStats.attack,
+          matchingCombat.heroDefense,
+          matchingCombat.enemyHitDamage
+        );
+      } else {
+        li1.className = 'storyteller-combat-line storyteller-combat-line--block';
+        li1.textContent = ui.combat.enemyBlocked(
+          matchingCombat.enemyStats.attack,
+          matchingCombat.heroDefense
+        );
+      }
+      logList.appendChild(li1);
+
+      if (matchingCombat.defeatedAtStep !== 1) {
+        const li2 = document.createElement('li');
+        if (matchingCombat.counterDamage > 0) {
+          li2.className = 'storyteller-combat-line storyteller-combat-line--hit';
+          li2.textContent = ui.combat.heroCounterWeak(
+            matchingCombat.heroAttack,
+            matchingCombat.enemyStats.defense
+          );
+        } else {
+          li2.className = 'storyteller-combat-line storyteller-combat-line--block';
+          li2.textContent = ui.combat.heroCounterStrong(
+            matchingCombat.heroAttack,
+            matchingCombat.enemyStats.defense
+          );
+        }
+        logList.appendChild(li2);
+      }
+
+      if (matchingCombat.defeated) {
+        const li3 = document.createElement('li');
+        li3.className = 'storyteller-combat-line storyteller-combat-line--hit';
+        li3.textContent = ui.combat.defeatedSummary;
+        logList.appendChild(li3);
+      }
+
+      container.appendChild(logList);
+    }
+
+    container.hidden = false;
+    return { usedHungarianFallback: Boolean(lang === 'en' && nameRes.usedHungarianFallback) };
+  }
+
+  function initStoryteller(root) {
+    const lang = getLanguage(root);
+    const ui = MESSAGES[lang] || MESSAGES.en;
+    const storySrc = root.getAttribute('data-story-src');
+    const storageKey = root.getAttribute('data-storage-key') || `storyteller_state_${lang}`;
+
+    const cardEl = root.querySelector('[data-st-app]');
+    const jumpBarEl = root.querySelector('[data-st-jump-bar]');
+    const jumpSelectEl = root.querySelector('[data-st-jump-select]');
+    const jumpBtnEl = root.querySelector('[data-st-jump-btn]');
+    const healthBarEl = root.querySelector('[data-st-health-bar]');
+    const healthFillEl = root.querySelector('[data-st-health-fill]');
+    const loadingEl = root.querySelector('[data-st-loading]');
+    const errorEl = root.querySelector('[data-st-error]');
+    const sceneEl = root.querySelector('[data-st-scene]');
+    const sceneBadgeEl = root.querySelector('[data-st-scene-badge]');
+    const fallbackNoticeEl = root.querySelector('[data-st-fallback-notice]');
+    const titleEl = root.querySelector('[data-st-title]');
+    const mediaEl = root.querySelector('[data-st-media]');
+    const textEl = root.querySelector('[data-st-text]');
+    const enemyEl = root.querySelector('[data-st-enemy]');
+    const statusEl = root.querySelector('[data-st-status]');
+    const actionsEl = root.querySelector('[data-st-actions]');
+    const inlineRestartBtn = root.querySelector('[data-st-restart-inline]');
+
+    const statValueEls = {};
+    const statDeltaEls = {};
+    const statCardEls = {};
+    for (const key of STAT_KEYS) {
+      statValueEls[key] = root.querySelector(`[data-st-stat="${key}"]`);
+      statDeltaEls[key] = root.querySelector(`[data-st-delta="${key}"]`);
+      statCardEls[key] = root.querySelector(`[data-st-stat-card="${key}"]`);
+    }
+
+    let story = null;
+    let sceneMap = null;
+    let state = null;
+    let lastDeltas = { health: 0, attack: 0, defense: 0 };
+    let isTransitioning = false;
+
+    function showError(message, hideScene) {
+      if (loadingEl) {
+        loadingEl.hidden = true;
+      }
+      if (hideScene && sceneEl) {
+        sceneEl.hidden = true;
+      }
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+      }
+    }
+
+    function clearError() {
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+      }
+    }
+
+    function renderStats() {
+      for (const key of STAT_KEYS) {
+        if (statValueEls[key]) {
+          statValueEls[key].textContent = String(state.stats[key]);
+        }
+        if (statDeltaEls[key]) {
+          const delta = lastDeltas[key] || 0;
+          statDeltaEls[key].className = 'storyteller-stat-delta';
+          if (delta > 0) {
+            statDeltaEls[key].textContent = `+${delta}`;
+            statDeltaEls[key].classList.add('storyteller-stat-delta--up');
+          } else if (delta < 0) {
+            statDeltaEls[key].textContent = String(delta);
+            statDeltaEls[key].classList.add('storyteller-stat-delta--down');
+          } else {
+            statDeltaEls[key].textContent = '';
+          }
+        }
+      }
+
+      if (statCardEls.health) {
+        statCardEls.health.setAttribute('data-st-danger', state.stats.health <= 0 ? 'true' : 'false');
+      }
+
+      if (healthBarEl && healthFillEl) {
+        const maxHp = Math.max(state.maxHealth || (story ? story.initialStats.health : 1) || 1, state.stats.health, 1);
+        const ratio = Math.max(0, Math.min(1, state.stats.health / maxHp));
+        const pct = Math.round(ratio * 100);
+        healthFillEl.style.width = `${pct}%`;
+
+        let level = 'high';
+        if (state.stats.health <= 0) {
+          level = 'empty';
+        } else if (ratio <= 0.25) {
+          level = 'low';
+        } else if (ratio <= 0.55) {
+          level = 'mid';
+        }
+        healthBarEl.setAttribute('data-st-health-level', level);
+        healthBarEl.setAttribute('aria-valuemax', String(maxHp));
+        healthBarEl.setAttribute('aria-valuenow', String(state.stats.health));
+        healthBarEl.setAttribute('aria-valuetext', ui.healthBarAria(state.stats.health, maxHp));
+      }
+    }
+
+    function enterScene(targetId, startingStats, prevStatsForDelta, currentMaxHealth) {
+      let finalSceneId = targetId;
+      let finalStats = {
+        health: startingStats.health,
+        attack: startingStats.attack,
+        defense: startingStats.defense
+      };
+      const maxHealth = Math.max(
+        currentMaxHealth || (story ? story.initialStats.health : 1) || 1,
+        finalStats.health,
+        1
+      );
+      let combatResult = null;
+
+      if (finalStats.health <= 0) {
+        if (sceneMap.has(DEFEAT_SCENE_ID)) {
+          finalSceneId = DEFEAT_SCENE_ID;
+        }
+      } else {
+        const targetScene = sceneMap.get(targetId);
+        const enemy = getSceneEnemy(targetScene);
+        if (enemy) {
+          const outcome = resolveEnemyCombat(finalStats, enemy);
+          finalStats = outcome.stats;
+          combatResult = {
+            ...outcome.combat,
+            sourceSceneId: targetId
+          };
+          if (outcome.combat.defeated && sceneMap.has(DEFEAT_SCENE_ID)) {
+            finalSceneId = DEFEAT_SCENE_ID;
+          }
+        }
+      }
+
+      const deltas = {
+        health: prevStatsForDelta ? finalStats.health - prevStatsForDelta.health : 0,
+        attack: prevStatsForDelta ? finalStats.attack - prevStatsForDelta.attack : 0,
+        defense: prevStatsForDelta ? finalStats.defense - prevStatsForDelta.defense : 0
+      };
+
+      return {
+        state: {
+          sceneId: finalSceneId,
+          stats: finalStats,
+          maxHealth,
+          combat: combatResult
+        },
+        deltas
+      };
+    }
+
+    function createRestartButton() {
+      const wrap = document.createElement('div');
+      wrap.className = 'storyteller-restart-wrap';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'storyteller-restart-btn';
+      btn.setAttribute('data-st-restart', '');
+      btn.textContent = ui.restart;
+      btn.addEventListener('click', handleRestart);
+
+      wrap.appendChild(btn);
+      return wrap;
+    }
+
+    function renderJumpBar() {
+      if (!jumpBarEl || !jumpSelectEl) {
+        return;
+      }
+      if (!story || !story.enableSceneJump) {
+        jumpBarEl.hidden = true;
+        jumpSelectEl.textContent = '';
+        return;
+      }
+
+      if (jumpSelectEl.options.length === 0) {
+        const sortedScenes = Array.from(sceneMap.values()).sort((a, b) => a.id - b.id);
+        for (const sc of sortedScenes) {
+          const opt = document.createElement('option');
+          opt.value = String(sc.id);
+          const resolved = resolveLocalizedText(sc.title, lang);
+          opt.textContent = `#${sc.id} – ${resolved.text || ''}`;
+          jumpSelectEl.appendChild(opt);
+        }
+      }
+
+      jumpSelectEl.value = String(state.sceneId);
+      jumpBarEl.hidden = false;
+    }
+
+    function handleJump() {
+      if (!story || !story.enableSceneJump || !sceneMap || !state || !jumpSelectEl) {
+        return;
+      }
+      const targetId = Number(jumpSelectEl.value);
+      if (!isFiniteNumber(targetId) || !sceneMap.has(targetId)) {
+        showError(ui.errors.missingNextScene(jumpSelectEl.value), false);
+        return;
+      }
+      clearError();
+      const baseStats = {
+        health: state.stats.health <= 0 && targetId !== DEFEAT_SCENE_ID ? story.initialStats.health : state.stats.health,
+        attack: state.stats.attack,
+        defense: state.stats.defense
+      };
+      const baseMaxHealth =
+        state.stats.health <= 0 && targetId !== DEFEAT_SCENE_ID
+          ? Math.max(story.initialStats.health, 1)
+          : state.maxHealth;
+      const entered = enterScene(targetId, baseStats, baseStats, baseMaxHealth);
+      state = entered.state;
+      lastDeltas = entered.deltas;
+      saveState(storageKey, state);
+      render(true);
+    }
+
+    function render(shouldFocusTitle) {
+      const scene = sceneMap.get(state.sceneId);
+      if (!scene) {
+        showError(ui.errors.missingNextScene(state.sceneId), true);
+        return;
+      }
+
+      if (loadingEl) {
+        loadingEl.hidden = true;
+      }
+
+      renderJumpBar();
+      renderStats();
+
+      if (sceneBadgeEl) {
+        sceneBadgeEl.textContent = ui.sceneBadge(scene.id);
+      }
+
+      const titleRes = resolveLocalizedText(scene.title, lang);
+      const textRes = resolveLocalizedText(scene.text, lang);
+      let hasHungarianFallback =
+        lang === 'en' && (titleRes.usedHungarianFallback || textRes.usedHungarianFallback);
+
+      if (titleEl) {
+        titleEl.textContent = titleRes.text;
+        titleEl.setAttribute('tabindex', '-1');
+        if (titleRes.usedHungarianFallback) {
+          titleEl.setAttribute('lang', 'hu');
+        } else {
+          titleEl.removeAttribute('lang');
+        }
+      }
+
+      if (mediaEl) {
+        const mediaRes = renderMedia(mediaEl, scene.media, lang, ui);
+        if (lang === 'en' && mediaRes.usedHungarianFallback) {
+          hasHungarianFallback = true;
+        }
+      }
+
+      if (textEl) {
+        if (textRes.text.trim().length > 0) {
+          renderPlainText(textEl, textRes.text);
+          textEl.hidden = false;
+          if (textRes.usedHungarianFallback) {
+            textEl.setAttribute('lang', 'hu');
+          } else {
+            textEl.removeAttribute('lang');
+          }
+        } else {
+          textEl.textContent = '';
+          textEl.removeAttribute('lang');
+          textEl.hidden = true;
+        }
+      }
+
+      if (enemyEl) {
+        const enemyRes = renderEnemyBox(enemyEl, scene, state.combat, lang, ui);
+        if (lang === 'en' && enemyRes.usedHungarianFallback) {
+          hasHungarianFallback = true;
+        }
+      }
+
+      const rawChoices = Array.isArray(scene.choices) ? scene.choices : [];
+      const visibleChoices = rawChoices.filter((choice) => {
+        if (!choice || typeof choice !== 'object') {
+          return false;
+        }
+        return resolveLocalizedText(choice.text, lang).text.trim().length > 0;
+      });
+      const isDefeat = state.stats.health <= 0;
+      const isEnding = visibleChoices.length === 0;
+
+      if (statusEl) {
+        statusEl.className = 'storyteller-status-banner';
+        if (isDefeat) {
+          statusEl.textContent = ui.defeatNotice;
+          statusEl.classList.add('storyteller-status-banner--defeat');
+          statusEl.hidden = false;
+        } else if (isEnding) {
+          statusEl.textContent = ui.endingNotice;
+          statusEl.classList.add('storyteller-status-banner--ending');
+          statusEl.hidden = false;
+        } else {
+          statusEl.textContent = '';
+          statusEl.hidden = true;
+        }
+      }
+
+      if (actionsEl) {
+        actionsEl.textContent = '';
+        if (isDefeat || isEnding) {
+          actionsEl.appendChild(createRestartButton());
+        } else {
+          const choicesGrid = document.createElement('div');
+          choicesGrid.className =
+            visibleChoices.length === 1 ? 'storyteller-choices storyteller-choices--single' : 'storyteller-choices';
+
+          visibleChoices.forEach((choice, index) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'storyteller-choice-btn';
+            btn.setAttribute('data-st-choice-index', String(index));
+
+            if (visibleChoices.length > 1) {
+              const numBadge = document.createElement('span');
+              numBadge.className = 'storyteller-choice-index';
+              numBadge.setAttribute('aria-hidden', 'true');
+              numBadge.textContent = String(index + 1);
+              btn.appendChild(numBadge);
+            }
+
+            const choiceTextRes = resolveLocalizedText(choice ? choice.text : '', lang);
+            if (lang === 'en' && choiceTextRes.usedHungarianFallback) {
+              hasHungarianFallback = true;
+            }
+
+            const label = document.createElement('span');
+            label.className = 'storyteller-choice-text';
+            label.textContent = choiceTextRes.text;
+            if (choiceTextRes.usedHungarianFallback) {
+              label.setAttribute('lang', 'hu');
+            }
+
+            const arrow = document.createElement('span');
+            arrow.className = 'storyteller-choice-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '→';
+
+            btn.appendChild(label);
+            btn.appendChild(arrow);
+            btn.addEventListener('click', () => handleChoice(choice));
+
+            choicesGrid.appendChild(btn);
+          });
+
+          actionsEl.appendChild(choicesGrid);
+        }
+      }
+
+      if (fallbackNoticeEl) {
+        if (lang === 'en' && hasHungarianFallback && ui.translationFallbackNotice) {
+          fallbackNoticeEl.textContent = ui.translationFallbackNotice;
+          fallbackNoticeEl.hidden = false;
+        } else {
+          fallbackNoticeEl.textContent = '';
+          fallbackNoticeEl.hidden = true;
+        }
+      }
+
+      if (inlineRestartBtn) {
+        inlineRestartBtn.hidden = isDefeat || isEnding || !isModifiedFromStart(state, story);
+      }
+
+      if (sceneEl) {
+        sceneEl.hidden = false;
+      }
+
+      if (shouldFocusTitle) {
+        if (cardEl && typeof cardEl.getBoundingClientRect === 'function') {
+          const rect = cardEl.getBoundingClientRect();
+          if (rect.top < 0) {
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+        if (titleEl && typeof titleEl.focus === 'function') {
+          titleEl.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    function handleChoice(choice) {
+      if (isTransitioning || !story || !sceneMap || !state) {
+        return;
+      }
+      isTransitioning = true;
+
+      try {
+        clearError();
+
+        const nextId = choice && isFiniteNumber(choice.nextId) ? choice.nextId : null;
+        if (nextId === null || !sceneMap.has(nextId)) {
+          const shownId = choice && choice.nextId !== undefined ? String(choice.nextId) : '?';
+          showError(ui.errors.missingNextScene(shownId), false);
+          return;
+        }
+
+        const effects = choice && choice.effects && typeof choice.effects === 'object' ? choice.effects : {};
+        const afterChoiceStats = {};
+
+        for (const key of STAT_KEYS) {
+          const prevVal = state.stats[key];
+          const delta = isFiniteNumber(effects[key]) ? effects[key] : 0;
+          afterChoiceStats[key] = Math.max(0, prevVal + delta);
+        }
+
+        const nextMaxHealth = Math.max(state.maxHealth || story.initialStats.health || 1, afterChoiceStats.health, 1);
+        const entered = enterScene(nextId, afterChoiceStats, state.stats, nextMaxHealth);
+        state = entered.state;
+        lastDeltas = entered.deltas;
+
+        saveState(storageKey, state);
+        render(true);
+      } finally {
+        isTransitioning = false;
+      }
+    }
+
+    function handleRestart() {
+      if (!story || !sceneMap) {
+        return;
+      }
+      clearError();
+      const entered = enterScene(
+        story.startSceneId,
+        story.initialStats,
+        story.initialStats,
+        Math.max(story.initialStats.health, 1)
+      );
+      state = entered.state;
+      lastDeltas = entered.deltas;
+      saveState(storageKey, state);
+      render(true);
+    }
+
+    if (inlineRestartBtn) {
+      inlineRestartBtn.addEventListener('click', handleRestart);
+    }
+
+    if (jumpBtnEl) {
+      jumpBtnEl.addEventListener('click', handleJump);
+    }
+
+    if (!storySrc) {
+      showError(ui.errors.loadFailed, true);
+      return;
+    }
+
+    fetch(storySrc, { cache: 'no-cache' })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        const validated = validateStoryData(data, ui);
+        if (validated.error) {
+          showError(validated.error, true);
+          return;
+        }
+        story = validated.story;
+        sceneMap = validated.sceneMap;
+        const loaded = loadSavedState(storageKey, story, sceneMap);
+        if (loaded.wasRestored) {
+          state = loaded.state;
+        } else {
+          const entered = enterScene(
+            story.startSceneId,
+            story.initialStats,
+            story.initialStats,
+            Math.max(story.initialStats.health, 1)
+          );
+          state = entered.state;
+          lastDeltas = entered.deltas;
+          if (state.combat) {
+            saveState(storageKey, state);
+          }
+        }
+        clearError();
+        render(false);
+      })
+      .catch(() => {
+        const message =
+          window.location && window.location.protocol === 'file:'
+            ? ui.errors.fileProtocolBlocked
+            : ui.errors.loadFailed;
+        showError(message, true);
+      });
+  }
+
+  function boot() {
+    const roots = document.querySelectorAll('[data-storyteller]');
+    roots.forEach(initStoryteller);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

@@ -1,0 +1,589 @@
+{
+  "startSceneId": 1,
+  "enableSceneJump": false,
+  "initialStats": {
+    "health": 6,
+    "attack": 4,
+    "defense": 3
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "title": {
+        "hu": "Etnoxia",
+        "en": ""
+      },
+      "text": {
+        "hu": "Szeretnéd elkezdeni a játékot?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Igen",
+            "en": ""
+          },
+          "nextId": 2
+        },
+        {
+          "text": {
+            "hu": "Nem",
+            "en": ""
+          },
+          "nextId": 9999999
+        }
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/zdsSjxvD8m4",
+        "alt": {
+          "hu": "Etnoxia bevezető videó",
+          "en": ""
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": {
+        "hu": "Találkozás a sárkánnyal",
+        "en": ""
+      },
+      "text": {
+        "hu": "Hogy reagálsz a sárkány üvöltésére?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Dermedten állsz",
+            "en": ""
+          },
+          "nextId": 5
+        },
+        {
+          "text": {
+            "hu": "Elfutsz",
+            "en": ""
+          },
+          "nextId": 16
+        }
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/Q9VEeYtaGHc",
+        "alt": {
+          "hu": "A hős menekül, átkerül egy másik világba, és szembetalálkozik egy sárkánnyal",
+          "en": ""
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": {
+        "hu": "A folytatás készül",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 4,
+      "title": {
+        "hu": "Rémült didergés",
+        "en": ""
+      },
+      "text": {
+        "hu": "Hideg borzongás fut végig a hátadon, miközben követed az öreg vándort a keskeny ösvényen. Még mindig ott motoszkál benned a kétely, vajon milyen szándék rejlik Aldor barátságos viselkedése mögött. Nyugodt hangja és őszintének tűnő tekintete azonban lassan bizalmat ébreszt benned.\n\nAz öreg egy pillanatra megáll, válláról leemeli kopott tarisznyáját, és egy darab kenyeret, valamint néhány szem aszalt gyümölcsöt vesz elő belőle.\n\n– Bizonyára éhes vagy, fiam, azok után, amin keresztülmentél. Tessék, itt egy kis ennivaló. Hosszú út áll még előttünk, szükséged lesz az erődre.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Köszönöm szépen, Aldor – feleled hálásan, miközben átveszed az ennivalót.",
+            "en": ""
+          },
+          "nextId": 3,
+          "effects": {
+            "health": 2
+          }
+        },
+        {
+          "text": {
+            "hu": "Gyanakvóan utasítod vissza a felajánlást.",
+            "en": ""
+          },
+          "nextId": 3
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/4.webp"
+      }
+    },
+    {
+      "id": 5,
+      "title": {
+        "hu": "A vándor érkezése",
+        "en": ""
+      },
+      "text": {
+        "hu": "A sárkány még egy kört leír feletted, fülsiketítő sivítása visszhangzik a szurdokban, majd szárnyra kap, és eltűnik a lebegő szigetek ködében. Te mozdulni sem bírsz a mohos sziklán.\n\nA csendet halk botkoppantás töri meg. A göcsörtös fák mögül egy szakállas, viharvert köpenyt viselő öreg vándor lép elő, és nyugodt kíváncsisággal mér végig.\n\n– Bátor dolog farkasszemet nézni egy szirt-sárkánnyal, idegen – szólal meg rekedtes, barátságos hangon. – Vagy csak túlságosan megdöbbentél ahhoz, hogy megmozdulj?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Hol vagyok? – kérdezed végül. – Az előbb még egy városban voltam.",
+            "en": ""
+          },
+          "nextId": 6
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/5.webp"
+      }
+    },
+    {
+      "id": 6,
+      "title": {
+        "hu": "Üdv Etnoxiában",
+        "en": ""
+      },
+      "text": {
+        "hu": "Az öreg halkan felnevet, faragott vándorbotjára támaszkodik, és végigmutat a zuhogó vízeséseken, a levegőben úszó sziklákon és a távoli fehér fellegváron.\n\n– Nyugodj meg, nem álmodsz, fiam. Ez itt Etnoxia – a lebegő szirtek és az ősi átjárók földje. Engem Aldornak hívnak, évek óta járom ezeket az ösvényeket.\n\nAztán közelebb hajol, és összehúzott szemmel végignéz rajtad.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Etnoxia? Ilyen hely nem létezik…",
+            "en": ""
+          },
+          "nextId": 7
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": {
+        "hu": "A különös öltözet",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor még egy lépést tesz feléd, és őszinte csodálkozással vizsgálgatja a sötét kapucnis bőrkabátodat, a cipzár fémes fogait, a sokzsebes nadrágodat és a hátizsákodat.\n\n– Már látom, hogy nem tréfálsz – mormolja a fejét csóválva. – Soha életemben nem láttam még ilyen pontos varrást, sem ilyen apró fémfogú kapcsot egy kabáton. Miféle mester szabta ezt a fura öltözetet, és pontosan honnan csöppentél ide?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Egy sikátorból menekültem, amikor idekerültem. Az én világomban nincsenek sárkányok, sem lebegő szigetek.",
+            "en": ""
+          },
+          "nextId": 8
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": {
+        "hu": "A szakadás jele",
+        "en": ""
+      },
+      "text": {
+        "hu": "Az öreg vándor elgondolkodva végigsimít ősz szakállán, és a tekintete komolyabbá válik.\n\n– Egy világ sárkányok nélkül... Szóval igazak a régi krónikák. Néha megnyílik a köd két világ között, és magával ránt valakit, aki épp a határán jár. Ha baj elől menekültél, talán pont ez mentette meg az életed – bár Etnoxia sem veszélytelen vidék.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Hogy juthatok vissza a saját világomba? És mitől kell itt tartanom?",
+            "en": ""
+          },
+          "nextId": 9
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": {
+        "hu": "A sárkányok és a völgy",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor felnéz az égre, ahol a sárkány már csak apró árnyék a távoli tornyok felett.\n\n– A szirt-sárkány ritkán bántja azt, aki nem ránt fegyvert. Inkább kíváncsi volt rád – a hozzád hasonló idegeneknek más a szaguk, más a kisugárzásuk. De lenn a völgyben és a romok között nem mindenki ilyen elnéző. A hazaút titkát pedig csak kevesen ismerik.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "És az a hatalmas vár a távolban? Ott találok választ?",
+            "en": ""
+          },
+          "nextId": 10
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/9.webp"
+      }
+    },
+    {
+      "id": 10,
+      "title": {
+        "hu": "A Fellegvár és a falu",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Az ott a Szirtek Fellegvára, alatta pedig a Vízesés-falu – mutat a botjával a kőhidak irányába Aldor. – A ruhád miatt biztosan megbámulnak majd, sőt az őrség is kérdezősködni fog. Ha híre megy, hogy valaki egy másik világból érkezett, a vár tudósai azonnal látni akarnak majd – csak nem mindegy, ki talál meg először.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Kiktől kell óvakodnom?",
+            "en": ""
+          },
+          "nextId": 11
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": {
+        "hu": "A Köd Őrzői és a zsiványok",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor halkabbra fogja a hangját, miközben hűvös pára száll fel a vízesések felől.\n\n– A Fellegvár könyvtárában őrzik az Összekötő Tekercseket, amelyek a világok közti hasadásokról szólnak. Csakhogy a hatalomra éhes nemesek és a ködből élő zsiványok is vadásznak mindenre, ami túloldali. A kabátod fémkapcsa vagy bármi a hátizsákodban számukra mágikus ereklyének tűnhet.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Akkor jobb, ha szerzek valami helyi köpenyt.",
+            "en": ""
+          },
+          "nextId": 12
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": {
+        "hu": "Jó tanács az útra",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor elismerően bólint, és megigazítja saját, kopott tarisznyáját a vállán.\n\n– Jól látod a helyzetet. Ami a te világodban hétköznapi, az itt csodának vagy gyanús varázslatnak számít. A Vízesés-faluban egy régi barátom, a szabó adhat neked egyszerű utazóköpenyt, ha a nevemet említed. Addig is maradj a kövezett ösvényen, és ne mutogasd a holmidat idegeneknek.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Miért segítesz nekem ennyire, Aldor? Hiszen most látsz először.",
+            "en": ""
+          },
+          "nextId": 13
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": {
+        "hu": "A vándor esküje",
+        "en": ""
+      },
+      "text": {
+        "hu": "Az öreg arcán halvány, keserédes mosoly fut át.\n\n– Sok évvel ezelőtt már láttam valakit, aki hozzád hasonlóan a semmiből lépett ki a ködből, és nem volt mellette senki, aki utat mutasson neki. Megfogadtam, hogy ha még egyszer találkozom egy világjáróval, nem hagyom magára. A völgy pereméig elkísérlek, és megmutatom a faluba vezető utat.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Köszönöm, Aldor. Akkor induljunk, mielőtt besötétedik.",
+            "en": ""
+          },
+          "nextId": 14
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": {
+        "hu": "Indulás a völgy felé",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor könnyedén a mohos kőhöz koppintja a botját, és elindul a vízesések felé kanyargó, keskeny hegyi ösvényen.\n\n– Gyere hát, idegen! A völgyben hamarosan kiderül, milyen sorsot szánt neked Etnoxia – és hogy megtalálod-e az utat hazafelé.\n\nAhogy követed őt a párás lejtőn, a távolból még egyszer felhangzik a sárkány távoli kiáltása.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 4
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": {
+        "hu": "Menekülés a fák közé",
+        "en": ""
+      },
+      "text": {
+        "hu": "A sárkány sivítása a csontodig hatol. Nem vársz tovább: megfordulsz, és lélekszakadva rohanni kezdesz a sziklaszirtről lefelé, a sűrű, mohás fák közé.\n\nA szíved a torkodban dobog, a lábad alatt recsegnek a gyökerek, amikor egyszer csak megpillantasz egy különös, élő fák törzsébe simuló, lámpással megvilágított házat. Gondolkodás nélkül oda menekülsz.\n\nDörömbölsz a faragott faajtón. Amikor bentről behívnak, benyitsz.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 16
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": {
+        "hu": "A tünde otthona",
+        "en": ""
+      },
+      "text": {
+        "hu": "A küszöbön belépve meleg gyógynövényillat és halvány, ezüstös lámpafény fogad. A szoba közepén egy karcsú, hegyes fülű, hosszú ezüst hajú tünde áll, kezében egy fénylő üvegcsével.\n\nMeglepetten néz rád, de hangja nyugodt és dallamos marad:\n\n– Lassíts, vándor, itt biztonságban vagy. Mondd, mi elől futsz ilyen kétségbeesve, és miért vagy ennyire rémült?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "A sárkány elől! Az előbb még egy városban futottam, aztán egyszer csak itt teremtem.",
+            "en": ""
+          },
+          "nextId": 17
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/16.webp"
+      }
+    },
+    {
+      "id": 17,
+      "title": {
+        "hu": "Üdvözlet Etnoxiában",
+        "en": ""
+      },
+      "text": {
+        "hu": "A tünde leteszi a fénylő üvegcsét a faasztalra, és figyelmesen végigméri ziháló alakodat, különös bőrkabátodat és a hátizsákodat.\n\n– Értem már... Akkor nagy utat tettél meg egyetlen szempillantás alatt. A nevem Lyra, ennek az erdőszéli menedéknek a gyógyítója vagyok. A világ pedig, ahová csöppentél, Etnoxia.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Etnoxia? És te… valóban tünde vagy?",
+            "en": ""
+          },
+          "nextId": 18,
+          "effects": {
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": {
+        "hu": "A tünde története",
+        "en": ""
+      },
+      "text": {
+        "hu": "Lyra egy csésze gőzölgő gyógyteát nyújt feléd, miközben halványan elmosolyodik.\n\n– Nem álmodsz, bármilyen hihetetlennek tűnik is. Én már két évszázada élek itt a vízesések peremén; a völgy növényeit gyűjtöm, sebesült utazókat kezelek, és az ősi köd változásait figyelem. A tündék többsége régen a Fellegvárba költözött, de én szeretem az erdő csendjét – egészen addig, amíg egy megrémült idegen be nem ront az ajtómon.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tényleg nem bánt a sárkány idebent?",
+            "en": ""
+          },
+          "nextId": 19
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/18.webp"
+      }
+    },
+    {
+      "id": 19,
+      "title": {
+        "hu": "A rémület oka",
+        "en": ""
+      },
+      "text": {
+        "hu": "Lyra leül veled szemben, és fürkésző, smaragdzöld szemével mélyen a tekintetedbe néz.\n\n– A házamat ősi védőrúnák óvják, a szirt-sárkányok pedig amúgy sem ereszkednek a fák lombja alá. De áruld el őszintén: nem csak a sárkány miatt remeg a kezed és ver ilyen hevesen a szíved, ugye? Valami más elől is menekültél, mielőtt ideértél?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Igazad van. A saját világomban üldöztek egy sötét utcán. Futás közben kerültem ide.",
+            "en": ""
+          },
+          "nextId": 20
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": {
+        "hu": "A Fátyol repedése",
+        "en": ""
+      },
+      "text": {
+        "hu": "Lyra arca elkomolyodik, és az ablak felé pillant, ahol ezüstös pára gomolyog a fák között.\n\n– Az elmúlt hetekben többször is megremegett a levegő a szurdok felett. Ezt mi Fátyol-repedésnek nevezzük. Amikor valaki nagy veszedelemben van a saját világában, a Fátyol néha áthúzza őt Etnoxiába. Az öltözetedből rögtön láttam, hogy messziről érkeztél – ilyen szövetet és fémcsatokat sehol nem készítenek errefelé.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Akkor van út visszafelé?",
+            "en": ""
+          },
+          "nextId": 21
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/20.webp"
+      }
+    },
+    {
+      "id": 21,
+      "title": {
+        "hu": "Etnoxia csodái és árnyai",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Etnoxia a mágia, a lebegő szigetek és az ősi szövetségek világa – magyarázza Lyra halkan. – A távolban magasodó Fehér Fellegvárban élnek a bölcsek, akik a Fátyol törvényeit kutatják. Ha létezik út visszafelé – vagy ha meg akarod érteni, miért épp téged választott a köd –, ott találhatsz választ. De a völgybe vezető út nem mindig barátságos.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Mitől kell óvakodnom, ha elindulok a Fellegvár felé?",
+            "en": ""
+          },
+          "nextId": 22
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": {
+        "hu": "Gyanakvó tekintetek",
+        "en": ""
+      },
+      "text": {
+        "hu": "– A falusiak többsége jószívű, de az utóbbi időben feszültek az emberek – sóhajt Lyra. – A sárkányok nyugtalanabbak, és sötét alakokról suttognak a szurdok mélyén. Ha ilyen szokatlan ruhában és rémült tekintettel jelensz meg, sokan azonnal tudni fogják, hogy nem idevalósi vagy. Lesznek, akik segítenek, de akadnak olyanok is, akik ki akarnak majd használni.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tudsz adni valamit, ami segít, hogy ne keltsek feltűnést?",
+            "en": ""
+          },
+          "nextId": 23
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": {
+        "hu": "A tünde ajándéka",
+        "en": ""
+      },
+      "text": {
+        "hu": "Lyra feláll, és egy faragott faládából egyszerű, sötétzöld utazóköpenyt, valamint egy kicsi, ezüstözött fa levélmedált vesz elő.\n\n– A köpenyt vedd magadra, így a kabátod nem tűnik fel messziről. Ezt a medált pedig mutasd meg a faluban a kovácsmesternek – tudni fogja, hogy én küldtelek. Én itt maradok őrizni az erdő határát, de a szélben mindig hallani fogom, ha bajba kerülsz.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Köszönöm, Lyra. Elfogadom a kedves ajándékot. Merre vezet az ösvény a falu felé?",
+            "en": ""
+          },
+          "nextId": 24,
+          "effects": {
+            "defense": 1
+          }
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/23.webp"
+      }
+    },
+    {
+      "id": 24,
+      "title": {
+        "hu": "Kilépés az ösvényre",
+        "en": ""
+      },
+      "text": {
+        "hu": "Lyra kinyitja a faajtót, és a fák között kanyargó, napsugarakkal pettyezett ösvényre mutat.\n\n– Kövesd a kék virágokkal szegélyezett csapást a vízesés morajlása felé, az egyenesen a falu széléhez visz. Vigyázz magadra, kalandor – Etnoxia próbára teszi az újonnan érkezőket, de a bátorságot megjutalmazza.\n\nMély levegőt veszel, magadra kanyarítod a köpenyt, és kilépsz az erdei ösvényre.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 3
+        }
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/zwn7fc_EfbM"
+      }
+    },
+    {
+      "id": 9999998,
+      "title": {
+        "hu": "A kaland, amely el sem kezdődött",
+        "en": ""
+      },
+      "text": {
+        "hu": "Úgy döntöttél, nem lépsz be Etnoxia világába. A lebegő szigetek, az ősi titkok és a rád váró kalandok ezúttal felfedezetlenek maradnak.\n\nA világok közötti átjáró lassan bezárul előtted. Talán majd egy másik alkalommal elég bátorságot gyűjtesz ahhoz, hogy átlépd a küszöbét.\n\nEtnoxia addig is vár rád…",
+        "en": ""
+      },
+      "choices": [],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/9999998.webp"
+      }
+    },
+    {
+      "id": 9999999,
+      "title": {
+        "hu": "A küldetés nem sikerült",
+        "en": ""
+      },
+      "text": {
+        "hu": "Az életerőd elfogyott, így ezúttal nem sikerült teljesítened a küldetést.\n\nMinden próbálkozás tapasztalatot ad – kezdj neki újra, és próbálj ki egy másik utat!",
+        "en": ""
+      },
+      "choices": []
+    }
+  ]
+}
