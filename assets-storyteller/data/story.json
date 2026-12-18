@@ -1,6 +1,6 @@
 {
   "startSceneId": 1,
-  "enableSceneJump": false,
+  "enableSceneJump": true,
   "initialStats": {
     "health": 6,
     "attack": 4,
@@ -105,7 +105,7 @@
             "hu": "Köszönöm szépen, Aldor – feleled hálásan, miközben átveszed az ennivalót.",
             "en": ""
           },
-          "nextId": 3,
+          "nextId": 31,
           "effects": {
             "health": 2
           }
@@ -115,7 +115,7 @@
             "hu": "Gyanakvóan utasítod vissza a felajánlást.",
             "en": ""
           },
-          "nextId": 3
+          "nextId": 31
         }
       ],
       "media": {
@@ -549,12 +549,264 @@
             "hu": "Tovább",
             "en": ""
           },
-          "nextId": 3
+          "nextId": 25
         }
       ],
       "media": {
         "type": "video",
         "src": "https://youtu.be/zwn7fc_EfbM"
+      }
+    },
+    {
+      "id": 25,
+      "title": {
+        "hu": "A furkósbot",
+        "en": ""
+      },
+      "text": {
+        "hu": "Az erdei ösvény mentén kék virágok bólogatnak a szélben. A vízesés morajlása egyre erősebben hallatszik, de a sűrű aljnövényzetben időnként különös neszek támadnak.\n\nAz út szélén egy vastag, göcsörtös ágat pillantasz meg. Egyik vége bunkószerűen megvastagodott. Lehajolsz, és felveszed. Kardnak ugyan nem nevezhető, de jobb, mint üres kézzel járni az ismeretlen erdőben.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "A furkósbottal a kezedben folytatod az utat.",
+            "en": ""
+          },
+          "nextId": 26
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": {
+        "hu": "A kobold támadása",
+        "en": ""
+      },
+      "text": {
+        "hu": "Egy bokor mögül apró, zöldes bőrű, rongyos ruhájú kobold ugrik az ösvényre. Egy rozsdás kis pengét szorongat, és fenyegetően hadonászik vele.\n\n– Add ide, amid van, idegen! – rikácsolja, majd neked ront.\n\nA furkósbotot magad elé emelve fogadod a támadását. A kobold ügyetlenül csap le, te pedig egy gyors mozdulattal félreütöd a pengéjét, és visszavágsz.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 27
+        }
+      ],
+      "enemy": {
+        "name": {
+          "hu": "Erdei kobold",
+          "en": ""
+        },
+        "health": 2,
+        "attack": 2,
+        "defense": 1
+      },
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/Ur5BdWrtfgY"
+      }
+    },
+    {
+      "id": 27,
+      "title": {
+        "hu": "Az első győzelem",
+        "en": ""
+      },
+      "text": {
+        "hu": "A kobold elveszíti az egyensúlyát, a földre huppan, majd rémülten feltápászkodik. Rozsdás pengéjét magához ragadva a bokrok közé menekül, és pillanatok alatt eltűnik a sűrű aljnövényzetben.\n\nMegkönnyebbülten nézel utána. Úgy látszik, Lyra nem túlzott, amikor az erdő veszélyeire figyelmeztetett.\n\nKissé bánod, hogy nem sikerült megszerezned a kobold fegyverét, hiszen jól jöhetett volna a további utadon. A lény azonban már messze jár, és nem lenne bölcs dolog üldözőbe venni.\n\nA furkósbotot az út szélén hagyod, megigazítod a köpenyedet, és továbbindulsz a vízesés morajlása felé.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Követed a kék virágokkal szegélyezett ösvényt.",
+            "en": ""
+          },
+          "nextId": 28
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/27.webp"
+      }
+    },
+    {
+      "id": 28,
+      "title": {
+        "hu": "Vízesés-falu",
+        "en": ""
+      },
+      "text": {
+        "hu": "A fák lassan megritkulnak, és feltárul előtted a völgy. A hatalmas vízesés tövében kőből és fából épült házak sorakoznak. A levegőben friss kenyér és füst illata keveredik.\n\nA faluba érve egy kosarat cipelő asszonytól megkérdezed, merre találod a kovácsmestert. A falu belseje felé mutat.\n\n– Csak kövesd a kalapács hangját, nem tévesztheted el!",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Elindulsz a kovácsműhely felé.",
+            "en": ""
+          },
+          "nextId": 29
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": {
+        "hu": "Lyra üzenete",
+        "en": ""
+      },
+      "text": {
+        "hu": "A műhely előtt egy széles vállú, bőrkötényes férfi dolgozik egy üllő mellett. Amikor észrevesz, leteszi a kalapácsát.\n\n– Miben segíthetek, vándor?\n\nElőveszed a Lyrától kapott ezüstözött fa levélmedált, és felé nyújtod.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Lyra küldött hozzád. Azt mondta, erről a medálról tudni fogod, hogy ő irányított ide.",
+            "en": ""
+          },
+          "nextId": 35
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "title": {
+        "hu": "Búcsú Aldortól",
+        "en": ""
+      },
+      "text": {
+        "hu": "A hegyi ösvény végül a völgy peremére vezet. Aldor megáll, és botjával a vízesés tövében húzódó falura mutat.\n\n– Innen már könnyen odatalálsz, fiam. Nekem másfelé vezet az utam. Keresd meg a szabót, és mondd meg neki, hogy Aldor küldött. Régi barátom, jó kezekben leszel nála.\n\nAz öreg barátságosan vállon vereget, majd elbúcsúzik tőled.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Megköszönöd Aldor segítségét, és elindulsz a faluba.",
+            "en": ""
+          },
+          "nextId": 32
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "title": {
+        "hu": "A szabómester műhelye",
+        "en": ""
+      },
+      "text": {
+        "hu": "A Vízesés-faluba érve útbaigazítást kérsz, és hamarosan megtalálod a szabó műhelyét. A nyitott ajtón át színes szöveteket és gondosan összehajtogatott ruhákat látsz.\n\nEgy középkorú férfi pillant fel a munkájából.\n\n– Üdvözöllek, idegen! Miben segíthetek?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Aldor küldött. Azt mondta, talán tudnál adni nekem egy utazóköpenyt.",
+            "en": ""
+          },
+          "nextId": 33
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/32.webp"
+      }
+    },
+    {
+      "id": 33,
+      "title": {
+        "hu": "A zöld utazóköpeny",
+        "en": ""
+      },
+      "text": {
+        "hu": "A szabó arca felderül Aldor nevének hallatán.\n\n– Az öreg csavargó! Rég láttam már. Ha ő küldött, természetesen segítek.\n\nLeemel a polcról egy egyszerű, sötétzöld utazóköpenyt, és a válladra teríti. A köpeny eltakarja különös kabátodat.\n\n– Így már kevésbé keltesz feltűnést. De várj csak, van még valamim számodra!\n\nA szabó egy apró fadobozból ezüstözött, fából faragott levélmedált vesz elő, és a kezedbe adja.\n\n– Viseld ezt is! Egy régi barátomtól kaptam, aki szerint szerencsét hoz az utazóknak. Neked most nagyobb szükséged lehet rá, mint nekem.\n\nA nyakadba akasztod a medált, majd megigazítod a köpenyedet.\n\n– Ha útra készülsz, keresd fel a kovácsot is. Régi jó barátom. Mondd meg neki, hogy én küldtelek, talán tud segíteni a felszerelésedben.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Megköszönöd a köpenyt, és elindulsz a kovácshoz.",
+            "en": ""
+          },
+          "nextId": 34,
+          "effects": {
+            "defense": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "title": {
+        "hu": "A szabó ajánlása",
+        "en": ""
+      },
+      "text": {
+        "hu": "A kalapács csengése hamarosan elvezet a kovácsműhelyhez. A műhely előtt egy széles vállú, bőrkötényes férfi dolgozik az üllő mellett. Amikor észrevesz, leteszi a kalapácsát.\n\n– Miben segíthetek, vándor?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "A szabómester küldött hozzád. Azt mondta, régi jó barátok vagytok, és talán tudnál segíteni nekem.",
+            "en": ""
+          },
+          "nextId": 35
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "title": {
+        "hu": "A kovácsmester üdvözlete",
+        "en": ""
+      },
+      "text": {
+        "hu": "A kovács arca felderül, és meleg mosoly jelenik meg az arcán.\n\n– Ó, a kedves régi barátom küldött! Nagyra becsülöm, és sokat köszönhetek neki. Ha hozzám irányított, bizonyára jó oka volt rá.\n\nA kovács megtörli a kezét a bőrkötényében, majd a műhely ajtaja felé int.\n\n– Gyere csak be, vándor! Itt szívesen látunk. Beszélgessünk egy kicsit, és meglátjuk, miben segíthetek.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Belépsz a kovácsműhelybe.",
+            "en": ""
+          },
+          "nextId": 36
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/35.webp"
+      }
+    },
+    {
+      "id": 36,
+      "title": {
+        "hu": "A kovácsműhely",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Nézz csak körül bátran, vándor! – mondja büszkén a kovácsmester, miközben végigmutat a műhelyben sorakozó fegyvereken és pajzsokon.\n\nA falakon gondosan megmunkált kardok, harci balták és pajzsok sorakoznak. A levegőben izzó vas és faszén illata terjeng, a műhely távolabbi részéből pedig kalapács ritmikus csattogása hallatszik.\n\n– Látod ott azt az emberfiút az üllő mellett? Ő a legjobb tanítványom. Évek óta mellettem dolgozik, és olyan ügyesen bánik a kalapáccsal, hogy ma már messze földön ő készíti a legjobb kardokat. Ritkán találkozni ilyen tehetséggel az emberek között. Büszke vagyok rá, mintha a saját fiam lenne.\n\nKíváncsian végigtekintesz a műhelyben, miközben az izzó vasról szikrák pattannak szét a kalapács minden egyes ütésénél.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 3
+        }
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/ZRZTGt9tsPc"
       }
     },
     {
