@@ -16,6 +16,10 @@
       translationFallbackNotice: '',
       healthBarAria: (hp, max) => `Életerő: ${hp} / ${max}`,
       narrationAudioAria: 'Jelenet hangalámondása',
+      deltaTooltips: {
+        choice: (formatted) => `Előző választás hatása: ${formatted}`,
+        combat: (formatted) => `Harc hatása: ${formatted}`
+      },
       enemyLabel: 'Ellenség',
       enemyStatLabels: {
         health: 'Életerő',
@@ -52,6 +56,10 @@
         'Note: Parts of this scene are currently shown in Hungarian while the English translation is in progress.',
       healthBarAria: (hp, max) => `Health: ${hp} / ${max}`,
       narrationAudioAria: 'Scene narration audio',
+      deltaTooltips: {
+        choice: (formatted) => `Previous choice effect: ${formatted}`,
+        combat: (formatted) => `Combat effect: ${formatted}`
+      },
       enemyLabel: 'Enemy',
       enemyStatLabels: {
         health: 'Health',
@@ -231,6 +239,56 @@
     return 'image';
   }
 
+  function isSafeChunkFile(file) {
+    if (!isSafeRelativePath(file)) {
+      return false;
+    }
+    const trimmed = file.trim();
+    if (trimmed.startsWith('/')) {
+      return false;
+    }
+    const segments = trimmed.split('/');
+    if (segments.some((seg) => seg === '' || seg === '.' || seg === '..')) {
+      return false;
+    }
+    return trimmed.toLowerCase().endsWith('.json');
+  }
+
+  function isValidScene(scene) {
+    if (
+      !scene ||
+      typeof scene !== 'object' ||
+      !isFiniteNumber(scene.id) ||
+      !isValidLocalizedText(scene.title) ||
+      !isValidLocalizedText(scene.text)
+    ) {
+      return false;
+    }
+    if (scene.enemy !== undefined && scene.enemy !== null) {
+      if (
+        typeof scene.enemy !== 'object' ||
+        Array.isArray(scene.enemy) ||
+        !isValidLocalizedText(scene.enemy.name) ||
+        !isFiniteNumber(scene.enemy.health) ||
+        !isFiniteNumber(scene.enemy.attack) ||
+        !isFiniteNumber(scene.enemy.defense)
+      ) {
+        return false;
+      }
+    }
+    if (scene.choices !== undefined) {
+      if (!Array.isArray(scene.choices)) {
+        return false;
+      }
+      for (const choice of scene.choices) {
+        if (!choice || typeof choice !== 'object' || !isValidLocalizedText(choice.text)) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
   function validateStoryData(data, ui) {
     if (!data || typeof data !== 'object') {
       return { error: ui.errors.invalidData };
@@ -250,65 +308,137 @@
       }
     }
 
+    const story = {
+      startSceneId: data.startSceneId,
+      enableSceneJump: data.enableSceneJump === true,
+      initialStats: {
+        health: Math.max(0, data.initialStats.health),
+        attack: Math.max(0, data.initialStats.attack),
+        defense: Math.max(0, data.initialStats.defense)
+      }
+    };
+
+    // Format v2: chunked database manifest (lazy-loaded per 100-scene file)
+    if (Array.isArray(data.chunks)) {
+      if (data.chunks.length === 0) {
+        return { error: ui.errors.invalidData };
+      }
+
+      const chunks = [];
+      const seenFiles = new Set();
+      let allHaveSceneIds = true;
+      const knownSceneIds = new Set();
+
+      for (const entry of data.chunks) {
+        if (
+          !entry ||
+          typeof entry !== 'object' ||
+          !isSafeChunkFile(entry.file) ||
+          !isFiniteNumber(entry.fromId) ||
+          !isFiniteNumber(entry.toId) ||
+          entry.fromId > entry.toId
+        ) {
+          return { error: ui.errors.invalidData };
+        }
+
+        const file = entry.file.trim();
+        if (seenFiles.has(file)) {
+          return { error: ui.errors.invalidData };
+        }
+        seenFiles.add(file);
+
+        let sceneIdsSet = null;
+        if (entry.sceneIds !== undefined) {
+          if (!Array.isArray(entry.sceneIds)) {
+            return { error: ui.errors.invalidData };
+          }
+          sceneIdsSet = new Set();
+          for (const sid of entry.sceneIds) {
+            if (!isFiniteNumber(sid) || knownSceneIds.has(sid)) {
+              return { error: ui.errors.invalidData };
+            }
+            sceneIdsSet.add(sid);
+            knownSceneIds.add(sid);
+          }
+        } else {
+          allHaveSceneIds = false;
+        }
+
+        chunks.push({
+          file,
+          fromId: entry.fromId,
+          toId: entry.toId,
+          sceneIdsSet
+        });
+      }
+
+      const resolvedKnownIds = allHaveSceneIds ? knownSceneIds : null;
+      const hasStartChunk = resolvedKnownIds
+        ? resolvedKnownIds.has(story.startSceneId)
+        : chunks.some((c) => story.startSceneId >= c.fromId && story.startSceneId <= c.toId);
+      if (!hasStartChunk) {
+        return { error: ui.errors.missingStartScene(story.startSceneId) };
+      }
+
+      let sceneIndex = null;
+      if (Array.isArray(data.sceneIndex)) {
+        sceneIndex = [];
+        for (const item of data.sceneIndex) {
+          if (item && typeof item === 'object' && isFiniteNumber(item.id) && isValidLocalizedText(item.title)) {
+            sceneIndex.push({ id: item.id, title: item.title });
+          }
+        }
+      }
+
+      return {
+        story,
+        sceneMap: new Map(),
+        chunks,
+        knownSceneIds: resolvedKnownIds,
+        sceneIndex
+      };
+    }
+
+    // Legacy monolithic story.json (scenes inline)
     if (!Array.isArray(data.scenes) || data.scenes.length === 0) {
       return { error: ui.errors.invalidData };
     }
 
     const sceneMap = new Map();
     for (const scene of data.scenes) {
-      if (
-        !scene ||
-        typeof scene !== 'object' ||
-        !isFiniteNumber(scene.id) ||
-        !isValidLocalizedText(scene.title) ||
-        !isValidLocalizedText(scene.text)
-      ) {
-        return { error: ui.errors.invalidData };
-      }
-      if (scene.enemy !== undefined && scene.enemy !== null) {
-        if (
-          typeof scene.enemy !== 'object' ||
-          Array.isArray(scene.enemy) ||
-          !isValidLocalizedText(scene.enemy.name) ||
-          !isFiniteNumber(scene.enemy.health) ||
-          !isFiniteNumber(scene.enemy.attack) ||
-          !isFiniteNumber(scene.enemy.defense)
-        ) {
-          return { error: ui.errors.invalidData };
-        }
-      }
-      if (scene.choices !== undefined) {
-        if (!Array.isArray(scene.choices)) {
-          return { error: ui.errors.invalidData };
-        }
-        for (const choice of scene.choices) {
-          if (!choice || typeof choice !== 'object' || !isValidLocalizedText(choice.text)) {
-            return { error: ui.errors.invalidData };
-          }
-        }
-      }
-      if (sceneMap.has(scene.id)) {
+      if (!isValidScene(scene) || sceneMap.has(scene.id)) {
         return { error: ui.errors.invalidData };
       }
       sceneMap.set(scene.id, scene);
     }
 
-    if (!sceneMap.has(data.startSceneId)) {
-      return { error: ui.errors.missingStartScene(data.startSceneId) };
+    if (!sceneMap.has(story.startSceneId)) {
+      return { error: ui.errors.missingStartScene(story.startSceneId) };
     }
 
     return {
-      story: {
-        startSceneId: data.startSceneId,
-        enableSceneJump: data.enableSceneJump === true,
-        initialStats: {
-          health: Math.max(0, data.initialStats.health),
-          attack: Math.max(0, data.initialStats.attack),
-          defense: Math.max(0, data.initialStats.defense)
-        }
-      },
-      sceneMap
+      story,
+      sceneMap,
+      chunks: [],
+      knownSceneIds: new Set(sceneMap.keys()),
+      sceneIndex: null
     };
+  }
+
+  function validateChunkData(data) {
+    if (!data || typeof data !== 'object' || !Array.isArray(data.scenes)) {
+      return null;
+    }
+    const scenes = [];
+    const seenIds = new Set();
+    for (const scene of data.scenes) {
+      if (!isValidScene(scene) || seenIds.has(scene.id)) {
+        return null;
+      }
+      seenIds.add(scene.id);
+      scenes.push(scene);
+    }
+    return scenes;
   }
 
   function getSceneEnemy(scene) {
@@ -410,41 +540,34 @@
     };
   }
 
-  function createInitialState(story) {
+  function createEmptyDeltas() {
     return {
-      sceneId: story.startSceneId,
-      stats: {
-        health: story.initialStats.health,
-        attack: story.initialStats.attack,
-        defense: story.initialStats.defense
-      },
-      maxHealth: Math.max(story.initialStats.health, 1),
-      combat: null
+      choice: { health: 0, attack: 0, defense: 0 },
+      combat: { health: 0, attack: 0, defense: 0 }
     };
   }
 
-  function loadSavedState(storageKey, story, sceneMap) {
+  function parseSavedState(storageKey, story) {
     try {
       const raw = window.localStorage.getItem(storageKey);
       if (!raw) {
-        return { state: createInitialState(story), wasRestored: false };
+        return null;
       }
       const parsed = JSON.parse(raw);
       if (
         !parsed ||
         typeof parsed !== 'object' ||
         !isFiniteNumber(parsed.sceneId) ||
-        !sceneMap.has(parsed.sceneId) ||
         !parsed.stats ||
         typeof parsed.stats !== 'object'
       ) {
-        return { state: createInitialState(story), wasRestored: false };
+        return null;
       }
 
       const restoredStats = {};
       for (const key of STAT_KEYS) {
         if (!isFiniteNumber(parsed.stats[key])) {
-          return { state: createInitialState(story), wasRestored: false };
+          return null;
         }
         restoredStats[key] = Math.max(0, parsed.stats[key]);
       }
@@ -454,16 +577,13 @@
         : Math.max(story.initialStats.health, restoredStats.health, 1);
 
       return {
-        state: {
-          sceneId: parsed.sceneId,
-          stats: restoredStats,
-          maxHealth: restoredMaxHealth,
-          combat: sanitizeSavedCombat(parsed.combat)
-        },
-        wasRestored: true
+        sceneId: parsed.sceneId,
+        stats: restoredStats,
+        maxHealth: restoredMaxHealth,
+        combat: sanitizeSavedCombat(parsed.combat)
       };
     } catch (_err) {
-      return { state: createInitialState(story), wasRestored: false };
+      return null;
     }
   }
 
@@ -890,8 +1010,14 @@
 
     let story = null;
     let sceneMap = null;
+    let chunkDefs = [];
+    let knownSceneIds = null;
+    let sceneIndex = null;
+    let manifestBaseUrl = null;
+    const loadedChunkFiles = new Set();
+    const inflightChunks = new Map();
     let state = null;
-    let lastDeltas = { health: 0, attack: 0, defense: 0 };
+    let lastDeltas = createEmptyDeltas();
     let isTransitioning = false;
 
     function showError(message, hideScene) {
@@ -914,22 +1040,146 @@
       }
     }
 
+    function findChunkForSceneId(sceneId) {
+      if (!isFiniteNumber(sceneId) || chunkDefs.length === 0) {
+        return null;
+      }
+      for (const chunk of chunkDefs) {
+        if (chunk.sceneIdsSet && chunk.sceneIdsSet.has(sceneId)) {
+          return chunk;
+        }
+      }
+      for (const chunk of chunkDefs) {
+        if (sceneId >= chunk.fromId && sceneId <= chunk.toId) {
+          return chunk;
+        }
+      }
+      return null;
+    }
+
+    function hasDefeatScene() {
+      if (sceneMap && sceneMap.has(DEFEAT_SCENE_ID)) {
+        return true;
+      }
+      if (knownSceneIds) {
+        return knownSceneIds.has(DEFEAT_SCENE_ID);
+      }
+      return Boolean(findChunkForSceneId(DEFEAT_SCENE_ID));
+    }
+
+    function loadChunk(chunk) {
+      if (loadedChunkFiles.has(chunk.file)) {
+        return Promise.resolve();
+      }
+      if (inflightChunks.has(chunk.file)) {
+        return inflightChunks.get(chunk.file);
+      }
+
+      const chunkUrl = new URL(chunk.file, manifestBaseUrl).toString();
+      const promise = fetch(chunkUrl, { cache: 'no-cache' })
+        .then((response) => {
+          if (!response.ok) {
+            const err = new Error(`HTTP ${response.status}`);
+            err.stErrorType = 'load';
+            throw err;
+          }
+          return response.json();
+        })
+        .then((chunkData) => {
+          const validScenes = validateChunkData(chunkData);
+          if (!validScenes) {
+            const err = new Error('Invalid chunk data');
+            err.stErrorType = 'invalid';
+            throw err;
+          }
+          for (const sc of validScenes) {
+            if (sceneMap.has(sc.id)) {
+              const err = new Error(`Duplicate scene ID across chunks: ${sc.id}`);
+              err.stErrorType = 'invalid';
+              throw err;
+            }
+          }
+          for (const sc of validScenes) {
+            sceneMap.set(sc.id, sc);
+          }
+          loadedChunkFiles.add(chunk.file);
+        })
+        .finally(() => {
+          inflightChunks.delete(chunk.file);
+        });
+
+      inflightChunks.set(chunk.file, promise);
+      return promise;
+    }
+
+    async function ensureSceneLoaded(sceneId) {
+      if (!isFiniteNumber(sceneId) || !sceneMap) {
+        return null;
+      }
+      if (sceneMap.has(sceneId)) {
+        return sceneMap.get(sceneId);
+      }
+      const chunk = findChunkForSceneId(sceneId);
+      if (!chunk) {
+        return null;
+      }
+      await loadChunk(chunk);
+      return sceneMap.get(sceneId) || null;
+    }
+
+    function getErrorMessageForChunkError(err) {
+      if (err && (err.stErrorType === 'invalid' || err instanceof SyntaxError)) {
+        return ui.errors.invalidData;
+      }
+      return window.location && window.location.protocol === 'file:'
+        ? ui.errors.fileProtocolBlocked
+        : ui.errors.loadFailed;
+    }
+
+    function setActionsBusy(busy) {
+      if (actionsEl) {
+        actionsEl.querySelectorAll('button').forEach((btn) => {
+          btn.disabled = busy;
+        });
+      }
+      if (jumpBtnEl) {
+        jumpBtnEl.disabled = busy;
+      }
+      if (inlineRestartBtn) {
+        inlineRestartBtn.disabled = busy;
+      }
+    }
+
     function renderStats() {
       for (const key of STAT_KEYS) {
         if (statValueEls[key]) {
           statValueEls[key].textContent = String(state.stats[key]);
         }
         if (statDeltaEls[key]) {
-          const delta = lastDeltas[key] || 0;
           statDeltaEls[key].className = 'storyteller-stat-delta';
-          if (delta > 0) {
-            statDeltaEls[key].textContent = `+${delta}`;
-            statDeltaEls[key].classList.add('storyteller-stat-delta--up');
-          } else if (delta < 0) {
-            statDeltaEls[key].textContent = String(delta);
-            statDeltaEls[key].classList.add('storyteller-stat-delta--down');
-          } else {
-            statDeltaEls[key].textContent = '';
+          statDeltaEls[key].textContent = '';
+
+          const entries = [];
+          const choiceDelta = lastDeltas && lastDeltas.choice ? lastDeltas.choice[key] || 0 : 0;
+          const combatDelta = lastDeltas && lastDeltas.combat ? lastDeltas.combat[key] || 0 : 0;
+          if (choiceDelta !== 0) {
+            entries.push({ value: choiceDelta, source: 'choice' });
+          }
+          if (combatDelta !== 0) {
+            entries.push({ value: combatDelta, source: 'combat' });
+          }
+
+          for (const entry of entries) {
+            const chip = document.createElement('span');
+            const formatted = entry.value > 0 ? `+${entry.value}` : String(entry.value);
+            chip.className =
+              entry.value > 0
+                ? 'storyteller-stat-delta-item storyteller-stat-delta-item--up'
+                : 'storyteller-stat-delta-item storyteller-stat-delta-item--down';
+            chip.setAttribute('data-st-delta-source', entry.source);
+            chip.title = ui.deltaTooltips[entry.source](formatted);
+            chip.textContent = formatted;
+            statDeltaEls[key].appendChild(chip);
           }
         }
       }
@@ -959,7 +1209,7 @@
       }
     }
 
-    function enterScene(targetId, startingStats, prevStatsForDelta, currentMaxHealth) {
+    async function enterScene(targetId, startingStats, choiceDeltas, currentMaxHealth) {
       let finalSceneId = targetId;
       let finalStats = {
         health: startingStats.health,
@@ -972,31 +1222,43 @@
         1
       );
       let combatResult = null;
+      const combatDeltas = { health: 0, attack: 0, defense: 0 };
 
       if (finalStats.health <= 0) {
-        if (sceneMap.has(DEFEAT_SCENE_ID)) {
-          finalSceneId = DEFEAT_SCENE_ID;
+        if (hasDefeatScene()) {
+          const defeatScene = await ensureSceneLoaded(DEFEAT_SCENE_ID);
+          if (defeatScene) {
+            finalSceneId = DEFEAT_SCENE_ID;
+          }
         }
       } else {
-        const targetScene = sceneMap.get(targetId);
+        const targetScene = await ensureSceneLoaded(targetId);
         const enemy = getSceneEnemy(targetScene);
         if (enemy) {
+          const beforeCombatHealth = finalStats.health;
           const outcome = resolveEnemyCombat(finalStats, enemy);
           finalStats = outcome.stats;
+          combatDeltas.health = finalStats.health - beforeCombatHealth;
           combatResult = {
             ...outcome.combat,
             sourceSceneId: targetId
           };
-          if (outcome.combat.defeated && sceneMap.has(DEFEAT_SCENE_ID)) {
-            finalSceneId = DEFEAT_SCENE_ID;
+          if (outcome.combat.defeated && hasDefeatScene()) {
+            const defeatScene = await ensureSceneLoaded(DEFEAT_SCENE_ID);
+            if (defeatScene) {
+              finalSceneId = DEFEAT_SCENE_ID;
+            }
           }
         }
       }
 
       const deltas = {
-        health: prevStatsForDelta ? finalStats.health - prevStatsForDelta.health : 0,
-        attack: prevStatsForDelta ? finalStats.attack - prevStatsForDelta.attack : 0,
-        defense: prevStatsForDelta ? finalStats.defense - prevStatsForDelta.defense : 0
+        choice: {
+          health: choiceDeltas ? choiceDeltas.health || 0 : 0,
+          attack: choiceDeltas ? choiceDeltas.attack || 0 : 0,
+          defense: choiceDeltas ? choiceDeltas.defense || 0 : 0
+        },
+        combat: combatDeltas
       };
 
       return {
@@ -1036,44 +1298,88 @@
       }
 
       if (jumpSelectEl.options.length === 0) {
-        const sortedScenes = Array.from(sceneMap.values()).sort((a, b) => a.id - b.id);
-        for (const sc of sortedScenes) {
+        let entries = [];
+        if (Array.isArray(sceneIndex) && sceneIndex.length > 0) {
+          entries = sceneIndex.slice().sort((a, b) => a.id - b.id);
+        } else if (chunkDefs.length === 0) {
+          entries = Array.from(sceneMap.values())
+            .sort((a, b) => a.id - b.id)
+            .map((sc) => ({ id: sc.id, title: sc.title }));
+        } else if (knownSceneIds && knownSceneIds.size > 0) {
+          entries = Array.from(knownSceneIds)
+            .sort((a, b) => a - b)
+            .map((id) => {
+              const loaded = sceneMap.get(id);
+              return { id, title: loaded ? loaded.title : '' };
+            });
+        } else {
+          entries = Array.from(sceneMap.values())
+            .sort((a, b) => a.id - b.id)
+            .map((sc) => ({ id: sc.id, title: sc.title }));
+        }
+
+        for (const sc of entries) {
           const opt = document.createElement('option');
           opt.value = String(sc.id);
           const resolved = resolveLocalizedText(sc.title, lang);
-          opt.textContent = `#${sc.id} – ${resolved.text || ''}`;
+          opt.textContent = resolved.text ? `#${sc.id} – ${resolved.text}` : `#${sc.id}`;
           jumpSelectEl.appendChild(opt);
         }
       }
 
       jumpSelectEl.value = String(state.sceneId);
+      if (jumpSelectEl.value !== String(state.sceneId) && sceneMap && sceneMap.has(state.sceneId)) {
+        const currentSc = sceneMap.get(state.sceneId);
+        const opt = document.createElement('option');
+        opt.value = String(currentSc.id);
+        const resolved = resolveLocalizedText(currentSc.title, lang);
+        opt.textContent = resolved.text ? `#${currentSc.id} – ${resolved.text}` : `#${currentSc.id}`;
+        jumpSelectEl.appendChild(opt);
+        jumpSelectEl.value = String(currentSc.id);
+      }
       jumpBarEl.hidden = false;
     }
 
-    function handleJump() {
-      if (!story || !story.enableSceneJump || !sceneMap || !state || !jumpSelectEl) {
+    async function handleJump() {
+      if (isTransitioning || !story || !story.enableSceneJump || !sceneMap || !state || !jumpSelectEl) {
         return;
       }
-      const targetId = Number(jumpSelectEl.value);
-      if (!isFiniteNumber(targetId) || !sceneMap.has(targetId)) {
-        showError(ui.errors.missingNextScene(jumpSelectEl.value), false);
+      const rawVal = jumpSelectEl.value;
+      const targetId = Number(rawVal);
+      if (!isFiniteNumber(targetId)) {
+        showError(ui.errors.missingNextScene(rawVal), false);
         return;
       }
-      clearError();
-      const baseStats = {
-        health: state.stats.health <= 0 && targetId !== DEFEAT_SCENE_ID ? story.initialStats.health : state.stats.health,
-        attack: state.stats.attack,
-        defense: state.stats.defense
-      };
-      const baseMaxHealth =
-        state.stats.health <= 0 && targetId !== DEFEAT_SCENE_ID
-          ? Math.max(story.initialStats.health, 1)
-          : state.maxHealth;
-      const entered = enterScene(targetId, baseStats, baseStats, baseMaxHealth);
-      state = entered.state;
-      lastDeltas = entered.deltas;
-      saveState(storageKey, state);
-      render(true);
+
+      isTransitioning = true;
+      setActionsBusy(true);
+      try {
+        clearError();
+        const targetScene = await ensureSceneLoaded(targetId);
+        if (!targetScene) {
+          showError(ui.errors.missingNextScene(rawVal), false);
+          return;
+        }
+        const baseStats = {
+          health: state.stats.health <= 0 && targetId !== DEFEAT_SCENE_ID ? story.initialStats.health : state.stats.health,
+          attack: state.stats.attack,
+          defense: state.stats.defense
+        };
+        const baseMaxHealth =
+          state.stats.health <= 0 && targetId !== DEFEAT_SCENE_ID
+            ? Math.max(story.initialStats.health, 1)
+            : state.maxHealth;
+        const entered = await enterScene(targetId, baseStats, null, baseMaxHealth);
+        state = entered.state;
+        lastDeltas = entered.deltas;
+        saveState(storageKey, state);
+        render(true);
+      } catch (err) {
+        showError(getErrorMessageForChunkError(err), false);
+      } finally {
+        isTransitioning = false;
+        setActionsBusy(false);
+      }
     }
 
     function render(shouldFocusTitle) {
@@ -1247,58 +1553,84 @@
       }
     }
 
-    function handleChoice(choice) {
+    async function handleChoice(choice) {
       if (isTransitioning || !story || !sceneMap || !state) {
         return;
       }
       isTransitioning = true;
+      setActionsBusy(true);
 
       try {
         clearError();
 
         const nextId = choice && isFiniteNumber(choice.nextId) ? choice.nextId : null;
-        if (nextId === null || !sceneMap.has(nextId)) {
+        if (nextId === null) {
           const shownId = choice && choice.nextId !== undefined ? String(choice.nextId) : '?';
           showError(ui.errors.missingNextScene(shownId), false);
           return;
         }
 
+        const targetScene = await ensureSceneLoaded(nextId);
+        if (!targetScene) {
+          showError(ui.errors.missingNextScene(String(nextId)), false);
+          return;
+        }
+
         const effects = choice && choice.effects && typeof choice.effects === 'object' ? choice.effects : {};
         const afterChoiceStats = {};
+        const choiceDeltas = { health: 0, attack: 0, defense: 0 };
 
         for (const key of STAT_KEYS) {
           const prevVal = state.stats[key];
           const delta = isFiniteNumber(effects[key]) ? effects[key] : 0;
           afterChoiceStats[key] = Math.max(0, prevVal + delta);
+          choiceDeltas[key] = afterChoiceStats[key] - prevVal;
         }
 
         const nextMaxHealth = Math.max(state.maxHealth || story.initialStats.health || 1, afterChoiceStats.health, 1);
-        const entered = enterScene(nextId, afterChoiceStats, state.stats, nextMaxHealth);
+        const entered = await enterScene(nextId, afterChoiceStats, choiceDeltas, nextMaxHealth);
         state = entered.state;
         lastDeltas = entered.deltas;
 
         saveState(storageKey, state);
         render(true);
+      } catch (err) {
+        showError(getErrorMessageForChunkError(err), false);
       } finally {
         isTransitioning = false;
+        setActionsBusy(false);
       }
     }
 
-    function handleRestart() {
-      if (!story || !sceneMap) {
+    async function handleRestart() {
+      if (isTransitioning || !story || !sceneMap) {
         return;
       }
-      clearError();
-      const entered = enterScene(
-        story.startSceneId,
-        story.initialStats,
-        story.initialStats,
-        Math.max(story.initialStats.health, 1)
-      );
-      state = entered.state;
-      lastDeltas = entered.deltas;
-      saveState(storageKey, state);
-      render(true);
+      isTransitioning = true;
+      setActionsBusy(true);
+      try {
+        clearError();
+        const startScene = await ensureSceneLoaded(story.startSceneId);
+        if (!startScene) {
+          showError(ui.errors.missingStartScene(story.startSceneId), true);
+          return;
+        }
+        const entered = await enterScene(
+          story.startSceneId,
+          story.initialStats,
+          null,
+          Math.max(story.initialStats.health, 1)
+        );
+        state = entered.state;
+        lastDeltas = entered.deltas;
+        saveState(storageKey, state);
+        render(true);
+      } catch (err) {
+        showError(getErrorMessageForChunkError(err), false);
+      } finally {
+        isTransitioning = false;
+        setActionsBusy(false);
+      }
     }
 
     if (inlineRestartBtn) {
@@ -1314,14 +1646,18 @@
       return;
     }
 
+    manifestBaseUrl = new URL(storySrc, window.location.href);
+
     fetch(storySrc, { cache: 'no-cache' })
       .then((response) => {
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+          const err = new Error(`HTTP ${response.status}`);
+          err.stErrorType = 'load';
+          throw err;
         }
         return response.json();
       })
-      .then((data) => {
+      .then(async (data) => {
         const validated = validateStoryData(data, ui);
         if (validated.error) {
           showError(validated.error, true);
@@ -1329,14 +1665,37 @@
         }
         story = validated.story;
         sceneMap = validated.sceneMap;
-        const loaded = loadSavedState(storageKey, story, sceneMap);
-        if (loaded.wasRestored) {
-          state = loaded.state;
-        } else {
-          const entered = enterScene(
+        chunkDefs = validated.chunks;
+        knownSceneIds = validated.knownSceneIds;
+        sceneIndex = validated.sceneIndex;
+
+        const saved = parseSavedState(storageKey, story);
+        let restored = false;
+
+        if (saved) {
+          const savedSceneMayExist = knownSceneIds
+            ? knownSceneIds.has(saved.sceneId)
+            : sceneMap.has(saved.sceneId) || Boolean(findChunkForSceneId(saved.sceneId));
+          if (savedSceneMayExist) {
+            const loadedSavedScene = await ensureSceneLoaded(saved.sceneId);
+            if (loadedSavedScene) {
+              state = saved;
+              lastDeltas = createEmptyDeltas();
+              restored = true;
+            }
+          }
+        }
+
+        if (!restored) {
+          const startScene = await ensureSceneLoaded(story.startSceneId);
+          if (!startScene) {
+            showError(ui.errors.missingStartScene(story.startSceneId), true);
+            return;
+          }
+          const entered = await enterScene(
             story.startSceneId,
             story.initialStats,
-            story.initialStats,
+            null,
             Math.max(story.initialStats.health, 1)
           );
           state = entered.state;
@@ -1345,15 +1704,12 @@
             saveState(storageKey, state);
           }
         }
+
         clearError();
         render(false);
       })
-      .catch(() => {
-        const message =
-          window.location && window.location.protocol === 'file:'
-            ? ui.errors.fileProtocolBlocked
-            : ui.errors.loadFailed;
-        showError(message, true);
+      .catch((err) => {
+        showError(getErrorMessageForChunkError(err), true);
       });
   }
 

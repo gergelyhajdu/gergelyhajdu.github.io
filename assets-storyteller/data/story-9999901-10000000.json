@@ -1,0 +1,34 @@
+{
+  "fromId": 9999901,
+  "toId": 10000000,
+  "scenes": [
+    {
+      "id": 9999998,
+      "title": {
+        "hu": "A kaland, amely el sem kezdődött",
+        "en": ""
+      },
+      "text": {
+        "hu": "Úgy döntöttél, nem lépsz be Etnoxia világába. A lebegő szigetek, az ősi titkok és a rád váró kalandok ezúttal felfedezetlenek maradnak.\n\nA világok közötti átjáró lassan bezárul előtted. Talán majd egy másik alkalommal elég bátorságot gyűjtesz ahhoz, hogy átlépd a küszöbét.\n\nEtnoxia addig is vár rád…",
+        "en": ""
+      },
+      "choices": [],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/9999998.webp"
+      }
+    },
+    {
+      "id": 9999999,
+      "title": {
+        "hu": "A küldetés nem sikerült",
+        "en": ""
+      },
+      "text": {
+        "hu": "Az életerőd elfogyott, így ezúttal nem sikerült teljesítened a küldetést.\n\nMinden próbálkozás tapasztalatot ad – kezdj neki újra, és próbálj ki egy másik utat!",
+        "en": ""
+      },
+      "choices": []
+    }
+  ]
+}

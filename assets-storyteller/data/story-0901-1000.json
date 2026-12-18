@@ -1,0 +1,18 @@
+{
+  "fromId": 901,
+  "toId": 1000,
+  "scenes": [
+    {
+      "id": 999,
+      "title": {
+        "hu": "A folytatás készül",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    }
+  ]
+}
