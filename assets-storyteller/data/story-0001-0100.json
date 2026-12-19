@@ -53,14 +53,22 @@
             "hu": "Dermedten állsz",
             "en": ""
           },
-          "nextId": 5
+          "nextId": 5,
+          "flagChange": {
+            "id": 1,
+            "value": 1
+          }
         },
         {
           "text": {
             "hu": "Elfutsz",
             "en": ""
           },
-          "nextId": 15
+          "nextId": 15,
+          "flagChange": {
+            "id": 2,
+            "value": 1
+          }
         }
       ],
       "media": {
@@ -88,7 +96,7 @@
             "hu": "Köszönöm a kedvességedet, Elena. Örömmel veletek tartok.",
             "en": ""
           },
-          "nextId": 999
+          "nextId": 57
         }
       ]
     },
@@ -604,13 +612,13 @@
         "src": "https://youtu.be/Ur5BdWrtfgY"
       },
       "enemy": {
+        "health": 2,
+        "attack": 2,
+        "defense": 1,
         "name": {
           "hu": "Erdei kobold",
           "en": ""
-        },
-        "health": 2,
-        "attack": 2,
-        "defense": 1
+        }
       }
     },
     {
@@ -1048,18 +1056,18 @@
           "nextId": 46
         }
       ],
-      "enemy": {
-        "name": {
-          "hu": "Kardos bandita",
-          "en": ""
-        },
-        "health": 4,
-        "attack": 5,
-        "defense": 3
-      },
       "media": {
         "type": "image",
         "src": "../assets-storyteller/img/45.webp"
+      },
+      "enemy": {
+        "health": 4,
+        "attack": 5,
+        "defense": 3,
+        "name": {
+          "hu": "Kardos bandita",
+          "en": ""
+        }
       }
     },
     {
@@ -1161,13 +1169,13 @@
         }
       ],
       "enemy": {
+        "health": 4,
+        "attack": 4,
+        "defense": 3,
         "name": {
           "hu": "Baltás bandita",
           "en": ""
-        },
-        "health": 4,
-        "attack": 4,
-        "defense": 3
+        }
       }
     },
     {
@@ -1190,13 +1198,13 @@
         }
       ],
       "enemy": {
+        "health": 3,
+        "attack": 4,
+        "defense": 2,
         "name": {
           "hu": "Bandita íjász",
           "en": ""
-        },
-        "health": 3,
-        "attack": 4,
-        "defense": 2
+        }
       }
     },
     {
@@ -1296,18 +1304,18 @@
           "nextId": 55
         }
       ],
-      "enemy": {
-        "name": {
-          "hu": "Banditavezér",
-          "en": ""
-        },
-        "health": 5,
-        "attack": 5,
-        "defense": 5
-      },
       "media": {
         "type": "image",
         "src": "../assets-storyteller/img/54.webp"
+      },
+      "enemy": {
+        "health": 5,
+        "attack": 5,
+        "defense": 5,
+        "name": {
+          "hu": "Banditavezér",
+          "en": ""
+        }
       }
     },
     {
@@ -1357,6 +1365,825 @@
         "type": "image",
         "src": "../assets-storyteller/img/56.webp"
       }
+    },
+    {
+      "id": 57,
+      "title": {
+        "hu": "Útban a Fellegvár felé",
+        "en": ""
+      },
+      "text": {
+        "hu": "Mirena félrehúzza a hintó bordó függönyét, és helyet mutat neked Thalion mellett. Elena és Mirena a veletek szemben lévő ülésen foglalnak helyet. A kardod a hüvelyében marad, hátizsákodat pedig a lábad mellé teszed.\n\nDaren óvatosan elindítja a lovakat. A kerekek zörgése és a paták ritmikus dobogása lassan elnyomja az erdő neszeit. A hintó ablakán túl elsuhannak a mohás fatörzsek.\n\n– Hamarosan a Fehér Fellegvárhoz érünk – szólal meg Elena. – Onnan már biztonságban leszünk.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "A Fehér Fellegvárhoz? Nem a Szirtek Fellegvárába tartunk?",
+            "en": ""
+          },
+          "nextId": 58
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/57.webp"
+      }
+    },
+    {
+      "id": 58,
+      "title": {
+        "hu": "A Fellegvár két neve",
+        "en": ""
+      },
+      "text": {
+        "hu": "Elena elmosolyodik a kérdéseden.\n\n– De igen! Ugyanarról a várról beszélünk. A Szirtek Fellegvára a hivatalos neve, hiszen a védművei a völgy fölé magasodó sziklákra épültek. Az emberek és különösen az erdőben élő tündék azonban gyakran Fehér Fellegvárnak nevezik, mert falait világos kőből emelték. Napfényben még messziről is fehéren ragyog.\n\nThalion bólint.\n\n– Mindkét név helyes, fiatal barátom. A krónikákban is előfordul mindkettő.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Értem. Akkor legalább tudom, hogy jó irányba indultam.",
+            "en": ""
+          },
+          "nextId": 59
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/57.webp"
+      }
+    },
+    {
+      "id": 59,
+      "title": {
+        "hu": "A különös utazó",
+        "en": ""
+      },
+      "text": {
+        "hu": "Elena kíváncsian a kabátod cipzárjára pillant, majd tekintete a lábad mellett heverő hátizsákra vándorol.\n\n– Megbocsátasz a kíváncsiságomért, Gergely, de ilyen öltözéket még sosem láttam. Azt mondtad, Vízesés-faluból érkeztél, mégsem látszol falubelinek.\n\nThalion figyelmesen feléd fordul, de nem sürget a válasszal. Úgy döntesz, hogy egyelőre csak annyit árulsz el, amennyit szükségesnek érzel.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Nem innen származom. Nagyon messziről érkeztem, és a Fellegvár tudósainak segítségét szeretném kérni.",
+            "en": ""
+          },
+          "nextId": 60
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/57.webp"
+      }
+    },
+    {
+      "id": 60,
+      "title": {
+        "hu": "Gyanú az úton",
+        "en": ""
+      },
+      "text": {
+        "hu": "Thalion elgondolkodva simít végig szakállán.\n\n– Ha megérkeztünk, szívesen meghallgatlak. A vár könyvtárában számos különös feljegyzést őrzünk.\n\nElena közben elkomolyodik.\n\n– A mai támadás sem hagy nyugodni. Nem sokan tudták előre, hogy ezen az úton térünk haza. Talán egyszerű rablók voltak, de nem szeretnék elhamarkodott következtetéseket levonni. Erről majd apámmal is beszélek.\n\nEgy rövid csend után ismét feléd fordul, és halványan elmosolyodik.\n\n– Mindenesetre megnyugtat, hogy most mellettünk vagy.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Remélem, hamarosan kiderül, mi történt.",
+            "en": ""
+          },
+          "nextId": 61
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/60.webp"
+      }
+    },
+    {
+      "id": 61,
+      "title": {
+        "hu": "Egy félreérthető megjegyzés",
+        "en": ""
+      },
+      "text": {
+        "hu": "Elena kényelmesebben elhelyezkedik az ülésen, és egy pillanatra elmereng az ablakon túli tájon.\n\n– Bevallom, Gergely, nem számítottam rá, hogy ilyen kellemes útitársra találok egy erdei rajtaütés után. Szívesen látnálak máskor is magam mellett.\n\nMirena felvonja a szemöldökét a hercegnő kissé félreérthető megjegyzésére. Elena mintha észre sem venné, hogyan hangzott a mondat. A tekintetetek találkozik. Elena várja a válaszodat.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Megtisztelsz, Elena. Be kell vallanom, ilyen gyönyörű útitárs mellett még a veszélyes út is kellemesebbnek tűnik.",
+            "en": ""
+          },
+          "nextId": 62,
+          "flagChange": {
+            "id": 3,
+            "value": 1
+          }
+        },
+        {
+          "text": {
+            "hu": "Köszönöm a meghívást, Elena. Jó lesz végre olyan helyre érni, ahol nem kell folyton a hátam mögé néznem.",
+            "en": ""
+          },
+          "nextId": 66
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/57.webp"
+      }
+    },
+    {
+      "id": 62,
+      "title": {
+        "hu": "A hercegnő zavara",
+        "en": ""
+      },
+      "text": {
+        "hu": "Elena egy pillanatra elhallgat. Láthatóan nem számított ilyen közvetlen bókra. Arcán finom pír jelenik meg, és zavarában hátrasimít egy gesztenyebarna hajtincset a füle mögé.\n\nTekintetét rövid időre az ablak felé fordítja, ám a szája szélén apró mosoly bujkál. Aztán ismét rád néz.\n\n– Igazán kedves vagy… – mondja halkan. – Én természetesen arra gondoltam, hogy szívesen tudnálak a vendégeink között a Fellegvárban.\n\nMirena jelentőségteljesen megköszörüli a torkát.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Elmosolyodsz, és megvárod, mit szeretne mondani Mirena.",
+            "en": ""
+          },
+          "nextId": 63
+        }
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/nPJC00TApkY"
+      }
+    },
+    {
+      "id": 63,
+      "title": {
+        "hu": "Mirena figyelmeztetése",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Gergely, engedj meg nekem egy apró jó tanácsot – szólal meg Mirena, komolyabb hangon, de rosszindulat nélkül. – Elena mégiscsak a Fellegvár hercegnője. Az udvarban nem mindenki fogja olyan jóindulatúan fogadni a közvetlenségedet, mint ő.\n\nEgy pillanatra elhallgat, majd enyhül a tekintete.\n\n– Persze nem felejtettük el, hogy ma az életünket mentetted meg. Nem kioktatni szeretnélek, csupán megóvni néhány kellemetlenségtől.\n\nElena elmosolyodik.\n\n– Mirena mindig vigyáz rám. Néha még a bókoktól is megpróbál megvédeni.\n\nThalion halkan felnevet, és a hintóban ismét oldottabbá válik a hangulat.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Megértem, Mirena. Köszönöm a tanácsot, igyekszem majd figyelni rá.",
+            "en": ""
+          },
+          "nextId": 64
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/63.webp"
+      }
+    },
+    {
+      "id": 64,
+      "title": {
+        "hu": "A fehér falak",
+        "en": ""
+      },
+      "text": {
+        "hu": "A beszélgetés lassan elcsendesedik. A hintó egyre magasabbra kapaszkodik a sziklák között kanyargó úton. Az erdő ritkulni kezd, és az ablakon át megpillantod a völgy fölött lebegő szirteket.\n\n– Nézz csak ki, Gergely! – mondja Elena, és félrehúzza a függönyt.\n\nElőttetek hatalmas fehér falak, magas őrtornyok és faragott kőhidak emelkednek. A napsugarak megcsillannak a vár világos kövein, a mélyből pedig a vízesések morajlása hallatszik. Most már érted, miért nevezik Fehér Fellegvárnak is.\n\nDaren lassít a lovakkal. A távolból őrök kiáltása és a kapu láncainak csörgése hallatszik.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Ámulva figyeled, ahogy a hintó közeledik a várkapuhoz.",
+            "en": ""
+          },
+          "nextId": 65
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/64.webp"
+      }
+    },
+    {
+      "id": 65,
+      "title": {
+        "hu": "Megérkezés a Szirtek Fellegvárába",
+        "en": ""
+      },
+      "text": {
+        "hu": "A hatalmas várkapu előtt két páncélos őr lép az út elé. Daren megállítja a hintót, az őrök azonban felismerik a nemesi címert. Elena félrehúzza a függönyt.\n\n– Fenség! – hajt fejet az egyik őr, majd int a társainak, hogy engedjék át a hintót.\n\nA kapuszárnyak lassan kitárulnak. A hintó áthalad a boltíves bejáraton, majd begördül a Fellegvár tágas belső udvarára.\n\nElena feléd fordul.\n\n– Isten hozott a Szirtek Fellegvárában, Gergely! Remélem, itt megtalálod a válaszokat, amelyekért ilyen messzire jöttél.\n\nMegáll a hintó. Az ablakon keresztül figyeled az udvar nyüzsgését. Etnoxia eddig ismeretlen részének küszöbére érkeztél.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Kiszállsz, és megállsz a hintó ajtajánál.",
+            "en": ""
+          },
+          "nextId": 67
+        },
+        {
+          "text": {
+            "hu": "Elena feléd nyújtja a kezét. Lesegíted a hintóról.",
+            "en": ""
+          },
+          "nextId": 68,
+          "requireFlag": 3
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/65.webp"
+      }
+    },
+    {
+      "id": 66,
+      "title": {
+        "hu": "A Fellegvár vendége",
+        "en": ""
+      },
+      "text": {
+        "hu": "Elena a hintó ablakára pillant.\n\n– Azt nem ígérhetem, hogy a várban senki sem lesz kíváncsi rád. De ettől még a vendégem vagy. Ha valaki kérdezősködik, nyugodtan mondd meg neki.\n\n– Az őrök egész nap idegeneket kérdezgetnek – jegyzi meg Mirena. – Ha mogorvák, ne vedd magadra.\n\nA hintó meglódul a meredekebb úton. Egy ideig csak a kerekek zörgése hallatszik.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Kipillantasz az ablakon.",
+            "en": ""
+          },
+          "nextId": 64
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/57.webp"
+      }
+    },
+    {
+      "id": 67,
+      "title": {
+        "hu": "Az udvari őrség",
+        "en": ""
+      },
+      "text": {
+        "hu": "Alighogy kiszállsz a hintóból, Mirena már melletted is terem, hogy ő segítse le Elenát.\n\n– Majd én, Gergely. Az udvarban jobb megvárni, amíg a hercegnő maga nyújtja a kezét.\n\nKözben két udvari őr közeledik felétek, akiknek hamar feltűnik a köpenyed alól előbukkanó különös öltözeted.\n\n– Ki vagy, idegen, és mit keresel a hercegnő mellett? – kérdezi gyanakodva az egyikük.\n\nÉppen válaszolni készülsz, amikor hátizsákod pántja lecsúszik a válladról. Ahogy utánakapsz, az őr azt hiszi, hogy fegyverért nyúlsz a köpenyed alá, és már rántja is elő a kardját.\n\n– Egy mozdulatot se, idegen!\n\nTársa is fegyvert ragad, Elena pedig rémülten figyeli, ahogy az ártatlan félreértésből egyre veszélyesebb helyzet alakul ki.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Lassan felemeled az üres kezed.",
+            "en": ""
+          },
+          "nextId": 69
+        },
+        {
+          "text": {
+            "hu": "Kardot rántasz.",
+            "en": ""
+          },
+          "nextId": 70,
+          "requireFlag": 1
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "title": {
+        "hu": "A hercegnő vendége",
+        "en": ""
+      },
+      "text": {
+        "hu": "Amikor Elena a hintó ajtajából feléd nyújtja a kezét, megfogod, és lesegíted a kövezetre. A hercegnő kedves mosollyal fogadja a figyelmességedet.\n\n– Köszönöm, Gergely! Igazán örülök, hogy velünk tartottál.\n\nMég el sem engedte a kezed, amikor két udvari őr lép hozzátok. Egyikük meglepetten végigméri szokatlan öltözetedet, majd kérdőn a hercegnőre pillant.\n\n– Fenség, szabad tudnom, ki a kísérője?\n\n– Ő Gergely, a vendégem. Neki köszönhetjük, hogy épségben hazatértünk – feleli Elena, mire az őr arckifejezése is megenyhül.\n\n– Akkor üdvözöllek a Fellegvárban, vándor!\n\nAz őr tiszteletteljesen meghajol, majd intézkedik, hogy értesítsék a kapitányt a hercegnő érkezéséről.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Elenával várod meg a kapitányt.",
+            "en": ""
+          },
+          "nextId": 71
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "title": {
+        "hu": "Üres kézzel",
+        "en": ""
+      },
+      "text": {
+        "hu": "Lassan felemeled mindkét kezed, hogy az őrök lássák, eszed ágában sincs fegyvert ragadni. Elena, látva, hogy nem akarsz harcolni, Mirena mellől az őrökhöz szól.\n\n– Tegyétek el a kardotokat! Ez az ember ma az életét kockáztatta értünk, ti pedig fegyverrel fogadjátok?\n\n– De fenség, mi csak… – próbál magyarázkodni az egyik őr.\n\n– A hercegnő igazat mond – szól közbe Mirena. – Mindannyian neki köszönhetjük az életünket.\n\nAz őrök erre zavartan egymásra néznek, majd visszateszik kardjukat a hüvelyükbe.\n\nElena, immár nyugodtabb hangon, arra kéri őket, hogy értesítsék a kapitányt.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Leengeded a kezed, és megvárod a kapitányt.",
+            "en": ""
+          },
+          "nextId": 71
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "title": {
+        "hu": "A kapitány hangja",
+        "en": ""
+      },
+      "text": {
+        "hu": "Amint előrántod a kardodat, az őrök is harcra készen emelik fel fegyverüket. Elena ijedten kiált fel, ám mielőtt bárki támadásba lendülhetne, ismerős hang harsan fel az udvaron.\n\n– Elég legyen! Kardokat a hüvelybe!\n\nA hang irányába fordulva meglepetten pillantod meg Aldort, aki ezúttal nem egyszerű vándorként, hanem az udvari őrség kapitányának öltözetében közeledik felétek.\n\n– Gergely, fiam! Hát így kell viszontlátnunk egymást? – kérdezi az öreg, miközben az őrök értetlenül néznek össze.\n\n– Ismerem ezt az embert, nincs okotok fegyvert fogni rá.\n\nAldor aztán feléd fordul, és arcán megjelenik az erdőből már jól ismert, barátságos mosoly.\n\n– Te is tedd el a kardodat, fiam! Most már nincs szükséged rá.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Visszacsúsztatod a kardodat a hüvelyébe.",
+            "en": ""
+          },
+          "nextId": 71
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "title": {
+        "hu": "Aldor kapitány",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Kapitány, várjuk a parancsát – szólal meg az egyik őr, mire az ősz szakállú férfi egyetlen intéssel visszaküldi őket az őrhelyükre.\n\nElena örömmel fordul hozzá.\n\n– Aldor, Gergely a vendégem. A Fellegvár bölcseinek segítségét keresi.\n\n– Valóban? – kérdezi a kapitány, miközben érdeklődve végigméri öltözetedet.\n\n– Apámnak mielőbb tudnia kell a történtekről. Kérlek, addig gondoskodj a vendégemről!\n\n– Bízd csak rám, fenség!\n\nElena hálás mosollyal búcsúzik tőled, majd Mirena társaságában elindul a palota felé. Aldor megvárja, amíg eltávolodnak, és csak ezután fordul hozzád.\n\n– Azt hiszem, fiam, jó helyre hozott téged a sors. Ha megengeded, szívesen segítek megtalálni a válaszokat, amelyekért idejöttél.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "„Miért akar segíteni nekem?”",
+            "en": ""
+          },
+          "nextId": 72
+        },
+        {
+          "text": {
+            "hu": "„Akkor ezért mondtad azt az erdőben, hogy nem hagysz magamra?”",
+            "en": ""
+          },
+          "nextId": 73,
+          "requireFlag": 1
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/71.webp"
+      }
+    },
+    {
+      "id": 72,
+      "title": {
+        "hu": "Egy régi fogadalom",
+        "en": ""
+      },
+      "text": {
+        "hu": "Kérdésed hallatán Aldor elgondolkodik, és mintha egy régi emlék elevenedne meg előtte, tekintete egy pillanatra a távolba réved.\n\n– Tudod, fiam, sok évvel ezelőtt találkoztam egy emberrel, aki egy másik világból érkezett Etnoxiába. Szegénynek fogalma sem volt arról, hová került, és nem volt senki, akihez segítségért fordulhatott volna.\n\nAz öreg hangjában némi szomorúságot vélsz felfedezni.\n\n– Akkor megfogadtam, hogy ha a sors még egyszer egy ilyen vándort sodor az utamba, nem hagyom magára.\n\nAldor rád emeli tekintetét, és barátságosan elmosolyodik.\n\n– Van benned valami ismerős, Gergely. Ahogy rád nézek, ő jut eszembe, és úgy érzem, most jött el az ideje, hogy beváltsam a fogadalmamat.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Követed Aldort az árkád alatt.",
+            "en": ""
+          },
+          "nextId": 74
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": ""
+      }
+    },
+    {
+      "id": 73,
+      "title": {
+        "hu": "Az erdőben adott szó",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor elmosolyodik, amikor felidézed az erdőben folytatott beszélgetéseteket.\n\n– Örülök, hogy emlékszel rá, fiam! Látom, a tanácsaimat is megfogadtad – jegyzi meg elégedetten, miközben szemügyre veszi új köpenyedet és az oldaladon függő kardot.\n\n– Arra azért nem számítottam, hogy ilyen hamar viszontlátlak, arra pedig végképp nem, hogy a hercegnő társaságában érkezel.\n\nAz öreg jóízűen felnevet, majd barátságosan a válladra teszi a kezét.\n\n– Ahogy az erdőben is mondtam, számíthatsz rám. De most már igazán kíváncsi vagyok, mi minden történt veled, amióta elváltak útjaink.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Követed Aldort az árkád alatt.",
+            "en": ""
+          },
+          "nextId": 74
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "title": {
+        "hu": "A kapitány vendége",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor int, hogy kövesd, és hamarosan magatok mögött hagyjátok a nyüzsgő udvart. A Fellegvár árkádjai alatt sétálva kíváncsian szemléled a körülötted magasodó épületeket.\n\n– Lesz még időd megcsodálni a Fellegvárat, fiam. Egyelőre azonban keressünk egy nyugodtabb helyet, ahol beszélgethetünk.\n\nA kapitány egy csendes folyosóról nyíló szobába vezet. A kandallóban vidáman pattog a tűz, a falak mentén könyvek, térképek és különféle fegyverek sorakoznak.\n\n– Hosszú napod lehetett. Mit szólnál egy korsó jó etnoxiai sörhöz?\n\nAldor két korsót helyez az asztalra, majd helyet foglal veled szemben.\n\n– Egészségedre, fiam! És üdvözöllek a Fellegvárban!\n\nÖsszekoccintjátok a korsókat. Hosszú idő óta először érzed úgy, hogy végre nyugodtan megpihenhetsz.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 75
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/74.webp"
+      }
+    },
+    {
+      "id": 75,
+      "title": {
+        "hu": "A világok közötti Fátyol",
+        "en": ""
+      },
+      "text": {
+        "hu": "Miközben kortyolgattok a sörből, elmeséled Aldornak, hogyan üldöztek a saját világodban, és miként kerültél a különös, lebegő szirtekkel tarkított vidékre.\n\nA kapitány figyelmesen hallgat, időnként elgondolkodva bólint.\n\n– A világunkat más világoktól egy láthatatlan határ választja el, amelyet a bölcseink Fátyolnak neveznek. Időnként ez a határ meggyengül, és átjáró nyílik rajta. A régi krónikák több hozzád hasonló utazóról is említést tesznek.\n\nAldor belekortyol a sörébe.\n\n– Évszázadokkal ezelőtt még olyan tárgyak is előkerültek, amelyek eredetét a legnagyobb tudósaink sem tudták megmagyarázni. Néhányat közülük ma is itt, a Fellegvárban őriznek.\n\n– Hogy miért éppen téged ragadott magával a köd, arra nem tudom a választ. Az viszont aggasztó, hogy az utóbbi hetekben egyre több különös jelenségről érkezik jelentés.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 76
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/74.webp"
+      }
+    },
+    {
+      "id": 76,
+      "title": {
+        "hu": "Etnoxia népei",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Bizonyára feltűnt már, hogy Etnoxiát nem csupán emberek lakják – folytatja Aldor.\n\n– A tündék már akkor is itt éltek, amikor az emberek első települései még csak épülni kezdtek. Hosszú életük során olyan tudásra tesznek szert, amelyről mi, emberek, legfeljebb álmodhatunk. Kiváló gyógyítók, mágusok és az ősi hagyományok őrzői.\n\nA kapitány elmosolyodik.\n\n– A törpék egészen más természetűek. A hegyek mélyén hatalmas csarnokokat vájtak a sziklába. Mestereik olyan fegyvereket és páncélokat készítenek, amelyekért távoli vidékek uralkodói is vagyonokat fizetnének.\n\n– Rajtuk kívül számos más nép és különös teremtmény él még Etnoxiában. Vannak közöttük barátságosak, és olyanok is, amelyekkel jobb nem találkozni egy elhagyatott ösvényen.\n\n– Persze nem a származása tesz valakit jóvá vagy gonosszá. Ezt hosszú szolgálatom alatt megtanultam.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 77
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/74.webp"
+      }
+    },
+    {
+      "id": 77,
+      "title": {
+        "hu": "A lebegő szirtek titka",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Gondolom, a lebegő szigetek is alaposan megleptek – jegyzi meg Aldor, miközben az ablak felé pillant.\n\n– A legendáink szerint Etnoxia egykor egészen másképp festett. Egy hatalmas, ősi mágikus esemény során egész sziklatömbök szakadtak ki a földből, és emelkedtek a magasba.\n\n– A tudósaink szerint a sziklák mélyén különleges ásványok találhatók, amelyek kapcsolatban állnak a világunkat átszövő mágikus erőkkel. Hogy pontosan miként működnek, azt még a legöregebb tündék sem tudják biztosan.\n\nA kapitány egy falra függesztett térképre mutat.\n\n– Néhány lebegő szirten települések és régi erődítmények állnak. Másokon évszázadok óta elhagyatott romok rejtőznek. Vannak olyan szigetek is, amelyekre emberemlékezet óta senki sem jutott fel.\n\n– Etnoxia még azok számára is tartogat meglepetéseket, akik egész életükben itt éltek.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 78
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/74.webp"
+      }
+    },
+    {
+      "id": 78,
+      "title": {
+        "hu": "A Fellegvár öröksége",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor hátradől a székében, és büszkén végigtekint a szobán.\n\n– A Szirtek Fellegvára több évszázados múltra tekint vissza. Egykor az emberek, a tündék és a törpék közös erőfeszítésével épült, hogy védelmet nyújtson a völgy lakóinak.\n\n– Azóta kereskedők, kézművesek, tudósok és mágusok otthonává vált. Falain belül nemcsak a királyi palota található, hanem műhelyek, piacok, kertek, lakónegyedek és egy hatalmas könyvtár is.\n\n– Elena apja uralkodik a Fellegvár és a környező vidék felett. Magam már hosszú évek óta szolgálom a családját, és a hercegnőt is gyermekkorától ismerem.\n\nAz öreg arcán szeretetteljes mosoly jelenik meg.\n\n– Elena néha túlságosan is kíváncsi és vakmerő, de jó szíve van. Nagyon sokat jelent számomra, hogy ma megvédted őt és a társait.\n\nAldor hálásan feléd emeli a korsóját.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 79
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/74.webp"
+      }
+    },
+    {
+      "id": 79,
+      "title": {
+        "hu": "Nyugtalan idők",
+        "en": ""
+      },
+      "text": {
+        "hu": "A kapitány arca lassan elkomolyodik.\n\n– Sajnos mostanában egyre több gondunk akad a Fellegvár falain kívül. Megszaporodtak az útonállók támadásai, a kereskedők pedig olyan vidékekről is veszélyes teremtményekről számolnak be, ahol korábban biztonságosan közlekedhettek.\n\n– Még a szirt-sárkányok viselkedése is megváltozott. Ezek a hatalmas teremtmények általában elkerülik a lakott területeket, de az utóbbi időben szokatlanul közel merészkednek a településeinkhez.\n\nAldor egy pillanatra elhallgat.\n\n– Az őrséghez olyan híresztelések is eljutottak, hogy ismeretlen alakok járják a szurdok mélyét és az elhagyatott romokat. Egyelőre nem tudjuk, mennyi igaz ezekből.\n\n– És most még a hercegnő hintóját is megtámadták. Meg kell tudnunk, hogy egyszerű rablótámadás történt-e, vagy valaki szándékosan akarta megakadályozni Elena hazatérését.\n\n– Nem szeretem az ilyen véletlen egybeeséseket, fiam.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 80
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/74.webp"
+      }
+    },
+    {
+      "id": 80,
+      "title": {
+        "hu": "A hazatérés reménye",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor leteszi a korsóját, és komoly, de barátságos tekintettel fordul feléd.\n\n– Ami pedig a hazatérésedet illeti, a Fellegvár könyvtárában őrzik az Összekötő Tekercseket. Ezek a világok közötti átjárókról szóló legrégebbi feljegyzéseink.\n\n– A bölcsek között vannak olyanok, akik egész életüket a Fátyol kutatásának szentelték. Thalion is jártas az ősi mágia tudományában. Biztos vagyok benne, hogy érdekelni fogja a történeted.\n\n– Egyvalamire azonban megkérlek. Egyelőre ne áruld el akárkinek, hogy egy másik világból érkeztél. Vannak, akik a hozzád hasonló utazókban nem segítségre szoruló embereket, hanem a hatalom és a gazdagság lehetőségét látják.\n\nA kapitány biztatóan elmosolyodik.\n\n– Nem ígérhetem, hogy könnyű lesz megtalálni a hazavezető utat. De amíg itt vagy, számíthatsz rám.\n\n– Addig pedig ki tudja? Talán még meg is kedveled a mi különös világunkat.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Köszönöm, Aldor, hogy mindezt elmesélted nekem! Megbocsátasz egy pillanatra? Merre találom a mosdót?",
+            "en": ""
+          },
+          "nextId": 81
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/74.webp"
+      }
+    },
+    {
+      "id": 81,
+      "title": {
+        "hu": "Egy kis útbaigazítás",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor jóízűen felnevet, és a kiürült söröskorsódra pillant.\n\n– Úgy látom, az etnoxiai sör megtette a hatását!\n\nA kapitány az ajtó felé mutat.\n\n– A folyosó végén fordulj balra, aztán a második ajtó jobbra. Visszafelé csak kövesd ugyanezt az utat. Én addig gondoskodom róla, hogy ne maradjanak üresen a korsóink.\n\nMegköszönöd az útbaigazítást, felállsz az asztaltól, és kilépsz a folyosóra.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Elindulsz a mellékhelyiség felé.",
+            "en": ""
+          },
+          "nextId": 82
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/74.webp"
+      }
+    },
+    {
+      "id": 82,
+      "title": {
+        "hu": "Az egyforma ajtók",
+        "en": ""
+      },
+      "text": {
+        "hu": "Aldor útbaigazítását követve hamarosan megtalálod a mellékhelyiséget.\n\nVisszafelé azonban elbizonytalanodsz. A Fellegvár vastag kőfalai között húzódó folyosók és a faragott faajtók megtévesztően hasonlítanak egymásra.\n\nAz egyik ajtó előtt megállsz. Úgy emlékszel, innen indultál néhány perccel ezelőtt.\n\nA szobából halk neszek szűrődnek ki. Arra gondolsz, hogy Aldor bizonyára éppen újratölti a korsókat.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Lenyomod a kilincset és benyitsz a szobába.",
+            "en": ""
+          },
+          "nextId": 83
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "title": {
+        "hu": "A váratlan találkozás",
+        "en": ""
+      },
+      "text": {
+        "hu": "Az ajtó kinyílik, ám a kapitány helyett egészen más látvány fogad.\n\nEgy hosszú, ezüsthajú tünde nő áll a szoba közepén. Éppen öltözködik, és egyelőre csak könnyű, világos fehérneműt visel.\n\nAz ajtó nyílására meglepetten feléd fordul. Smaragdzöld szeme elkerekedik, amikor megpillant téged.\n\n– Az ég szerelmére!\n\nMindketten döbbenten álltok egy pillanatig.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Zavartan elfordulsz, és bocsánatot kérsz.",
+            "en": ""
+          },
+          "nextId": 85
+        },
+        {
+          "text": {
+            "hu": "– Lyra?! – kiáltasz fel meglepetten, majd gyorsan elfordulsz.",
+            "en": ""
+          },
+          "nextId": 84,
+          "requireFlag": 2
+        }
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/mOJbmTi5Tkw"
+      },
+      "exclusiveChoice": {
+        "slot": 3,
+        "index": 2
+      }
+    },
+    {
+      "id": 84,
+      "title": {
+        "hu": "Egy ismerős arc",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Hát ismét találkoztunk, Gergely! – hallod Lyra meglepett hangját.\n\n– Ne haragudj, Lyra! A kapitány szobáját kerestem. Azt hittem, jó ajtón nyitok be.\n\nNéhány pillanatig csak a ruhák halk suhogását hallod.\n\n– Azt hiszem, kezdem megszokni, hogy mindig a legváratlanabb pillanatokban rontasz be hozzám – jegyzi meg Lyra.\n\nHangjából lassan eltűnik a kezdeti zavar, és halk nevetés váltja fel.\n\n– Legutóbb egy sárkány elől menekültél. Most mi üldöz? Egy korsó sör?\n\n– Ezúttal csak a folyosók tréfáltak meg – feleled zavartan.\n\n– Maradj még így egy pillanatig! Mindjárt elkészülök.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Türelmesen megvárod, amíg Lyra felöltözik.",
+            "en": ""
+          },
+          "nextId": 88
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "title": {
+        "hu": "Egy kínos félreértés",
+        "en": ""
+      },
+      "text": {
+        "hu": "A tünde kissé megszeppenve közelebb lép hozzád. Ruháját még mindig maga előtt tartja, miközben kíváncsian a szemedbe néz.\n\n– Ki vagy te, kedves idegen?\n\n– Ezer bocsánat! Nem akartalak megzavarni. Aldor kapitány szobáját keresem, és eltévesztettem az ajtót.\n\nZavartan hátat fordítasz neki.\n\nNéhány pillanatig csend honol a szobában, majd a tünde halkan felnevet.\n\n– Bevallom, nem egészen ilyen látogatóra számítottam.\n\n– Tényleg nagyon sajnálom. Már itt sem vagyok.\n\nÉppen az ajtó kilincséért nyúlsz, amikor a tünde ismét megszólal.\n\n– Várj csak! Azt mondtad, Aldor kapitányt keresed?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "– Igen, a vendége vagyok.",
+            "en": ""
+          },
+          "nextId": 86
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "title": {
+        "hu": "A különös idegen",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Most már megfordulhatsz – szólal meg a tünde lágy hangon.\n\nÓvatosan visszafordulsz. A nő időközben felöltözött, hosszú, ezüstszínű haja lazán omlik a vállára.\n\nSzemügyre veszi a köpenyed alól előbukkanó különös ruházatodat, majd kíváncsian a szemedbe néz.\n\n– Aldor vendége vagy? Akkor bizonyára érdekes ember lehetsz. A kapitány nem akárkit fogad a vendégévé.\n\nEgy pillanatra elhallgat, majd bájosan elmosolyodik.\n\n– Bár be kell vallanom, ennél különösebb bemutatkozásban már jó ideje nem volt részem.\n\nTekintete egy pillanattal tovább időzik rajtad, mint amennyit az egyszerű kíváncsiság indokolna.\n\n– Nos, ha már ilyen váratlanul megismerkedtünk, elárulod nekem a nevedet?",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "– Gergelynek hívnak. És még egyszer bocsánatot kérek.",
+            "en": ""
+          },
+          "nextId": 87
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "title": {
+        "hu": "A tünde bemutatkozása",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Gergely… Igazán különös név – ismétli meg a tünde mosolyogva.\n\n– Engem Lyrának hívnak. Gyógyító vagyok, és többnyire a vízesések közelében, az erdőben élek. Most azonban néhány napra a Fellegvárba kellett jönnöm.\n\nLyra ismét szemügyre veszi a ruházatodat.\n\n– Én már két évszázada járom ezt a vidéket, de ilyen öltözékkel még nem találkoztam. Azt hiszem, érdekes történeted lehet.\n\n– Valóban nem innen származom – feleled. – Egy másik világból érkeztem, és a Fellegvár bölcseinek segítségét keresem.\n\nLyra arca enyhén elpirul.\n\n– Egy világjáró? Akkor már értem, miért vett a pártfogásába Aldor.\n\nA tünde kacéran elmosolyodik.\n\n– Azt hiszem, Gergely, lesz még miről beszélgetnünk.\n\nKissé játékosan még hozzáteszi:\n\n– Legközelebb azonban kopogj!",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Elmosolyodsz, és megígéred, hogy legközelebb kopogni fogsz.",
+            "en": ""
+          },
+          "nextId": 88
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "title": {
+        "hu": "Egy kellemes találkozás",
+        "en": ""
+      },
+      "text": {
+        "hu": "Lyra megigazítja a ruháját, majd meleg tekintettel fordul feléd.\n\n– Remélem, nem csupán azért maradsz emlékezetes számomra, mert ilyen ügyesen téveszted el az ajtókat.\n\nMindketten elnevetitek magatokat.\n\n– Egyébként az utóbbi időben gyakrabban kell a Fellegvárba jönnöm. A bölcsekkel közösen vizsgálunk néhány különös jelenséget, amelyek a völgyben történtek. Talán a te érkezésed is összefügg velük.\n\n– De erről majd nyugodtabb körülmények között beszélgetünk.\n\nLyra az ajtóhoz lép, és végigmutat a folyosón.\n\n– Aldor szobája két ajtóval arrébb van, balra. Most már biztosan megtalálod.\n\nMielőtt kilépnél, még egyszer feléd fordul.\n\n– Örülök, hogy találkoztunk, Gergely. Még ha kissé szokatlan módon is.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "– Én is örülök, Lyra. Remélem, hamarosan ismét találkozunk!",
+            "en": ""
+          },
+          "nextId": 89
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/88.webp"
+      }
+    },
+    {
+      "id": 89,
+      "title": {
+        "hu": "A kapitány tréfája",
+        "en": ""
+      },
+      "text": {
+        "hu": "Ezúttal gondosan ellenőrzöd, melyik ajtó előtt állsz, és mielőtt benyitnál, még kopogsz is.\n\n– Gyere csak, fiam! – hallatszik Aldor hangja.\n\nBelépsz a szobába. A kapitány már az asztalnál ül, előtte két frissen megtöltött söröskorsóval.\n\n– Már azt hittem, eltévedtél a Fellegvárban!\n\n– Majdnem – feleled, miközben visszaülsz a helyedre.\n\nAldor kíváncsian végigmér.\n\n– Valami történt?\n\n– Mondjuk úgy, hogy mostantól minden ajtón kopogni fogok.\n\nAz öreg egy pillanatig értetlenül néz rád, majd harsány nevetésben tör ki.\n\n– Helyes, fiam! Látom, máris kezdesz beletanulni az udvari életbe!",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 90
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/74.webp"
+      }
+    },
+    {
+      "id": 90,
+      "title": {
+        "hu": "Váratlan látogató",
+        "en": ""
+      },
+      "text": {
+        "hu": "Éppen a korsódért nyúlsz, amikor halk kopogás hallatszik az ajtó felől.\n\n– Szabad! – kiáltja Aldor.\n\nAz ajtó kitárul, és Elena hercegnő lép be a szobába. Úgy tűnik, időközben átöltözött. Korábbi utazóruháját egy elegáns, aranyszálakkal hímzett, tűzpiros ruhára cserélte. Hullámos barna haja lágyan omlik a vállára, nyakában finoman megcsillan egy arany ékszer.\n\nEgy pillanatra még a korsóról is megfeledkezel.\n\n– Meseszép…\n\nCsak akkor döbbensz rá, hogy hangosan is kimondtad, amit gondoltál, amikor Elena meglepetten rád pillant.\n\nA hercegnő arca enyhén elpirul, ajkán pedig bájos mosoly jelenik meg.\n\nAldor szórakozottan néz hol rád, hol a hercegnőre, majd széles mosollyal belekortyol a sörébe.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Zavartan felállsz, hogy üdvözöld a hercegnőt.",
+            "en": ""
+          },
+          "nextId": 999
+        }
+      ]
     }
   ]
 }

@@ -98,6 +98,10 @@
     return typeof value === 'number' && Number.isFinite(value);
   }
 
+  function isStat(value) {
+    return Number.isSafeInteger(value) && value >= 0;
+  }
+
   function isValidLocalizedText(value) {
     if (typeof value === 'string') {
       return true;
@@ -244,7 +248,7 @@
       return false;
     }
     const trimmed = file.trim();
-    if (trimmed.startsWith('/')) {
+    if (trimmed.startsWith('/') || /[%?#]/.test(trimmed)) {
       return false;
     }
     const segments = trimmed.split('/');
@@ -254,11 +258,110 @@
     return trimmed.toLowerCase().endsWith('.json');
   }
 
-  function isValidScene(scene) {
+  function normalizeFlagId(value) {
+    if (typeof value === 'number') {
+      return Number.isSafeInteger(value) && value >= 1 ? String(value) : null;
+    }
+    if (typeof value === 'string') {
+      const trimmed = value.trim();
+      if (/^[1-9]\d*$/.test(trimmed) && Number.isSafeInteger(Number(trimmed))) {
+        return trimmed;
+      }
+    }
+    return null;
+  }
+
+  function isValidFlagChange(change) {
+    if (change === undefined || change === null) {
+      return true;
+    }
+    if (typeof change !== 'object' || Array.isArray(change)) {
+      return false;
+    }
+    if (typeof change.id !== 'number' || normalizeFlagId(change.id) === null) {
+      return false;
+    }
+    return change.value === 0 || change.value === 1;
+  }
+
+  function sanitizeFlags(raw, definedIds = null) {
+    const clean = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return clean;
+    }
+    for (const [key, val] of Object.entries(raw)) {
+      const normKey = normalizeFlagId(key);
+      if (normKey !== null && (!definedIds || definedIds.has(normKey)) && val === 1) {
+        clean[normKey] = 1;
+      }
+    }
+    return clean;
+  }
+
+  function cloneFlags(flags) {
+    return sanitizeFlags(flags);
+  }
+
+  function isChoiceConditionMet(choice, activeFlags) {
+    if (!choice || typeof choice !== 'object') {
+      return false;
+    }
+    if (choice.requireFlag === undefined || choice.requireFlag === null || choice.requireFlag === '') {
+      return true;
+    }
+    const reqKey = normalizeFlagId(choice.requireFlag);
+    if (reqKey === null) {
+      return false;
+    }
+    return Boolean(
+      activeFlags && Object.prototype.hasOwnProperty.call(activeFlags, reqKey) && activeFlags[reqKey] === 1
+    );
+  }
+
+  function getVisibleChoices(scene, activeFlags, lang) {
+    const rawChoices = Array.isArray(scene?.choices) ? scene.choices : [];
+    const visibleChoices = rawChoices.filter((choice) =>
+      isChoiceConditionMet(choice, activeFlags) &&
+      resolveLocalizedText(choice.text, lang).text.trim().length > 0
+    );
+    const exclusive = scene?.exclusiveChoice;
+    if (exclusive && typeof exclusive === 'object' && !Array.isArray(exclusive)) {
+      const { slot, index } = exclusive;
+      if ((slot === 3 || slot === 4) && Number.isSafeInteger(index) &&
+          index >= 1 && index <= Math.min(slot, rawChoices.length) &&
+          rawChoices.length - index <= 4 - slot) {
+        const choice = rawChoices[index - 1];
+        if (visibleChoices.includes(choice) && Number.isSafeInteger(choice.requireFlag) &&
+            choice.requireFlag > 0) {
+          return [choice];
+        }
+      }
+    }
+    return visibleChoices;
+  }
+
+  function applyChoiceFlagChange(activeFlags, choice) {
+    const nextFlags = cloneFlags(activeFlags);
+    if (!choice || !choice.flagChange || typeof choice.flagChange !== 'object' || Array.isArray(choice.flagChange)) {
+      return nextFlags;
+    }
+    const key = normalizeFlagId(choice.flagChange.id);
+    if (key === null) {
+      return nextFlags;
+    }
+    if (choice.flagChange.value === 1) {
+      nextFlags[key] = 1;
+    } else if (choice.flagChange.value === 0) {
+      delete nextFlags[key];
+    }
+    return nextFlags;
+  }
+
+  function isValidScene(scene, definedIds) {
     if (
       !scene ||
       typeof scene !== 'object' ||
-      !isFiniteNumber(scene.id) ||
+      (!Number.isSafeInteger(scene.id) || scene.id < 1) ||
       !isValidLocalizedText(scene.title) ||
       !isValidLocalizedText(scene.text)
     ) {
@@ -269,21 +372,36 @@
         typeof scene.enemy !== 'object' ||
         Array.isArray(scene.enemy) ||
         !isValidLocalizedText(scene.enemy.name) ||
-        !isFiniteNumber(scene.enemy.health) ||
-        !isFiniteNumber(scene.enemy.attack) ||
-        !isFiniteNumber(scene.enemy.defense)
+        !STAT_KEYS.every((key) => isStat(scene.enemy[key]))
       ) {
         return false;
       }
     }
     if (scene.choices !== undefined) {
-      if (!Array.isArray(scene.choices)) {
+      if (!Array.isArray(scene.choices) || scene.choices.length > 4) {
         return false;
       }
       for (const choice of scene.choices) {
-        if (!choice || typeof choice !== 'object' || !isValidLocalizedText(choice.text)) {
+        if (!choice || typeof choice !== 'object' || !isValidLocalizedText(choice.text) ||
+            !Number.isSafeInteger(choice.nextId) || choice.nextId < 1) {
           return false;
         }
+        if (choice.requireFlag !== undefined && choice.requireFlag !== null && (typeof choice.requireFlag !== 'number' || normalizeFlagId(choice.requireFlag) === null)) {
+          return false;
+        }
+        if (choice.effects != null && (typeof choice.effects !== 'object' || Array.isArray(choice.effects) ||
+            STAT_KEYS.some((key) => Object.prototype.hasOwnProperty.call(choice.effects, key) && !Number.isSafeInteger(choice.effects[key])))) {
+          return false;
+        }
+        if ((choice.requireFlag != null && !definedIds.has(normalizeFlagId(choice.requireFlag))) ||
+            !isValidFlagChange(choice.flagChange) ||
+            (choice.flagChange != null && !definedIds.has(normalizeFlagId(choice.flagChange.id)))) {
+          return false;
+        }
+      }
+      if (scene.choices.length && !scene.choices.some((choice) =>
+        choice.requireFlag == null && resolveLocalizedText(choice.text, 'hu').text.trim())) {
+        return false;
       }
     }
     return true;
@@ -294,7 +412,7 @@
       return { error: ui.errors.invalidData };
     }
 
-    if (!isFiniteNumber(data.startSceneId)) {
+    if ((!Number.isSafeInteger(data.startSceneId) || data.startSceneId < 1)) {
       return { error: ui.errors.invalidData };
     }
 
@@ -303,12 +421,33 @@
     }
 
     for (const key of STAT_KEYS) {
-      if (!isFiniteNumber(data.initialStats[key])) {
+      if (!isStat(data.initialStats[key])) {
         return { error: ui.errors.invalidData };
       }
     }
 
+    const seenFlagIds = new Set();
+    if (data.flags !== undefined) {
+      if (!Array.isArray(data.flags)) {
+        return { error: ui.errors.invalidData };
+      }
+      for (const item of data.flags) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) {
+          return { error: ui.errors.invalidData };
+        }
+        const normFlagId = typeof item.id === 'number' ? normalizeFlagId(item.id) : null;
+        if (normFlagId === null || seenFlagIds.has(normFlagId)) {
+          return { error: ui.errors.invalidData };
+        }
+        if (typeof item.description !== 'string' || !item.description.trim()) {
+          return { error: ui.errors.invalidData };
+        }
+        seenFlagIds.add(normFlagId);
+      }
+    }
+
     const story = {
+      flagIds: seenFlagIds,
       startSceneId: data.startSceneId,
       enableSceneJump: data.enableSceneJump === true,
       initialStats: {
@@ -334,8 +473,8 @@
           !entry ||
           typeof entry !== 'object' ||
           !isSafeChunkFile(entry.file) ||
-          !isFiniteNumber(entry.fromId) ||
-          !isFiniteNumber(entry.toId) ||
+          !Number.isSafeInteger(entry.fromId) || entry.fromId < 1 ||
+          !Number.isSafeInteger(entry.toId) ||
           entry.fromId > entry.toId
         ) {
           return { error: ui.errors.invalidData };
@@ -354,7 +493,7 @@
           }
           sceneIdsSet = new Set();
           for (const sid of entry.sceneIds) {
-            if (!isFiniteNumber(sid) || knownSceneIds.has(sid)) {
+            if (!Number.isSafeInteger(sid) || sid < entry.fromId || sid > entry.toId || knownSceneIds.has(sid)) {
               return { error: ui.errors.invalidData };
             }
             sceneIdsSet.add(sid);
@@ -372,10 +511,15 @@
         });
       }
 
+      chunks.sort((a, b) => a.fromId - b.fromId);
+      if (chunks.some((chunk, i) => i > 0 && chunk.fromId <= chunks[i - 1].toId)) {
+        return { error: ui.errors.invalidData };
+      }
       const resolvedKnownIds = allHaveSceneIds ? knownSceneIds : null;
       const hasStartChunk = resolvedKnownIds
         ? resolvedKnownIds.has(story.startSceneId)
-        : chunks.some((c) => story.startSceneId >= c.fromId && story.startSceneId <= c.toId);
+        : chunks.some((c) => c.sceneIdsSet ? c.sceneIdsSet.has(story.startSceneId)
+          : story.startSceneId >= c.fromId && story.startSceneId <= c.toId);
       if (!hasStartChunk) {
         return { error: ui.errors.missingStartScene(story.startSceneId) };
       }
@@ -406,7 +550,7 @@
 
     const sceneMap = new Map();
     for (const scene of data.scenes) {
-      if (!isValidScene(scene) || sceneMap.has(scene.id)) {
+      if (!isValidScene(scene, story.flagIds) || sceneMap.has(scene.id)) {
         return { error: ui.errors.invalidData };
       }
       sceneMap.set(scene.id, scene);
@@ -425,14 +569,14 @@
     };
   }
 
-  function validateChunkData(data) {
+  function validateChunkData(data, definedIds) {
     if (!data || typeof data !== 'object' || !Array.isArray(data.scenes)) {
       return null;
     }
     const scenes = [];
     const seenIds = new Set();
     for (const scene of data.scenes) {
-      if (!isValidScene(scene) || seenIds.has(scene.id)) {
+      if (!isValidScene(scene, definedIds) || seenIds.has(scene.id)) {
         return null;
       }
       seenIds.add(scene.id);
@@ -510,16 +654,13 @@
       return null;
     }
     if (
-      !isFiniteNumber(raw.sourceSceneId) ||
+      !Number.isSafeInteger(raw.sourceSceneId) || raw.sourceSceneId < 1 ||
       !raw.enemyStats ||
       typeof raw.enemyStats !== 'object' ||
-      !isFiniteNumber(raw.enemyStats.health) ||
-      !isFiniteNumber(raw.enemyStats.attack) ||
-      !isFiniteNumber(raw.enemyStats.defense) ||
-      !isFiniteNumber(raw.heroDefense) ||
-      !isFiniteNumber(raw.heroAttack) ||
-      !isFiniteNumber(raw.enemyHitDamage) ||
-      !isFiniteNumber(raw.counterDamage)
+      !STAT_KEYS.every((key) => isStat(raw.enemyStats[key])) ||
+      !isStat(raw.heroDefense) || !isStat(raw.heroAttack) ||
+      !isStat(raw.enemyHitDamage) || !isStat(raw.counterDamage) ||
+      typeof raw.defeated !== 'boolean' || ![0, 1, 2].includes(raw.defeatedAtStep)
     ) {
       return null;
     }
@@ -540,6 +681,28 @@
     };
   }
 
+  function matchesSavedCombat(saved, scene, knownIds) {
+    const { combat, stats } = saved;
+    const dead = stats.health === 0;
+    if (dead && knownIds?.has(DEFEAT_SCENE_ID) && scene.id !== DEFEAT_SCENE_ID) return false;
+    if (!combat) return dead || !scene.enemy;
+    if (combat.defeated !== dead || combat.heroAttack !== stats.attack ||
+        combat.heroDefense !== stats.defense || (knownIds && !knownIds.has(combat.sourceSceneId))) {
+      return false;
+    }
+    if (combat.sourceSceneId === scene.id) {
+      if (!scene.enemy || !STAT_KEYS.every((k) => scene.enemy[k] === combat.enemyStats[k])) return false;
+    } else if (!dead || scene.id !== DEFEAT_SCENE_ID) {
+      return false;
+    }
+    const hit = Math.max(0, combat.enemyStats.attack - stats.defense);
+    const counter = combat.defeatedAtStep !== 1 && stats.attack <= combat.enemyStats.defense ? 1 : 0;
+    if (combat.enemyHitDamage !== hit || combat.counterDamage !== counter) return false;
+    if (!dead) return combat.defeatedAtStep === 0 && stats.health + hit + counter <= saved.maxHealth;
+    return combat.defeatedAtStep === 1 ? hit > 0
+      : combat.defeatedAtStep === 2 && counter === 1 && hit < saved.maxHealth;
+  }
+
   function createEmptyDeltas() {
     return {
       choice: { health: 0, attack: 0, defense: 0 },
@@ -549,7 +712,7 @@
 
   function parseSavedState(storageKey, story) {
     try {
-      const raw = window.localStorage.getItem(storageKey);
+      const raw = window.sessionStorage.getItem(storageKey);
       if (!raw) {
         return null;
       }
@@ -557,7 +720,7 @@
       if (
         !parsed ||
         typeof parsed !== 'object' ||
-        !isFiniteNumber(parsed.sceneId) ||
+        (!Number.isSafeInteger(parsed.sceneId) || parsed.sceneId < 1) ||
         !parsed.stats ||
         typeof parsed.stats !== 'object'
       ) {
@@ -566,45 +729,65 @@
 
       const restoredStats = {};
       for (const key of STAT_KEYS) {
-        if (!isFiniteNumber(parsed.stats[key])) {
+        if (!isStat(parsed.stats[key])) {
           return null;
         }
         restoredStats[key] = Math.max(0, parsed.stats[key]);
       }
 
-      const restoredMaxHealth = isFiniteNumber(parsed.maxHealth)
-        ? Math.max(parsed.maxHealth, restoredStats.health, 1)
-        : Math.max(story.initialStats.health, restoredStats.health, 1);
+      const restoredMaxHealth = parsed.maxHealth ?? Math.max(story.initialStats.health, restoredStats.health, 1);
+      const combat = sanitizeSavedCombat(parsed.combat);
+      if (!isStat(restoredMaxHealth) || restoredMaxHealth < Math.max(restoredStats.health, 1) ||
+          (parsed.combat != null && !combat)) return null;
 
       return {
         sceneId: parsed.sceneId,
         stats: restoredStats,
         maxHealth: restoredMaxHealth,
-        combat: sanitizeSavedCombat(parsed.combat)
+        combat,
+        flags: sanitizeFlags(parsed.flags, story.flagIds)
       };
     } catch (_err) {
       return null;
     }
   }
 
+  function serializeState(state) {
+    const payload = {
+      sceneId: state.sceneId,
+      stats: state.stats,
+      maxHealth: state.maxHealth,
+      flags: sanitizeFlags(state.flags)
+    };
+    if (state.combat) payload.combat = state.combat;
+    return JSON.stringify(payload);
+  }
+
   function saveState(storageKey, state) {
+    const encoded = serializeState(state);
     try {
-      const payload = {
-        sceneId: state.sceneId,
-        stats: state.stats,
-        maxHealth: state.maxHealth
-      };
-      if (state.combat) {
-        payload.combat = state.combat;
-      }
-      window.localStorage.setItem(storageKey, JSON.stringify(payload));
+      window.sessionStorage.setItem(storageKey, encoded);
     } catch (_err) {
-      // Ignore storage quota or privacy-mode failures so gameplay continues smoothly.
+      // Keep playing in memory, but do not revive the previous game on refresh.
+      try {
+        if (window.sessionStorage.getItem(storageKey) !== encoded) clearSavedState(storageKey);
+      } catch (_blocked) { /* Storage unavailable. */ }
+    }
+  }
+
+  function clearSavedState(storageKey) {
+    try {
+      window.sessionStorage.removeItem(storageKey);
+    } catch (_err) {
+      // Ignore storage restrictions.
     }
   }
 
   function isModifiedFromStart(state, story) {
     if (state.sceneId !== story.startSceneId) {
+      return true;
+    }
+    if (state.flags && Object.keys(state.flags).length > 0) {
       return true;
     }
     return STAT_KEYS.some((key) => state.stats[key] !== story.initialStats[key]);
@@ -1020,6 +1203,16 @@
     let lastDeltas = createEmptyDeltas();
     let isTransitioning = false;
 
+    // A cached history entry can predate a restart in this same tab.
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted || !state) return;
+      try {
+        if (window.sessionStorage.getItem(storageKey) !== serializeState(state)) {
+          window.location.reload();
+        }
+      } catch (_blocked) { /* Keep the in-memory game. */ }
+    });
+
     function showError(message, hideScene) {
       if (loadingEl) {
         loadingEl.hidden = true;
@@ -1050,7 +1243,7 @@
         }
       }
       for (const chunk of chunkDefs) {
-        if (sceneId >= chunk.fromId && sceneId <= chunk.toId) {
+        if (!chunk.sceneIdsSet && sceneId >= chunk.fromId && sceneId <= chunk.toId) {
           return chunk;
         }
       }
@@ -1086,18 +1279,25 @@
           return response.json();
         })
         .then((chunkData) => {
-          const validScenes = validateChunkData(chunkData);
-          if (!validScenes) {
+          const validScenes = validateChunkData(chunkData, story.flagIds);
+          if (!validScenes || (chunkData.fromId !== undefined && chunkData.fromId !== chunk.fromId) ||
+              (chunkData.toId !== undefined && chunkData.toId !== chunk.toId)) {
             const err = new Error('Invalid chunk data');
             err.stErrorType = 'invalid';
             throw err;
           }
           for (const sc of validScenes) {
-            if (sceneMap.has(sc.id)) {
+            if (sceneMap.has(sc.id) || sc.id < chunk.fromId || sc.id > chunk.toId ||
+                (chunk.sceneIdsSet && !chunk.sceneIdsSet.has(sc.id))) {
               const err = new Error(`Duplicate scene ID across chunks: ${sc.id}`);
               err.stErrorType = 'invalid';
               throw err;
             }
+          }
+          if (chunk.sceneIdsSet && validScenes.length !== chunk.sceneIdsSet.size) {
+            const err = new Error('Incomplete chunk');
+            err.stErrorType = 'invalid';
+            throw err;
           }
           for (const sc of validScenes) {
             sceneMap.set(sc.id, sc);
@@ -1209,7 +1409,7 @@
       }
     }
 
-    async function enterScene(targetId, startingStats, choiceDeltas, currentMaxHealth) {
+    async function enterScene(targetId, startingStats, choiceDeltas, currentMaxHealth, currentFlags) {
       let finalSceneId = targetId;
       let finalStats = {
         health: startingStats.health,
@@ -1221,15 +1421,15 @@
         finalStats.health,
         1
       );
+      const nextFlags = cloneFlags(currentFlags);
       let combatResult = null;
       const combatDeltas = { health: 0, attack: 0, defense: 0 };
 
       if (finalStats.health <= 0) {
         if (hasDefeatScene()) {
           const defeatScene = await ensureSceneLoaded(DEFEAT_SCENE_ID);
-          if (defeatScene) {
-            finalSceneId = DEFEAT_SCENE_ID;
-          }
+          if (defeatScene) finalSceneId = DEFEAT_SCENE_ID;
+          else if (knownSceneIds && knownSceneIds.has(DEFEAT_SCENE_ID)) throw new Error('Missing defeat scene');
         }
       } else {
         const targetScene = await ensureSceneLoaded(targetId);
@@ -1245,9 +1445,8 @@
           };
           if (outcome.combat.defeated && hasDefeatScene()) {
             const defeatScene = await ensureSceneLoaded(DEFEAT_SCENE_ID);
-            if (defeatScene) {
-              finalSceneId = DEFEAT_SCENE_ID;
-            }
+            if (defeatScene) finalSceneId = DEFEAT_SCENE_ID;
+            else if (knownSceneIds && knownSceneIds.has(DEFEAT_SCENE_ID)) throw new Error('Missing defeat scene');
           }
         }
       }
@@ -1266,7 +1465,8 @@
           sceneId: finalSceneId,
           stats: finalStats,
           maxHealth,
-          combat: combatResult
+          combat: combatResult,
+          flags: nextFlags
         },
         deltas
       };
@@ -1369,7 +1569,7 @@
           state.stats.health <= 0 && targetId !== DEFEAT_SCENE_ID
             ? Math.max(story.initialStats.health, 1)
             : state.maxHealth;
-        const entered = await enterScene(targetId, baseStats, null, baseMaxHealth);
+        const entered = await enterScene(targetId, baseStats, null, baseMaxHealth, state.flags);
         state = entered.state;
         lastDeltas = entered.deltas;
         saveState(storageKey, state);
@@ -1445,13 +1645,7 @@
         }
       }
 
-      const rawChoices = Array.isArray(scene.choices) ? scene.choices : [];
-      const visibleChoices = rawChoices.filter((choice) => {
-        if (!choice || typeof choice !== 'object') {
-          return false;
-        }
-        return resolveLocalizedText(choice.text, lang).text.trim().length > 0;
-      });
+      const visibleChoices = getVisibleChoices(scene, state.flags, lang);
       const isDefeat = state.stats.health <= 0;
       const isEnding = visibleChoices.length === 0;
 
@@ -1554,7 +1748,9 @@
     }
 
     async function handleChoice(choice) {
-      if (isTransitioning || !story || !sceneMap || !state) {
+      if (isTransitioning || !story || !sceneMap || !state ||
+          state.stats.health <= 0 ||
+          !getVisibleChoices(sceneMap.get(state.sceneId), state.flags, lang).includes(choice)) {
         return;
       }
       isTransitioning = true;
@@ -1584,11 +1780,13 @@
           const prevVal = state.stats[key];
           const delta = isFiniteNumber(effects[key]) ? effects[key] : 0;
           afterChoiceStats[key] = Math.max(0, prevVal + delta);
+          if (!Number.isSafeInteger(afterChoiceStats[key])) throw new Error('Invalid stat result');
           choiceDeltas[key] = afterChoiceStats[key] - prevVal;
         }
 
+        const nextFlags = applyChoiceFlagChange(state.flags, choice);
         const nextMaxHealth = Math.max(state.maxHealth || story.initialStats.health || 1, afterChoiceStats.health, 1);
-        const entered = await enterScene(nextId, afterChoiceStats, choiceDeltas, nextMaxHealth);
+        const entered = await enterScene(nextId, afterChoiceStats, choiceDeltas, nextMaxHealth, nextFlags);
         state = entered.state;
         lastDeltas = entered.deltas;
 
@@ -1612,14 +1810,15 @@
         clearError();
         const startScene = await ensureSceneLoaded(story.startSceneId);
         if (!startScene) {
-          showError(ui.errors.missingStartScene(story.startSceneId), true);
+          showError(ui.errors.missingStartScene(story.startSceneId), false);
           return;
         }
         const entered = await enterScene(
           story.startSceneId,
           story.initialStats,
           null,
-          Math.max(story.initialStats.health, 1)
+          Math.max(story.initialStats.health, 1),
+          {}
         );
         state = entered.state;
         lastDeltas = entered.deltas;
@@ -1678,10 +1877,11 @@
             : sceneMap.has(saved.sceneId) || Boolean(findChunkForSceneId(saved.sceneId));
           if (savedSceneMayExist) {
             const loadedSavedScene = await ensureSceneLoaded(saved.sceneId);
-            if (loadedSavedScene) {
+            if (loadedSavedScene && matchesSavedCombat(saved, loadedSavedScene, knownSceneIds)) {
               state = saved;
               lastDeltas = createEmptyDeltas();
               restored = true;
+              saveState(storageKey, state);
             }
           }
         }
@@ -1696,13 +1896,12 @@
             story.startSceneId,
             story.initialStats,
             null,
-            Math.max(story.initialStats.health, 1)
+            Math.max(story.initialStats.health, 1),
+            {}
           );
           state = entered.state;
           lastDeltas = entered.deltas;
-          if (state.combat) {
-            saveState(storageKey, state);
-          }
+          saveState(storageKey, state);
         }
 
         clearError();

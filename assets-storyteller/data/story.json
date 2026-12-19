@@ -9,8 +9,22 @@
     "defense": 3
   },
   "lockedScenes": [
-    "1-56",
+    "1-89",
     "9999998-9999999"
+  ],
+  "flags": [
+    {
+      "id": 1,
+      "description": "Aldor (az öregember) útját választotta: megdermedt a sárkánynál."
+    },
+    {
+      "id": 2,
+      "description": "Lyra (a tünde) útját választotta: elfutott a sárkány elől."
+    },
+    {
+      "id": 3,
+      "description": "A főhős bókolt Elena hercegnőnek a hintóban."
+    }
   ],
   "chunks": [
     {
@@ -73,7 +87,41 @@
         53,
         54,
         55,
-        56
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
       ]
     },
     {
