@@ -147,6 +147,23 @@
       <section class="documentation-section">
         <div class="container">
           <div class="documentation-flow">
+            <section class="doc-chapter doc-toc" id="tartalomjegyzek">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION</div>
+                <h2>Table of contents</h2>
+              </header>
+              <article class="card documentation-card">
+                <div class="doc-toc-grid">
+                  <a class="doc-toc-link" href="#fejezet-1"><span>1.</span> Introduction</a>
+                  <a class="doc-toc-link" href="#fejezet-2"><span>2.</span> Design and AI-assisted development</a>
+                  <a class="doc-toc-link" href="#fejezet-3"><span>3.</span> The scene editor</a>
+                  <a class="doc-toc-link" href="#fejezet-4"><span>4.</span> Story creation and workflow</a>
+                  <a class="doc-toc-link" href="#fejezet-5"><span>5.</span> The evolution of the visual world and video scenes</a>
+                  <a class="doc-toc-link" href="#fejezet-6"><span>6.</span> Testing and the evolution of the application</a>
+                  <a class="doc-toc-link" href="#fejezet-7"><span>7.</span> Personal experience and future possibilities</a>
+                </div>
+              </article>
+            </section>
             <section class="doc-chapter" id="fejezet-1">
               <header class="doc-chapter-heading">
                 <div class="eyebrow">DOCUMENTATION · CHAPTER 1</div>
@@ -161,6 +178,11 @@
                 <p>
                   In Etnoxia – The Realm of Floating Cliffs, the reader’s choices shape the story. AI-generated images
                   and videos enrich the text-based adventure.
+                </p>
+                <p>
+                  Completing the first chapter resulted in a playable adventure available in both Hungarian and
+                  English. For me, however, the project became more than a test of image and video generation: it
+                  combined creative work, software development and hands-on experience with AI-assisted workflows.
                 </p>
               </article>
             </section>
@@ -181,6 +203,18 @@
                   and visual identity. I planned the images and videos scene by scene, aligning the AI-generated
                   content with the narrative.
                 </p>
+                <p>
+                  I did not build the application around a fixed, unchanging set of requirements. As the plot
+                  progressed, I encountered increasingly complex decisions and narrative dependencies. These
+                  created genuine development needs, including story flags that remember earlier events,
+                  conditional choices, chapters and editing locks for completed scenes.
+                </p>
+                <p>
+                  The story and the application evolved in parallel. Writing the adventure continually put the
+                  engine to the test, while new features opened up further narrative possibilities. Throughout the
+                  project, I remained responsible for defining requirements and deciding when the results were
+                  acceptable.
+                </p>
               </article>
             </section>
             <section class="doc-chapter" id="fejezet-3">
@@ -195,6 +229,13 @@
                   modifying the source code of the web engine. This supports the gradual expansion of the story and
                   the creation of new adventures.
                 </p>
+                <p>
+                  In practice, I used the scene editor primarily for smaller content corrections, fine-tuning, and
+                  assigning images and videos to individual scenes. I worked with AI to develop longer narrative
+                  passages and their branching choices, and also used AI to integrate the completed content. The
+                  editor therefore remained an important tool for direct human oversight and individual
+                  adjustments.
+                </p>
                 <figure class="project-doc-media project-doc-media-wide">
                   <img
                     alt="The scene editor interface with scene list, text and choices"
@@ -206,6 +247,144 @@
                   />
                   <figcaption>The Etnoxia Storyteller desktop scene editor</figcaption>
                 </figure>
+              </article>
+            </section>
+            <section class="doc-chapter" id="fejezet-4">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 4</div>
+                <h2>4. Story creation and workflow</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  For me, the most exciting part of the project was creating the story itself. I established the
+                  main direction of the plot, the key events, relationships between characters and the consequences
+                  of player decisions, while relying extensively on AI-generated content when writing the
+                  individual scenes.
+                </p>
+                <p>
+                  The scenes took shape in stages: I specified what needed to happen, what atmosphere I wanted to
+                  create and where the player's choices could lead. I reviewed and refined the AI's suggestions,
+                  reconsidered them when necessary, and then integrated the approved versions into the game with AI
+                  assistance. The aim was not a collection of standalone texts, but a coherent, carefully
+                  structured branching narrative.
+                </p>
+                <p>
+                  For more complex scenes, project documentation covering characters, locations and earlier events,
+                  together with approved visual references, helped maintain continuity. AI supported the creative
+                  and integration processes, while I retained control over the direction and final content
+                  decisions.
+                </p>
+              </article>
+            </section>
+            <section class="doc-chapter" id="fejezet-5">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 5</div>
+                <h2>5. The evolution of the visual world and video scenes</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  The quality of the images and videos improved as the story progressed. At first, I mainly
+                  explored what generation could achieve. Later, I became more deliberate in constructing prompts,
+                  paying particular attention to character appearance, clothing and equipment, the atmosphere of
+                  locations, lighting and camera angles.
+                </p>
+                <p>
+                  Towards the end of the first chapter, I began using visual character sheets and reference images from
+                  multiple angles to generate more complex scenes. These helped keep the same characters
+                  recognizable across different situations and camera positions, and gave scenes featuring multiple
+                  characters a more consistent visual identity.
+                </p>
+                <figure class="project-doc-media project-doc-media-wide">
+                  <a
+                    href="../assets/img/etnoxia-storyteller/lyra-character-sheet.webp"
+                    aria-label="Open Lyra’s character sheet at full size"
+                    rel="noopener"
+                    target="_blank"
+                  >
+                    <img
+                      alt="Character sheet of Lyra, a silver-haired elven healer, showing front, side and rear views and details of her magical staff"
+                      decoding="async"
+                      height="1024"
+                      loading="lazy"
+                      src="../assets/img/etnoxia-storyteller/lyra-character-sheet.webp"
+                      width="1536"
+                    />
+                  </a>
+                  <figcaption>Lyra – an example of a visual reference sheet documenting a character’s appearance and equipment. An elven healer, approximately 200 years old, friendly and witty, skilled in healing and magic, with knowledge of Etnoxia and the Veil.</figcaption>
+                </figure>
+                <p>
+                  Most of the images were created with Google Gemini, but I also generated a few images for the
+                  final scenes with ChatGPT. I wanted to see how the two systems interpreted the same visual
+                  concepts and references, and how they differed in composition, detail and consistency of
+                  character portrayal. This was a practical comparison rather than a formal model benchmark or
+                  ranking.
+                </p>
+                <p>
+                  With videos, I moved from simple initial scenes towards a more cinematic approach: shot changes,
+                  shifts in perspective, slow camera push-ins, subtle magical effects and continuity between
+                  scenes. The final frame of a successful clip sometimes served as the starting point for the next
+                  scene. My prompting skills also improved: I gained a better understanding of what needed to be
+                  specified precisely and where it was worth leaving room for the model's creative interpretation.
+                </p>
+              </article>
+            </section>
+            <section class="doc-chapter" id="fejezet-6">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 6</div>
+                <h2>6. Testing and the evolution of the application</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  In a branching narrative, it is not enough to check whether individual scenes display correctly.
+                  Choices also need to lead to the intended destinations, consequences of earlier events must be
+                  reflected, and the hero's stats must change at the appropriate points in the story.
+                </p>
+                <p>
+                  Among other methods, I tested the game with the help of an AI assistant in ChatGPT Dots, which I
+                  named Dumagép. Testing involved actual browser interactions and navigating the player's routes,
+                  rather than simply reviewing source files. This gave me feedback on the game as experienced by a
+                  real user.
+                </p>
+                <p>
+                  I continuously refined the requirements in response to issues uncovered during testing and
+                  emerging narrative needs. After corrections, I revisited the affected sections of the story.
+                  Testing, development and content creation thus became mutually supportive parts of an iterative
+                  process.
+                </p>
+              </article>
+            </section>
+            <section class="doc-chapter" id="fejezet-7">
+              <header class="doc-chapter-heading">
+                <div class="eyebrow">DOCUMENTATION · CHAPTER 7</div>
+                <h2>7. Personal experience and future possibilities</h2>
+              </header>
+              <article class="card documentation-card">
+                <p>
+                  I thoroughly enjoyed both writing the story and developing the software. As I gained a better
+                  understanding of Gemini's image and video generation capabilities, I was able to express my ideas
+                  more quickly and achieve increasingly strong visual results. It was particularly exciting to see
+                  a scene I had imagined take shape as text, then as an image, and finally as moving pictures.
+                </p>
+                <p>
+                  After a while, I began imagining complex battle scenes and even the possibility of creating my
+                  own feature-length fantasy film or series. I soon encountered practical limitations, however. The
+                  generation allowances and periodic usage limits, including five-hour usage windows, of the
+                  ChatGPT and Gemini subscriptions I used proved restrictive for a project on that scale.
+                </p>
+                <p>
+                  Based on my experience, usage limits are not the only obstacle. Maintaining consistent faces,
+                  clothing, locations and cinematic continuity in long narratives involving multiple characters
+                  still requires considerable human planning, selection and correction. For me, today's tools do
+                  not yet make it straightforward for one person to produce an entire feature-length film or
+                  series.
+                </p>
+                <p>
+                  Etnoxia Storyteller is therefore more than an interactive fantasy adventure for me. It is also a
+                  practical example of how creative work, requirements-driven software development, the deliberate
+                  use of multiple AI tools and user testing can be brought together. Beyond completing the first
+                  chapter, I consider the evolution of my own workflow and practical understanding of the
+                  technology to be one of the project's most important outcomes.
+                </p>
               </article>
             </section>
           </div>
