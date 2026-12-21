@@ -6,24 +6,24 @@
       "id": 1,
       "title": {
         "hu": "Etnoxia",
-        "en": ""
+        "en": "Etnoxia"
       },
       "text": {
         "hu": "Szeretnéd elkezdeni a játékot?",
-        "en": ""
+        "en": "Would you like to start the game?"
       },
       "choices": [
         {
           "text": {
             "hu": "Igen",
-            "en": ""
+            "en": "Yes"
           },
           "nextId": 2
         },
         {
           "text": {
             "hu": "Nem",
-            "en": ""
+            "en": "No"
           },
           "nextId": 9999998
         }
@@ -33,7 +33,7 @@
         "src": "https://youtu.be/zdsSjxvD8m4",
         "alt": {
           "hu": "Etnoxia bevezető videó",
-          "en": ""
+          "en": "Etnoxia introduction video"
         }
       }
     },
@@ -41,17 +41,17 @@
       "id": 2,
       "title": {
         "hu": "Találkozás a sárkánnyal",
-        "en": ""
+        "en": "An Encounter with the Dragon"
       },
       "text": {
         "hu": "Hogy reagálsz a sárkány üvöltésére?",
-        "en": ""
+        "en": "How do you react to the dragon's roar?"
       },
       "choices": [
         {
           "text": {
             "hu": "Dermedten állsz",
-            "en": ""
+            "en": "Freeze in place"
           },
           "nextId": 5,
           "flagChange": {
@@ -62,7 +62,7 @@
         {
           "text": {
             "hu": "Elfutsz",
-            "en": ""
+            "en": "Run away"
           },
           "nextId": 15,
           "flagChange": {
@@ -76,7 +76,7 @@
         "src": "https://youtu.be/Q9VEeYtaGHc",
         "alt": {
           "hu": "A hős menekül, átkerül egy másik világba, és szembetalálkozik egy sárkánnyal",
-          "en": ""
+          "en": "The hero flees, crosses into another world, and comes face to face with a dragon"
         }
       }
     },
@@ -84,17 +84,17 @@
       "id": 3,
       "title": {
         "hu": "Meghívás a Fellegvárba",
-        "en": ""
+        "en": "An Invitation to the Citadel"
       },
       "text": {
         "hu": "Elena arca felderül a válaszod hallatán.\n\n– Micsoda szerencsés egybeesés! Mi is a Fellegvárba tartunk. Kérlek, tarts velünk! Azok után, amit értünk tettél, igazán nem engedhetem, hogy egyedül folytasd az utadat.\n\nThalion egyetértően bólint.\n\n– A Fellegvár bölcsei sok különös kérdésre keresik a választ. Talán a tieidre is találhatunk magyarázatot.\n\n– Odahaza pedig apám bizonyára személyesen is szeretné megköszönni a segítségedet – teszi hozzá mosolyogva a hercegnő.\n\nMirena kinyitja a hintó ajtaját, miközben Daren a kocsisülésről hátrafordul.\n\n– Indulásra készen állunk, fenség!\n\nElena barátságosan a hintó felé int.\n\n– Nos, Gergely, elfogadod a meghívásomat?",
-        "en": ""
+        "en": "Elena's face lights up at your answer.\n\n“What a fortunate coincidence! We're heading to the Citadel as well. Please, come with us! After everything you've done for us, I really can't let you continue your journey alone.”\n\nThalion nods in agreement.\n\n“The scholars of the Citadel seek answers to many strange questions. Perhaps we can find an explanation for yours as well.”\n\n“And once we're home, I'm sure my father will want to thank you in person for your help,” the princess adds with a smile.\n\nMirena opens the carriage door as Daren turns around on the driver's seat.\n\n“We're ready to depart, Your Highness!”\n\nElena gestures warmly toward the carriage.\n\n“Well, Gergely, will you accept my invitation?”"
       },
       "choices": [
         {
           "text": {
             "hu": "Köszönöm a kedvességedet, Elena. Örömmel veletek tartok.",
-            "en": ""
+            "en": "Thank you for your kindness, Elena. I'd be delighted to join you."
           },
           "nextId": 57
         }
@@ -104,17 +104,17 @@
       "id": 4,
       "title": {
         "hu": "Rémült didergés",
-        "en": ""
+        "en": "Trembling with Fear"
       },
       "text": {
         "hu": "Hideg borzongás fut végig a hátadon, miközben követed az öreg vándort a keskeny ösvényen. Még mindig ott motoszkál benned a kétely, vajon milyen szándék rejlik Aldor barátságos viselkedése mögött. Nyugodt hangja és őszintének tűnő tekintete azonban lassan bizalmat ébreszt benned.\n\nAz öreg egy pillanatra megáll, válláról leemeli kopott tarisznyáját, és egy darab kenyeret, valamint néhány szem aszalt gyümölcsöt vesz elő belőle.\n\n– Bizonyára éhes vagy, fiam, azok után, amin keresztülmentél. Tessék, itt egy kis ennivaló. Hosszú út áll még előttünk, szükséged lesz az erődre.",
-        "en": ""
+        "en": "A cold shiver runs down your spine as you follow the old traveler along the narrow path. You still cannot help wondering what intentions lie behind Aldor's friendly manner. Yet his calm voice and seemingly sincere gaze gradually put you at ease.\n\nThe old man stops for a moment, takes his worn satchel off his shoulder, and pulls out a piece of bread and some dried fruit.\n\n“You must be hungry, my boy, after all you've been through. Here, have something to eat. We have a long road ahead of us, and you'll need your strength.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Köszönöm szépen, Aldor – feleled hálásan, miközben átveszed az ennivalót.",
-            "en": ""
+            "en": "“Thank you very much, Aldor,” you reply gratefully as you accept the food."
           },
           "nextId": 31,
           "effects": {
@@ -124,7 +124,7 @@
         {
           "text": {
             "hu": "Gyanakvóan utasítod vissza a felajánlást.",
-            "en": ""
+            "en": "Decline his offer suspiciously."
           },
           "nextId": 31
         }
@@ -138,17 +138,17 @@
       "id": 5,
       "title": {
         "hu": "A vándor érkezése",
-        "en": ""
+        "en": "The Traveler Arrives"
       },
       "text": {
         "hu": "A sárkány még egy kört leír feletted, fülsiketítő sivítása visszhangzik a szurdokban, majd szárnyra kap, és eltűnik a lebegő szigetek ködében. Te mozdulni sem bírsz a mohos sziklán.\n\nA csendet halk botkoppantás töri meg. A göcsörtös fák mögül egy szakállas, viharvert köpenyt viselő öreg vándor lép elő, és nyugodt kíváncsisággal mér végig.\n\n– Bátor dolog farkasszemet nézni egy szirt-sárkánnyal, idegen – szólal meg rekedtes, barátságos hangon. – Vagy csak túlságosan megdöbbentél ahhoz, hogy megmozdulj?",
-        "en": ""
+        "en": "The dragon circles above you once more, its deafening shriek echoing through the gorge, before flying off and vanishing into the mist around the floating islands. You remain rooted to the moss-covered rock, unable to move.\n\nThe quiet tapping of a staff breaks the silence. An elderly, bearded traveler in a weathered cloak emerges from behind the gnarled trees and looks you over with calm curiosity.\n\n“It takes courage to stare down a crag dragon, stranger,” he says in a hoarse but friendly voice. “Or were you simply too astonished to move?”"
       },
       "choices": [
         {
           "text": {
             "hu": "Hol vagyok? – kérdezed végül. – Az előbb még egy városban voltam.",
-            "en": ""
+            "en": "“Where am I?” you finally ask. “Just a moment ago, I was in a city.”"
           },
           "nextId": 6
         }
@@ -162,17 +162,17 @@
       "id": 6,
       "title": {
         "hu": "Üdv Etnoxiában",
-        "en": ""
+        "en": "Welcome to Etnoxia"
       },
       "text": {
         "hu": "Az öreg halkan felnevet, faragott vándorbotjára támaszkodik, és végigmutat a zuhogó vízeséseken, a levegőben úszó sziklákon és a távoli fehér fellegváron.\n\n– Nyugodj meg, nem álmodsz, fiam. Ez itt Etnoxia – a lebegő szirtek és az ősi átjárók földje. Engem Aldornak hívnak, évek óta járom ezeket az ösvényeket.\n\nAztán közelebb hajol, és összehúzott szemmel végignéz rajtad.",
-        "en": ""
+        "en": "The old man chuckles softly, leans on his carved walking staff, and gestures toward the rushing waterfalls, the rocks suspended in the air, and the distant white citadel.\n\n“Calm yourself, my boy. You're not dreaming. This is Etnoxia, the land of floating crags and ancient gateways. My name is Aldor, and I've been traveling these paths for years.”\n\nThen he leans closer and studies you with narrowed eyes."
       },
       "choices": [
         {
           "text": {
             "hu": "Etnoxia? Ilyen hely nem létezik…",
-            "en": ""
+            "en": "Etnoxia? There is no such place…"
           },
           "nextId": 7
         }
@@ -182,17 +182,17 @@
       "id": 7,
       "title": {
         "hu": "A különös öltözet",
-        "en": ""
+        "en": "Unusual Clothing"
       },
       "text": {
         "hu": "Aldor még egy lépést tesz feléd, és őszinte csodálkozással vizsgálgatja a sötét kapucnis bőrkabátodat, a cipzár fémes fogait, a sokzsebes nadrágodat és a hátizsákodat.\n\n– Már látom, hogy nem tréfálsz – mormolja a fejét csóválva. – Soha életemben nem láttam még ilyen pontos varrást, sem ilyen apró fémfogú kapcsot egy kabáton. Miféle mester szabta ezt a fura öltözetet, és pontosan honnan csöppentél ide?",
-        "en": ""
+        "en": "Aldor takes another step toward you and examines your dark hooded leather jacket, the metal teeth of its zipper, your many-pocketed trousers, and your backpack with genuine amazement.\n\n“I can see now that you're not joking,” he murmurs, shaking his head. “Never in my life have I seen such precise stitching or a fastening with such tiny metal teeth on a coat. What sort of craftsman made this strange outfit, and where exactly did you come from?”"
       },
       "choices": [
         {
           "text": {
             "hu": "Egy sikátorból menekültem, amikor idekerültem. Az én világomban nincsenek sárkányok, sem lebegő szigetek.",
-            "en": ""
+            "en": "I was running out of an alley when I ended up here. There are no dragons or floating islands in my world."
           },
           "nextId": 8
         }
@@ -202,17 +202,17 @@
       "id": 8,
       "title": {
         "hu": "A szakadás jele",
-        "en": ""
+        "en": "The Sign of a Rift"
       },
       "text": {
         "hu": "Az öreg vándor elgondolkodva végigsimít ősz szakállán, és a tekintete komolyabbá válik.\n\n– Egy világ sárkányok nélkül... Szóval igazak a régi krónikák. Néha megnyílik a köd két világ között, és magával ránt valakit, aki épp a határán jár. Ha baj elől menekültél, talán pont ez mentette meg az életed – bár Etnoxia sem veszélytelen vidék.",
-        "en": ""
+        "en": "The old traveler thoughtfully strokes his gray beard, and his expression grows more serious.\n\n“A world without dragons... So the old chronicles are true. Sometimes the mist between two worlds opens and pulls someone through who happens to be near its edge. If you were fleeing danger, that may be what saved your life, though Etnoxia is hardly a safe place either.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Hogy juthatok vissza a saját világomba? És mitől kell itt tartanom?",
-            "en": ""
+            "en": "How can I get back to my own world? And what should I be afraid of here?"
           },
           "nextId": 9
         }
@@ -222,17 +222,17 @@
       "id": 9,
       "title": {
         "hu": "A sárkányok és a völgy",
-        "en": ""
+        "en": "The Dragons and the Valley"
       },
       "text": {
         "hu": "Aldor felnéz az égre, ahol a sárkány már csak apró árnyék a távoli tornyok felett.\n\n– A szirt-sárkány ritkán bántja azt, aki nem ránt fegyvert. Inkább kíváncsi volt rád – a hozzád hasonló idegeneknek más a szaguk, más a kisugárzásuk. De lenn a völgyben és a romok között nem mindenki ilyen elnéző. A hazaút titkát pedig csak kevesen ismerik.",
-        "en": ""
+        "en": "Aldor looks up at the sky, where the dragon is now little more than a tiny shadow above the distant towers.\n\n“A crag dragon rarely harms someone who doesn't draw a weapon. It was probably just curious about you. Strangers like you have a different scent, a different presence. But down in the valley and among the ruins, not everyone is so forgiving. And few know the secret of the way home.”"
       },
       "choices": [
         {
           "text": {
             "hu": "És az a hatalmas vár a távolban? Ott találok választ?",
-            "en": ""
+            "en": "What about that enormous castle in the distance? Will I find answers there?"
           },
           "nextId": 10
         }
@@ -246,17 +246,17 @@
       "id": 10,
       "title": {
         "hu": "A Fellegvár és a falu",
-        "en": ""
+        "en": "The Citadel and the Village"
       },
       "text": {
         "hu": "– Az ott a Szirtek Fellegvára, alatta pedig a Vízesés-falu – mutat a botjával a kőhidak irányába Aldor. – A ruhád miatt biztosan megbámulnak majd, sőt az őrség is kérdezősködni fog. Ha híre megy, hogy valaki egy másik világból érkezett, a vár tudósai azonnal látni akarnak majd – csak nem mindegy, ki talál meg először.",
-        "en": ""
+        "en": "“That is the Citadel of the Crags, and below it lies Waterfall Village,” Aldor says, pointing his staff toward the stone bridges. “Your clothing will certainly attract stares, and the guards will ask questions too. If word gets out that someone has come from another world, the castle's scholars will want to see you at once. The important thing is who finds you first.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Kiktől kell óvakodnom?",
-            "en": ""
+            "en": "Who should I watch out for?"
           },
           "nextId": 11
         }
@@ -266,17 +266,17 @@
       "id": 11,
       "title": {
         "hu": "A Köd Őrzői és a zsiványok",
-        "en": ""
+        "en": "The Guardians of the Mist and the Outlaws"
       },
       "text": {
         "hu": "Aldor halkabbra fogja a hangját, miközben hűvös pára száll fel a vízesések felől.\n\n– A Fellegvár könyvtárában őrzik az Összekötő Tekercseket, amelyek a világok közti hasadásokról szólnak. Csakhogy a hatalomra éhes nemesek és a ködből élő zsiványok is vadásznak mindenre, ami túloldali. A kabátod fémkapcsa vagy bármi a hátizsákodban számukra mágikus ereklyének tűnhet.",
-        "en": ""
+        "en": "Aldor lowers his voice as cool mist rises from the waterfalls.\n\n“The Citadel's library houses the Linking Scrolls, which tell of the rifts between worlds. But power-hungry nobles and outlaws who make their living from the mist are also hunting for anything from the other side. The metal fastening on your jacket, or anything in your backpack, might seem like a magical relic to them.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Akkor jobb, ha szerzek valami helyi köpenyt.",
-            "en": ""
+            "en": "I'd better find myself a local cloak, then."
           },
           "nextId": 12
         }
@@ -286,17 +286,17 @@
       "id": 12,
       "title": {
         "hu": "Jó tanács az útra",
-        "en": ""
+        "en": "Advice for the Road"
       },
       "text": {
         "hu": "Aldor elismerően bólint, és megigazítja saját, kopott tarisznyáját a vállán.\n\n– Jól látod a helyzetet. Ami a te világodban hétköznapi, az itt csodának vagy gyanús varázslatnak számít. A Vízesés-faluban egy régi barátom, a szabó adhat neked egyszerű utazóköpenyt, ha a nevemet említed. Addig is maradj a kövezett ösvényen, és ne mutogasd a holmidat idegeneknek.",
-        "en": ""
+        "en": "Aldor nods approvingly and adjusts his worn satchel on his shoulder.\n\n“You understand the situation well. Things that are ordinary in your world are considered wonders or suspicious magic here. An old friend of mine, the tailor in Waterfall Village, can give you a simple traveling cloak if you mention my name. Until then, stay on the paved path and don't show your belongings to strangers.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Miért segítesz nekem ennyire, Aldor? Hiszen most látsz először.",
-            "en": ""
+            "en": "Why are you helping me so much, Aldor? You've only just met me."
           },
           "nextId": 13
         }
@@ -306,17 +306,17 @@
       "id": 13,
       "title": {
         "hu": "A vándor esküje",
-        "en": ""
+        "en": "The Traveler's Oath"
       },
       "text": {
         "hu": "Az öreg arcán halvány, keserédes mosoly fut át.\n\n– Sok évvel ezelőtt már láttam valakit, aki hozzád hasonlóan a semmiből lépett ki a ködből, és nem volt mellette senki, aki utat mutasson neki. Megfogadtam, hogy ha még egyszer találkozom egy világjáróval, nem hagyom magára. A völgy pereméig elkísérlek, és megmutatom a faluba vezető utat.",
-        "en": ""
+        "en": "A faint, bittersweet smile crosses the old man's face.\n\n“Many years ago, I saw someone emerge from the mist out of nowhere, just as you did, with no one there to show them the way. I vowed that if I ever met another worldwalker, I would not leave them alone. I'll accompany you to the edge of the valley and show you the way to the village.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Köszönöm, Aldor. Akkor induljunk, mielőtt besötétedik.",
-            "en": ""
+            "en": "Thank you, Aldor. Let's get going before dark."
           },
           "nextId": 14
         }
@@ -326,17 +326,17 @@
       "id": 14,
       "title": {
         "hu": "Indulás a völgy felé",
-        "en": ""
+        "en": "Setting Out for the Valley"
       },
       "text": {
         "hu": "Aldor könnyedén a mohos kőhöz koppintja a botját, és elindul a vízesések felé kanyargó, keskeny hegyi ösvényen.\n\n– Gyere hát, idegen! A völgyben hamarosan kiderül, milyen sorsot szánt neked Etnoxia – és hogy megtalálod-e az utat hazafelé.\n\nAhogy követed őt a párás lejtőn, a távolból még egyszer felhangzik a sárkány távoli kiáltása.",
-        "en": ""
+        "en": "Aldor taps his staff lightly against the moss-covered stone and sets off along the narrow mountain path winding toward the waterfalls.\n\n“Come then, stranger! Down in the valley, we'll soon discover what fate Etnoxia has in store for you, and whether you'll find your way home.”\n\nAs you follow him down the misty slope, the dragon's distant cry rings out once more."
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 4
         }
@@ -346,17 +346,17 @@
       "id": 15,
       "title": {
         "hu": "Menekülés a fák közé",
-        "en": ""
+        "en": "Fleeing into the Woods"
       },
       "text": {
         "hu": "A sárkány sivítása a csontodig hatol. Nem vársz tovább: megfordulsz, és lélekszakadva rohanni kezdesz a sziklaszirtről lefelé, a sűrű, mohás fák közé.\n\nA szíved a torkodban dobog, a lábad alatt recsegnek a gyökerek, amikor egyszer csak megpillantasz egy különös, élő fák törzsébe simuló, lámpással megvilágított házat. Gondolkodás nélkül oda menekülsz.\n\nDörömbölsz a faragott faajtón. Amikor bentről behívnak, benyitsz.",
-        "en": ""
+        "en": "The dragon's shriek chills you to the bone. You wait no longer: you turn and run for your life down from the rocky ledge into the dense, moss-covered woods.\n\nYour heart pounds in your throat and roots crack beneath your feet when you suddenly spot an unusual house built into the trunks of living trees, lit by a lantern. Without a second thought, you run there for shelter.\n\nYou pound on the carved wooden door. When someone inside calls for you to come in, you open it."
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 16
         }
@@ -366,17 +366,17 @@
       "id": 16,
       "title": {
         "hu": "A tünde otthona",
-        "en": ""
+        "en": "The Elf's Home"
       },
       "text": {
         "hu": "A küszöbön belépve meleg gyógynövényillat és halvány, ezüstös lámpafény fogad. A szoba közepén egy karcsú, hegyes fülű, hosszú ezüst hajú tünde áll, kezében egy fénylő üvegcsével.\n\nMeglepetten néz rád, de hangja nyugodt és dallamos marad:\n\n– Lassíts, vándor, itt biztonságban vagy. Mondd, mi elől futsz ilyen kétségbeesve, és miért vagy ennyire rémült?",
-        "en": ""
+        "en": "As you cross the threshold, you are greeted by the warm scent of herbs and a faint, silvery lamplight. In the center of the room stands a slender elf with pointed ears and long silver hair, holding a glowing vial.\n\nShe looks at you in surprise, but her voice remains calm and melodious.\n\n“Slow down, traveler. You're safe here. Tell me, what are you fleeing so desperately, and what has frightened you so much?”"
       },
       "choices": [
         {
           "text": {
             "hu": "A sárkány elől! Az előbb még egy városban futottam, aztán egyszer csak itt teremtem.",
-            "en": ""
+            "en": "A dragon! Just a moment ago, I was running through a city, and then suddenly I was here."
           },
           "nextId": 17
         }
@@ -390,17 +390,17 @@
       "id": 17,
       "title": {
         "hu": "Üdvözlet Etnoxiában",
-        "en": ""
+        "en": "Greetings in Etnoxia"
       },
       "text": {
         "hu": "A tünde leteszi a fénylő üvegcsét a faasztalra, és figyelmesen végigméri ziháló alakodat, különös bőrkabátodat és a hátizsákodat.\n\n– Értem már... Akkor nagy utat tettél meg egyetlen szempillantás alatt. A nevem Lyra, ennek az erdőszéli menedéknek a gyógyítója vagyok. A világ pedig, ahová csöppentél, Etnoxia.",
-        "en": ""
+        "en": "The elf sets the glowing vial on the wooden table and carefully looks over your breathless figure, your unusual leather jacket, and your backpack.\n\n“I see now... Then you've traveled a great distance in the blink of an eye. My name is Lyra, and I'm the healer of this refuge at the forest's edge. The world you've stumbled into is Etnoxia.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Etnoxia? És te… valóban tünde vagy?",
-            "en": ""
+            "en": "Etnoxia? And you… are you really an elf?"
           },
           "nextId": 18,
           "effects": {
@@ -413,17 +413,17 @@
       "id": 18,
       "title": {
         "hu": "A tünde története",
-        "en": ""
+        "en": "The Elf's Story"
       },
       "text": {
         "hu": "Lyra egy csésze gőzölgő gyógyteát nyújt feléd, miközben halványan elmosolyodik.\n\n– Nem álmodsz, bármilyen hihetetlennek tűnik is. Én már két évszázada élek itt a vízesések peremén; a völgy növényeit gyűjtöm, sebesült utazókat kezelek, és az ősi köd változásait figyelem. A tündék többsége régen a Fellegvárba költözött, de én szeretem az erdő csendjét – egészen addig, amíg egy megrémült idegen be nem ront az ajtómon.",
-        "en": ""
+        "en": "Lyra offers you a cup of steaming herbal tea with a faint smile.\n\n“You're not dreaming, however unbelievable it may seem. I've lived here at the edge of the waterfalls for two centuries now, gathering plants from the valley, tending to injured travelers, and observing changes in the ancient mist. Most elves moved to the Citadel long ago, but I enjoy the peace of the forest—at least until a frightened stranger bursts through my door.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Tényleg nem bánt a sárkány idebent?",
-            "en": ""
+            "en": "The dragon really can't hurt me in here?"
           },
           "nextId": 19
         }
@@ -437,17 +437,17 @@
       "id": 19,
       "title": {
         "hu": "A rémület oka",
-        "en": ""
+        "en": "The Cause of Your Fear"
       },
       "text": {
         "hu": "Lyra leül veled szemben, és fürkésző, smaragdzöld szemével mélyen a tekintetedbe néz.\n\n– A házamat ősi védőrúnák óvják, a szirt-sárkányok pedig amúgy sem ereszkednek a fák lombja alá. De áruld el őszintén: nem csak a sárkány miatt remeg a kezed és ver ilyen hevesen a szíved, ugye? Valami más elől is menekültél, mielőtt ideértél?",
-        "en": ""
+        "en": "Lyra sits opposite you and looks deeply into your eyes, her emerald-green gaze searching.\n\n“Ancient protective runes guard my house, and crag dragons do not descend beneath the forest canopy anyway. But tell me honestly: it's not just the dragon that's making your hands tremble and your heart pound so hard, is it? Were you running from something else before you arrived here?”"
       },
       "choices": [
         {
           "text": {
             "hu": "Igazad van. A saját világomban üldöztek egy sötét utcán. Futás közben kerültem ide.",
-            "en": ""
+            "en": "You're right. I was being chased down a dark street in my own world. I ended up here while I was running."
           },
           "nextId": 20
         }
@@ -457,17 +457,17 @@
       "id": 20,
       "title": {
         "hu": "A Fátyol repedése",
-        "en": ""
+        "en": "A Crack in the Veil"
       },
       "text": {
         "hu": "Lyra arca elkomolyodik, és az ablak felé pillant, ahol ezüstös pára gomolyog a fák között.\n\n– Az elmúlt hetekben többször is megremegett a levegő a szurdok felett. Ezt mi Fátyol-repedésnek nevezzük. Amikor valaki nagy veszedelemben van a saját világában, a Fátyol néha áthúzza őt Etnoxiába. Az öltözetedből rögtön láttam, hogy messziről érkeztél – ilyen szövetet és fémcsatokat sehol nem készítenek errefelé.",
-        "en": ""
+        "en": "Lyra's expression grows serious, and she glances toward the window, where silvery mist swirls among the trees.\n\n“Several times over the past few weeks, the air above the gorge has trembled. We call this a crack in the Veil. When someone is in great danger in their own world, the Veil sometimes pulls them into Etnoxia. I could tell from your clothing that you had come from far away. No one around here makes fabric or metal fastenings like those.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Akkor van út visszafelé?",
-            "en": ""
+            "en": "Then is there a way back?"
           },
           "nextId": 21
         }
@@ -481,17 +481,17 @@
       "id": 21,
       "title": {
         "hu": "Etnoxia csodái és árnyai",
-        "en": ""
+        "en": "The Wonders and Shadows of Etnoxia"
       },
       "text": {
         "hu": "– Etnoxia a mágia, a lebegő szigetek és az ősi szövetségek világa – magyarázza Lyra halkan. – A távolban magasodó Fehér Fellegvárban élnek a bölcsek, akik a Fátyol törvényeit kutatják. Ha létezik út visszafelé – vagy ha meg akarod érteni, miért épp téged választott a köd –, ott találhatsz választ. De a völgybe vezető út nem mindig barátságos.",
-        "en": ""
+        "en": "“Etnoxia is a world of magic, floating islands, and ancient alliances,” Lyra explains softly. “The scholars who study the laws of the Veil live in the White Citadel rising in the distance. If there is a way back, or if you want to understand why the mist chose you, you may find answers there. But the road to the valley is not always welcoming.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Mitől kell óvakodnom, ha elindulok a Fellegvár felé?",
-            "en": ""
+            "en": "What should I watch out for on my way to the Citadel?"
           },
           "nextId": 22
         }
@@ -501,17 +501,17 @@
       "id": 22,
       "title": {
         "hu": "Gyanakvó tekintetek",
-        "en": ""
+        "en": "Suspicious Looks"
       },
       "text": {
         "hu": "– A falusiak többsége jószívű, de az utóbbi időben feszültek az emberek – sóhajt Lyra. – A sárkányok nyugtalanabbak, és sötét alakokról suttognak a szurdok mélyén. Ha ilyen szokatlan ruhában és rémült tekintettel jelensz meg, sokan azonnal tudni fogják, hogy nem idevalósi vagy. Lesznek, akik segítenek, de akadnak olyanok is, akik ki akarnak majd használni.",
-        "en": ""
+        "en": "“Most villagers are kindhearted, but people have been on edge lately,” Lyra sighs. “The dragons are more restless, and there are whispers of shadowy figures deep in the gorge. If you turn up in such unusual clothes and looking so frightened, many will know at once that you're not from here. Some will help you, but others will try to take advantage of you.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Tudsz adni valamit, ami segít, hogy ne keltsek feltűnést?",
-            "en": ""
+            "en": "Can you give me something to help me blend in?"
           },
           "nextId": 23
         }
@@ -521,17 +521,17 @@
       "id": 23,
       "title": {
         "hu": "A tünde ajándéka",
-        "en": ""
+        "en": "The Elf's Gift"
       },
       "text": {
         "hu": "Lyra feláll, és egy faragott faládából egyszerű, sötétzöld utazóköpenyt, valamint egy kicsi, ezüstözött fa levélmedált vesz elő.\n\n– A köpenyt vedd magadra, így a kabátod nem tűnik fel messziről. Ezt a medált pedig mutasd meg a faluban a kovácsmesternek – tudni fogja, hogy én küldtelek. Én itt maradok őrizni az erdő határát, de a szélben mindig hallani fogom, ha bajba kerülsz.",
-        "en": ""
+        "en": "Lyra rises and takes a simple dark green traveling cloak and a small silver-plated wooden pendant shaped like a leaf from a carved wooden chest.\n\n“Put the cloak on, so your jacket won't draw attention from a distance. Show this pendant to the blacksmith in the village, and he'll know I sent you. I'll stay here to guard the forest's edge, but the wind will always tell me if you're in trouble.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Köszönöm, Lyra. Elfogadom a kedves ajándékot. Merre vezet az ösvény a falu felé?",
-            "en": ""
+            "en": "Thank you, Lyra. I'd be happy to accept your kind gift. Which path leads to the village?"
           },
           "nextId": 24,
           "effects": {
@@ -548,17 +548,17 @@
       "id": 24,
       "title": {
         "hu": "Kilépés az ösvényre",
-        "en": ""
+        "en": "Stepping onto the Path"
       },
       "text": {
         "hu": "Lyra kinyitja a faajtót, és a fák között kanyargó, napsugarakkal pettyezett ösvényre mutat.\n\n– Kövesd a kék virágokkal szegélyezett csapást a vízesés morajlása felé, az egyenesen a falu széléhez visz. Vigyázz magadra, kalandor – Etnoxia próbára teszi az újonnan érkezőket, de a bátorságot megjutalmazza.\n\nMély levegőt veszel, magadra kanyarítod a köpenyt, és kilépsz az erdei ösvényre.",
-        "en": ""
+        "en": "Lyra opens the wooden door and points to a sun-dappled path winding through the trees.\n\n“Follow the trail lined with blue flowers toward the roar of the waterfall. It will take you straight to the edge of the village. Take care, adventurer. Etnoxia puts newcomers to the test, but it rewards courage.”\n\nYou take a deep breath, wrap the cloak around yourself, and step onto the forest path."
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 25
         }
@@ -572,17 +572,17 @@
       "id": 25,
       "title": {
         "hu": "A furkósbot",
-        "en": ""
+        "en": "The Wooden Club"
       },
       "text": {
         "hu": "Az erdei ösvény mentén kék virágok bólogatnak a szélben. A vízesés morajlása egyre erősebben hallatszik, de a sűrű aljnövényzetben időnként különös neszek támadnak.\n\nAz út szélén egy vastag, göcsörtös ágat pillantasz meg. Egyik vége bunkószerűen megvastagodott. Lehajolsz, és felveszed. Kardnak ugyan nem nevezhető, de jobb, mint üres kézzel járni az ismeretlen erdőben.",
-        "en": ""
+        "en": "Blue flowers sway in the wind along the forest path. The roar of the waterfall grows louder, but strange sounds occasionally rise from the dense undergrowth.\n\nYou spot a thick, gnarled branch by the roadside. One end is broad and knobby like a club. You bend down and pick it up. It is hardly a sword, but it is better than walking empty-handed through an unfamiliar forest."
       },
       "choices": [
         {
           "text": {
             "hu": "A furkósbottal a kezedben folytatod az utat.",
-            "en": ""
+            "en": "Continue along the path with the club in your hand."
           },
           "nextId": 26
         }
@@ -592,17 +592,17 @@
       "id": 26,
       "title": {
         "hu": "A kobold támadása",
-        "en": ""
+        "en": "The Kobold's Attack"
       },
       "text": {
         "hu": "Egy bokor mögül apró, zöldes bőrű, rongyos ruhájú kobold ugrik az ösvényre. Egy rozsdás kis pengét szorongat, és fenyegetően hadonászik vele.\n\n– Add ide, amid van, idegen! – rikácsolja, majd neked ront.\n\nA furkósbotot magad elé emelve fogadod a támadását. A kobold ügyetlenül csap le, te pedig egy gyors mozdulattal félreütöd a pengéjét, és visszavágsz.",
-        "en": ""
+        "en": "A small, green-skinned kobold in ragged clothes leaps onto the path from behind a bush. It clutches a small, rusty blade and waves it threateningly.\n\n“Hand over what you've got, stranger!” it screeches, then charges at you.\n\nYou raise the club in front of you to meet its attack. The kobold strikes clumsily, and with one swift movement you knock its blade aside and strike back."
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 27
         }
@@ -617,7 +617,7 @@
         "defense": 1,
         "name": {
           "hu": "Erdei kobold",
-          "en": ""
+          "en": "Forest Kobold"
         }
       }
     },
@@ -625,17 +625,17 @@
       "id": 27,
       "title": {
         "hu": "Az első győzelem",
-        "en": ""
+        "en": "The First Victory"
       },
       "text": {
         "hu": "A kobold elveszíti az egyensúlyát, a földre huppan, majd rémülten feltápászkodik. Rozsdás pengéjét magához ragadva a bokrok közé menekül, és pillanatok alatt eltűnik a sűrű aljnövényzetben.\n\nMegkönnyebbülten nézel utána. Úgy látszik, Lyra nem túlzott, amikor az erdő veszélyeire figyelmeztetett.\n\nKissé bánod, hogy nem sikerült megszerezned a kobold fegyverét, hiszen jól jöhetett volna a további utadon. A lény azonban már messze jár, és nem lenne bölcs dolog üldözőbe venni.\n\nA furkósbotot az út szélén hagyod, megigazítod a köpenyedet, és továbbindulsz a vízesés morajlása felé.",
-        "en": ""
+        "en": "The kobold loses its balance and tumbles to the ground, then scrambles to its feet in terror. Grabbing its rusty blade, it flees into the bushes and disappears into the thick undergrowth within moments.\n\nYou watch it go with relief. It seems Lyra was not exaggerating when she warned you about the dangers of the forest.\n\nYou regret not managing to take the kobold's weapon, as it might have been useful on the rest of your journey. But the creature is already far away, and it would be unwise to pursue it.\n\nYou leave the club by the roadside, adjust your cloak, and set off toward the roar of the waterfall."
       },
       "choices": [
         {
           "text": {
             "hu": "Követed a kék virágokkal szegélyezett ösvényt.",
-            "en": ""
+            "en": "Follow the path lined with blue flowers."
           },
           "nextId": 28
         }
@@ -649,17 +649,17 @@
       "id": 28,
       "title": {
         "hu": "Vízesés-falu",
-        "en": ""
+        "en": "Waterfall Village"
       },
       "text": {
         "hu": "A fák lassan megritkulnak, és feltárul előtted a völgy. A hatalmas vízesés tövében kőből és fából épült házak sorakoznak. A levegőben friss kenyér és füst illata keveredik.\n\nA faluba érve egy kosarat cipelő asszonytól megkérdezed, merre találod a kovácsmestert. A falu belseje felé mutat.\n\n– Csak kövesd a kalapács hangját, nem tévesztheted el!",
-        "en": ""
+        "en": "The trees gradually thin out, revealing the valley before you. Houses built of stone and wood stand at the foot of the enormous waterfall. The smell of freshly baked bread mingles with the scent of smoke.\n\nOn reaching the village, you ask a woman carrying a basket where to find the blacksmith. She points toward the center of the village.\n\n“Just follow the sound of the hammer. You can't miss it!”"
       },
       "choices": [
         {
           "text": {
             "hu": "Elindulsz a kovácsműhely felé.",
-            "en": ""
+            "en": "Head toward the forge."
           },
           "nextId": 29
         }
@@ -669,17 +669,17 @@
       "id": 29,
       "title": {
         "hu": "Lyra üzenete",
-        "en": ""
+        "en": "Lyra's Message"
       },
       "text": {
         "hu": "A műhely előtt egy széles vállú, bőrkötényes férfi dolgozik egy üllő mellett. Amikor észrevesz, leteszi a kalapácsát.\n\n– Miben segíthetek, vándor?\n\nElőveszed a Lyrától kapott ezüstözött fa levélmedált, és felé nyújtod.",
-        "en": ""
+        "en": "Outside the forge, a broad-shouldered man in a leather apron is working beside an anvil. When he notices you, he puts down his hammer.\n\n“How can I help you, traveler?”\n\nYou take out the silver-plated wooden leaf pendant Lyra gave you and hold it out to him."
       },
       "choices": [
         {
           "text": {
             "hu": "Lyra küldött hozzád. Azt mondta, erről a medálról tudni fogod, hogy ő irányított ide.",
-            "en": ""
+            "en": "Lyra sent me to you. She said you would know from this pendant that she had directed me here."
           },
           "nextId": 35
         }
@@ -689,17 +689,17 @@
       "id": 30,
       "title": {
         "hu": "A hercegnő köszönete",
-        "en": ""
+        "en": "The Princess's Gratitude"
       },
       "text": {
         "hu": "A hercegnő közelebb lép hozzád. Arcán még láthatók az átélt izgalmak nyomai, tekintetében azonban őszinte hála tükröződik.\n\n– Nem ismerlek, és azt sem tudom, honnan érkeztél, mégis az életedet kockáztattad értünk. Kevesen tanúsítanának ekkora bátorságot olyan emberekért, akiket életükben először látnak.\n\nEgy pillanatra elhallgat, majd kedvesen elmosolyodik.\n\n– A mai napon nemcsak az én életemet mentetted meg, hanem azokét is, akik közel állnak a szívemhez. Ezt sohasem fogom elfelejteni.\n\nFinoman meghajtja a fejét, majd kíváncsian a szemedbe néz.\n\n– De még be sem mutatkoztunk egymásnak. Mondd, jó vándor, kit tisztelhetek megmentőnk személyében?",
-        "en": ""
+        "en": "The princess steps closer to you. Her face still bears traces of the distress she has endured, but there is sincere gratitude in her eyes.\n\n“I don't know you, and I don't even know where you've come from, yet you risked your life for us. Few would show such courage for people they had never met before.”\n\nShe falls silent for a moment, then smiles warmly.\n\n“Today, you saved not only my life but also the lives of those dear to my heart. I shall never forget it.”\n\nShe bows her head slightly, then looks into your eyes with curiosity.\n\n“But we haven't even introduced ourselves. Tell me, kind traveler, whom do we have the honor of calling our savior?”"
       },
       "choices": [
         {
           "text": {
             "hu": "Gergelynek hívnak, fenség.",
-            "en": ""
+            "en": "My name is Gergely, Your Highness."
           },
           "nextId": 56
         }
@@ -713,17 +713,17 @@
       "id": 31,
       "title": {
         "hu": "Búcsú Aldortól",
-        "en": ""
+        "en": "Farewell to Aldor"
       },
       "text": {
         "hu": "A hegyi ösvény végül a völgy peremére vezet. Aldor megáll, és botjával a vízesés tövében húzódó falura mutat.\n\n– Innen már könnyen odatalálsz, fiam. Nekem másfelé vezet az utam. Keresd meg a szabót, és mondd meg neki, hogy Aldor küldött. Régi barátom, jó kezekben leszel nála.\n\nAz öreg barátságosan vállon vereget, majd elbúcsúzik tőled.",
-        "en": ""
+        "en": "The mountain path finally leads to the edge of the valley. Aldor stops and points his staff toward the village nestled at the foot of the waterfall.\n\n“You'll find your way easily enough from here, my boy. My path leads elsewhere. Find the tailor and tell him Aldor sent you. He's an old friend of mine, and you'll be in good hands with him.”\n\nThe old man gives you a friendly pat on the shoulder and bids you farewell."
       },
       "choices": [
         {
           "text": {
             "hu": "Megköszönöd Aldor segítségét, és elindulsz a faluba.",
-            "en": ""
+            "en": "Thank Aldor for his help and head toward the village."
           },
           "nextId": 32
         }
@@ -733,17 +733,17 @@
       "id": 32,
       "title": {
         "hu": "A szabómester műhelye",
-        "en": ""
+        "en": "The Tailor's Workshop"
       },
       "text": {
         "hu": "A Vízesés-faluba érve útbaigazítást kérsz, és hamarosan megtalálod a szabó műhelyét. A nyitott ajtón át színes szöveteket és gondosan összehajtogatott ruhákat látsz.\n\nEgy középkorú férfi pillant fel a munkájából.\n\n– Üdvözöllek, idegen! Miben segíthetek?",
-        "en": ""
+        "en": "On reaching Waterfall Village, you ask for directions and soon find the tailor's workshop. Through the open door, you see colorful fabrics and neatly folded garments.\n\nA middle-aged man looks up from his work.\n\n“Welcome, stranger! How can I help you?”"
       },
       "choices": [
         {
           "text": {
             "hu": "Aldor küldött. Azt mondta, talán tudnál adni nekem egy utazóköpenyt.",
-            "en": ""
+            "en": "Aldor sent me. He said you might be able to give me a traveling cloak."
           },
           "nextId": 33
         }
@@ -757,17 +757,17 @@
       "id": 33,
       "title": {
         "hu": "A zöld utazóköpeny",
-        "en": ""
+        "en": "The Green Traveling Cloak"
       },
       "text": {
         "hu": "A szabó arca felderül Aldor nevének hallatán.\n\n– Az öreg csavargó! Rég láttam már. Ha ő küldött, természetesen segítek.\n\nLeemel a polcról egy egyszerű, sötétzöld utazóköpenyt, és a válladra teríti. A köpeny eltakarja különös kabátodat.\n\n– Így már kevésbé keltesz feltűnést. De várj csak, van még valamim számodra!\n\nA szabó egy apró fadobozból ezüstözött, fából faragott levélmedált vesz elő, és a kezedbe adja.\n\n– Viseld ezt is! Egy régi barátomtól kaptam, aki szerint szerencsét hoz az utazóknak. Neked most nagyobb szükséged lehet rá, mint nekem.\n\nA nyakadba akasztod a medált, majd megigazítod a köpenyedet.\n\n– Ha útra készülsz, keresd fel a kovácsot is. Régi jó barátom. Mondd meg neki, hogy én küldtelek, talán tud segíteni a felszerelésedben.",
-        "en": ""
+        "en": "The tailor's face lights up at the mention of Aldor.\n\n“That old wanderer! I haven't seen him in ages. If he sent you, of course I'll help.”\n\nHe takes a simple dark green traveling cloak from the shelf and drapes it over your shoulders. The cloak hides your unusual jacket.\n\n“That should make you less conspicuous. But wait, I have something else for you!”\n\nThe tailor takes a silver-plated wooden pendant carved in the shape of a leaf from a small wooden box and places it in your hand.\n\n“Wear this too! An old friend gave it to me, saying it brings travelers good luck. You may need it more than I do right now.”\n\nYou hang the pendant around your neck and adjust your cloak.\n\n“If you're preparing for a journey, visit the blacksmith as well. He's a good old friend of mine. Tell him I sent you. Perhaps he can help with your equipment.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Megköszönöd a köpenyt, és elindulsz a kovácshoz.",
-            "en": ""
+            "en": "Thank the tailor for the cloak and head to the blacksmith."
           },
           "nextId": 34,
           "effects": {
@@ -780,17 +780,17 @@
       "id": 34,
       "title": {
         "hu": "A szabó ajánlása",
-        "en": ""
+        "en": "The Tailor's Recommendation"
       },
       "text": {
         "hu": "A kalapács csengése hamarosan elvezet a kovácsműhelyhez. A műhely előtt egy széles vállú, bőrkötényes férfi dolgozik az üllő mellett. Amikor észrevesz, leteszi a kalapácsát.\n\n– Miben segíthetek, vándor?",
-        "en": ""
+        "en": "The ringing of a hammer soon leads you to the forge. Outside, a broad-shouldered man in a leather apron is working beside an anvil. When he notices you, he puts down his hammer.\n\n“How can I help you, traveler?”"
       },
       "choices": [
         {
           "text": {
             "hu": "A szabómester küldött hozzád. Azt mondta, régi jó barátok vagytok, és talán tudnál segíteni nekem.",
-            "en": ""
+            "en": "The tailor sent me to you. He said you were good old friends and that you might be able to help me."
           },
           "nextId": 35
         }
@@ -800,17 +800,17 @@
       "id": 35,
       "title": {
         "hu": "A kovácsmester üdvözlete",
-        "en": ""
+        "en": "The Blacksmith's Welcome"
       },
       "text": {
         "hu": "A kovács arca felderül, és meleg mosoly jelenik meg az arcán.\n\n– Ó, a kedves régi barátom küldött! Nagyra becsülöm, és sokat köszönhetek neki. Ha hozzám irányított, bizonyára jó oka volt rá.\n\nA kovács megtörli a kezét a bőrkötényében, majd a műhely ajtaja felé int.\n\n– Gyere csak be, vándor! Itt szívesen látunk. Beszélgessünk egy kicsit, és meglátjuk, miben segíthetek.",
-        "en": ""
+        "en": "The blacksmith's face lights up with a warm smile.\n\n“Ah, my dear old friend sent you! I hold him in high regard and owe him a great deal. If he directed you to me, he must have had good reason.”\n\nThe blacksmith wipes his hands on his leather apron, then gestures toward the workshop door.\n\n“Come in, traveler! You're most welcome here. Let's have a little chat and see how I can help.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Belépsz a kovácsműhelybe.",
-            "en": ""
+            "en": "Enter the forge."
           },
           "nextId": 36
         }
@@ -824,17 +824,17 @@
       "id": 36,
       "title": {
         "hu": "A kovácsműhely",
-        "en": ""
+        "en": "The Forge"
       },
       "text": {
         "hu": "– Nézz csak körül bátran, vándor! – mondja büszkén a kovácsmester, miközben végigmutat a műhelyben sorakozó fegyvereken és pajzsokon.\n\nA falakon gondosan megmunkált kardok, harci balták és pajzsok sorakoznak. A levegőben izzó vas és faszén illata terjeng, a műhely távolabbi részéből pedig kalapács ritmikus csattogása hallatszik.\n\n– Látod ott azt az emberfiút az üllő mellett? Ő a legjobb tanítványom. Évek óta mellettem dolgozik, és olyan ügyesen bánik a kalapáccsal, hogy ma már messze földön ő készíti a legjobb kardokat. Ritkán találkozni ilyen tehetséggel az emberek között. Büszke vagyok rá, mintha a saját fiam lenne.\n\nKíváncsian végigtekintesz a műhelyben, miközben az izzó vasról szikrák pattannak szét a kalapács minden egyes ütésénél.",
-        "en": ""
+        "en": "“Feel free to look around, traveler!” the master blacksmith says proudly, gesturing toward the weapons and shields arranged throughout the workshop.\n\nCarefully crafted swords, battle-axes, and shields line the walls. The smell of glowing iron and charcoal fills the air, while the rhythmic clang of a hammer rings out from the far end of the forge.\n\n“See that young human by the anvil? He's my finest apprentice. He's worked alongside me for years, and he's become so skilled with the hammer that he now makes the best swords far and wide. Such talent is rare among humans. I'm as proud of him as if he were my own son.”\n\nYou gaze around the workshop with curiosity as sparks scatter from the glowing iron with every blow of the hammer."
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 37
         }
@@ -848,17 +848,17 @@
       "id": 37,
       "title": {
         "hu": "Egy kard az útra",
-        "en": ""
+        "en": "A Sword for the Journey"
       },
       "text": {
         "hu": "A kovácsmester feléd fordul.\n\n– Nos, vándor, miben segíthetek?\n\nElmondod neki, hogy a Fellegvárba tartasz, de fegyver nélkül nem szívesen vágnál neki az útnak. A kovács megértően bólint.",
-        "en": ""
+        "en": "The master blacksmith turns to you.\n\n“Well, traveler, how can I help?”\n\nYou tell him that you are heading to the Citadel but would rather not set out unarmed. The blacksmith nods understandingly."
       },
       "choices": [
         {
           "text": {
             "hu": "Tudnál készíteni nekem egy kardot?",
-            "en": ""
+            "en": "Could you make me a sword?"
           },
           "nextId": 38
         }
@@ -868,17 +868,17 @@
       "id": 38,
       "title": {
         "hu": "A tehetséges tanítvány",
-        "en": ""
+        "en": "The Talented Apprentice"
       },
       "text": {
         "hu": "– Természetesen! De ezúttal a tanítványomra bízom a munkát.\n\nA mester magához inti az üllő mellett dolgozó fiút.\n\n– Készíts ennek a vándornak egy jó, könnyű kardot! Olyat, amelyre számíthat, ha veszélybe kerül.\n\nA fiú elmosolyodik, majd megmutat egy már előkészített acélpengét.\n\n– Néhány óra, és elkészülök vele.",
-        "en": ""
+        "en": "“Of course! But this time I'll leave the work to my apprentice.”\n\nThe master beckons to the young man working beside the anvil.\n\n“Make this traveler a good, light sword! Something he can count on if he finds himself in danger.”\n\nThe young man smiles and shows you a steel blade he has already prepared.\n\n“I'll have it finished in a few hours.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Megköszönöd a segítséget, és megvárod a kard elkészültét.",
-            "en": ""
+            "en": "Thank them for their help and wait for the sword to be finished."
           },
           "nextId": 39
         }
@@ -888,17 +888,17 @@
       "id": 39,
       "title": {
         "hu": "A kard születése",
-        "en": ""
+        "en": "The Birth of a Sword"
       },
       "text": {
         "hu": "A tanítvány munkához lát. Az izzó acélt gondosan alakítja az üllőn, majd a pengét edzi, csiszolja és markolattal látja el. A műhelyben felváltva hallatszik a kalapács csengése és a hűtővíz sziszegése.\n\nNéhány órával később a fiú elégedetten emeli fel az elkészült kardot.",
-        "en": ""
+        "en": "The apprentice sets to work. He carefully shapes the glowing steel on the anvil, then hardens and polishes the blade and fits it with a hilt. The ringing of the hammer alternates with the hiss of cooling water throughout the workshop.\n\nA few hours later, the young man lifts the finished sword with satisfaction."
       },
       "choices": [
         {
           "text": {
             "hu": "Odalépsz a tanítványhoz.",
-            "en": ""
+            "en": "Approach the apprentice."
           },
           "nextId": 40
         }
@@ -908,17 +908,17 @@
       "id": 40,
       "title": {
         "hu": "A kovácsmester ajándéka",
-        "en": ""
+        "en": "The Blacksmith's Gift"
       },
       "text": {
         "hu": "A fiú átnyújtja a kardot és a hozzá illő bőr kardhüvelyt. A fegyver egyszerű, de gondosan megmunkált, és kényelmesen illik a kezedbe.\n\n– Mennyivel tartozom? – kérdezed.\n\nA kovácsmester elmosolyodik.\n\n– Semmivel. Egy kedves barátom küldött hozzám. Legyen ez az én segítségem az utadon. A karddal bánj óvatosan, és csak akkor rántsd elő, ha valóban szükséges.",
-        "en": ""
+        "en": "The young man hands you the sword and its matching leather scabbard. The weapon is simple but carefully crafted, and it fits comfortably in your hand.\n\n“How much do I owe you?” you ask.\n\nThe master blacksmith smiles.\n\n“Nothing. A dear friend sent you to me. Let this be my contribution to your journey. Handle the sword with care, and draw it only when truly necessary.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Hálásan elfogadod a kardot, és a derekadra erősíted a hüvelyt.",
-            "en": ""
+            "en": "Gratefully accept the sword and fasten the scabbard to your waist."
           },
           "nextId": 41,
           "effects": {
@@ -935,17 +935,17 @@
       "id": 41,
       "title": {
         "hu": "Búcsú Vízesés-falutól",
-        "en": ""
+        "en": "Farewell to Waterfall Village"
       },
       "text": {
         "hu": "A kovácsmester megmutatja a Fellegvár felé vezető utat.\n\n– Maradj a főúton, és vigyázz magadra! Mostanában zsiványok járják a vidéket.\n\nElbúcsúzol a mestertől és tanítványától. Megigazítod a sötétzöld köpenyed fölött viselt hátizsákodat, a nyakadban függő levélmedált és a derekadon pihenő kardot. A köpeny alatt továbbra is saját világodból hozott ruháidat viseled.",
-        "en": ""
+        "en": "The master blacksmith shows you the road to the Citadel.\n\n“Stay on the main road, and take care! Outlaws have been roaming the countryside lately.”\n\nYou bid farewell to the master and his apprentice. You adjust the backpack worn over your dark green cloak, the leaf pendant around your neck, and the sword resting at your waist. Beneath the cloak, you still wear the clothes you brought from your own world."
       },
       "choices": [
         {
           "text": {
             "hu": "Elindulsz a Fellegvár felé.",
-            "en": ""
+            "en": "Set out toward the Citadel."
           },
           "nextId": 42
         }
@@ -959,24 +959,24 @@
       "id": 42,
       "title": {
         "hu": "A megtámadott hintó",
-        "en": ""
+        "en": "The Carriage Under Attack"
       },
       "text": {
         "hu": "Az út egy erdős szurdok mellett kanyarog. Hirtelen lovak nyerítését, kiáltásokat és fém csattanását hallod.\n\nA kanyar mögött két ló vontatta, nemesi címerrel díszített hintót pillantasz meg. Egy csapat bandita támadta meg. A kocsis kétségbeesetten próbálja nyugtatni a lovakat, miközben egy idős mágus halvány fényből szőtt pajzzsal védi a hintó mellett álló fiatal nemeshölgyet és komornáját. A pajzs egyre gyengébben ragyog.\n\nMég nem vettek észre. Mit teszel?",
-        "en": ""
+        "en": "The road winds along a wooded gorge. Suddenly, you hear horses neighing, shouts, and the clash of metal.\n\nBeyond the bend, you spot a carriage drawn by two horses and adorned with a noble coat of arms. A group of bandits has attacked it. The driver desperately tries to calm the horses while an elderly mage protects a young noblewoman and her lady's maid beside the carriage with a shield woven from faint light. The shield's glow is growing weaker.\n\nThey have not noticed you yet. What do you do?"
       },
       "choices": [
         {
           "text": {
             "hu": "A megtámadott utazók segítségére sietsz.",
-            "en": ""
+            "en": "Rush to the aid of the travelers under attack."
           },
           "nextId": 43
         },
         {
           "text": {
             "hu": "Nem avatkozol közbe, inkább visszafordulsz.",
-            "en": ""
+            "en": "Do not intervene; turn back instead."
           },
           "nextId": 44,
           "effects": {
@@ -993,17 +993,17 @@
       "id": 43,
       "title": {
         "hu": "A hős közbelép",
-        "en": ""
+        "en": "The Hero Intervenes"
       },
       "text": {
         "hu": "Előhúzod a kardodat, és a hintó felé indulsz.\n\n– Hagyjátok őket békén!\n\nA banditák meglepetten fordulnak feléd. Egyikük kiválik a többiek közül, és kardot ránt.",
-        "en": ""
+        "en": "You draw your sword and head toward the carriage.\n\n“Leave them alone!”\n\nThe bandits turn toward you in surprise. One breaks away from the others and draws his sword."
       },
       "choices": [
         {
           "text": {
             "hu": "Felkészülsz az összecsapásra.",
-            "en": ""
+            "en": "Prepare for the fight."
           },
           "nextId": 45
         }
@@ -1017,17 +1017,17 @@
       "id": 44,
       "title": {
         "hu": "A nyílvessző",
-        "en": ""
+        "en": "The Arrow"
       },
       "text": {
         "hu": "Megfordulsz, hogy észrevétlenül távozz, ám a banditák íjásza megpillant. Egy nyílvessző súrolja a felkarodat. Fájdalom hasít beléd.\n\n– Ott van még egy! – kiáltja az íjász.\n\nEgy kardos bandita elindul feléd. Már nem kerülheted el az összecsapást.",
-        "en": ""
+        "en": "You turn to leave unnoticed, but the bandits' archer spots you. An arrow grazes your upper arm. Pain shoots through you.\n\n“There's another one!” the archer cries.\n\nA sword-wielding bandit starts toward you. There is no avoiding the fight now."
       },
       "choices": [
         {
           "text": {
             "hu": "Előrántod a kardodat.",
-            "en": ""
+            "en": "Draw your sword."
           },
           "nextId": 45
         }
@@ -1041,17 +1041,17 @@
       "id": 45,
       "title": {
         "hu": "Az első bandita",
-        "en": ""
+        "en": "The First Bandit"
       },
       "text": {
         "hu": "A kardos bandita neked ront. Sikerül felfognod a csapását, de a következő támadás felsérti az alkarodat. Összeszorítod a fogadat, és visszavágsz.",
-        "en": ""
+        "en": "The swordsman rushes at you. You manage to block his blow, but the next attack cuts your forearm. You grit your teeth and strike back."
       },
       "choices": [
         {
           "text": {
             "hu": "Folytatod a küzdelmet.",
-            "en": ""
+            "en": "Continue fighting."
           },
           "nextId": 46
         }
@@ -1066,7 +1066,7 @@
         "defense": 3,
         "name": {
           "hu": "Kardos bandita",
-          "en": ""
+          "en": "Bandit Swordsman"
         }
       }
     },
@@ -1074,24 +1074,24 @@
       "id": 46,
       "title": {
         "hu": "A csata hevében",
-        "en": ""
+        "en": "In the Heat of Battle"
       },
       "text": {
         "hu": "A kardos bandita fegyvere a földre hullik, ő pedig hátrálva eltűnik a fák között. Társuk vereségét látva a banditák közül többen is megrettennek, néhányan elmenekülnek a sűrű erdőbe.\n\nAz íjász azonban újabb nyílvesszőt illeszt az idegre, miközben egy baltával felfegyverzett bandita közeledik feléd. A hintó mellett a mágus még mindig fenntartja a védőpajzsot.\n\nMelyik ellenféllel foglalkozol először?",
-        "en": ""
+        "en": "The swordsman's weapon falls to the ground, and he retreats into the trees. Seeing their companion defeated, several of the bandits grow frightened, and some flee into the dense forest.\n\nThe archer, however, nocks another arrow while a bandit armed with an axe approaches you. Beside the carriage, the mage is still maintaining the protective shield.\n\nWhich opponent do you deal with first?"
       },
       "choices": [
         {
           "text": {
             "hu": "Az íjász felé fordulsz.",
-            "en": ""
+            "en": "Turn toward the archer."
           },
           "nextId": 47
         },
         {
           "text": {
             "hu": "A baltás banditával szállsz szembe.",
-            "en": ""
+            "en": "Confront the axe-wielding bandit."
           },
           "nextId": 48
         }
@@ -1105,17 +1105,17 @@
       "id": 47,
       "title": {
         "hu": "Az íjász meghátrál",
-        "en": ""
+        "en": "The Archer Retreats"
       },
       "text": {
         "hu": "Az íjász meglátja, hogy felé tartasz. Kapkodva kilövi a nyilát, amely melletted a földbe fúródik. Amikor közelebb érsz, eldobja íját, és elmenekül. A baltás bandita azonban még mindig a hintó felé közeledik.",
-        "en": ""
+        "en": "The archer sees you heading toward him. He hastily releases his arrow, which sinks into the ground beside you. As you draw closer, he throws down his bow and flees. The axe-wielding bandit, however, is still approaching the carriage."
       },
       "choices": [
         {
           "text": {
             "hu": "Szembefordulsz a baltás banditával.",
-            "en": ""
+            "en": "Turn to face the axe-wielding bandit."
           },
           "nextId": 49
         }
@@ -1129,17 +1129,17 @@
       "id": 48,
       "title": {
         "hu": "A baltás bandita támadása",
-        "en": ""
+        "en": "The Axe-Wielding Bandit Attacks"
       },
       "text": {
         "hu": "A baltás bandita feléd lendíti fegyverét. Kitérsz, és kardoddal visszavágva meghátrálásra kényszeríted. A bandita elejti a baltáját, és az erdőbe menekül. Az íjász eközben újabb lövésre készül.",
-        "en": ""
+        "en": "The bandit swings his axe at you. You dodge and strike back with your sword, forcing him to retreat. He drops his axe and flees into the forest. Meanwhile, the archer prepares another shot."
       },
       "choices": [
         {
           "text": {
             "hu": "Az íjász felé fordulsz.",
-            "en": ""
+            "en": "Turn toward the archer."
           },
           "nextId": 50
         }
@@ -1153,17 +1153,17 @@
       "id": 49,
       "title": {
         "hu": "A második összecsapás",
-        "en": ""
+        "en": "The Second Clash"
       },
       "text": {
         "hu": "A baltás bandita dühösen támad rád. Elhárítod a csapását, majd visszavágsz. A bandita elejti fegyverét, és a fák közé menekül.",
-        "en": ""
+        "en": "The axe-wielding bandit attacks you furiously. You parry his blow, then strike back. The bandit drops his weapon and flees into the trees."
       },
       "choices": [
         {
           "text": {
             "hu": "A hintó felé fordulsz.",
-            "en": ""
+            "en": "Turn toward the carriage."
           },
           "nextId": 51
         }
@@ -1174,7 +1174,7 @@
         "defense": 3,
         "name": {
           "hu": "Baltás bandita",
-          "en": ""
+          "en": "Axe-Wielding Bandit"
         }
       }
     },
@@ -1182,17 +1182,17 @@
       "id": 50,
       "title": {
         "hu": "Az íjász futása",
-        "en": ""
+        "en": "The Archer Flees"
       },
       "text": {
         "hu": "Az íjász látja, hogy társa elmenekült. Kilövi utolsó nyilát, amely elkerül téged, majd eldobja íját, és eltűnik az erdőben.",
-        "en": ""
+        "en": "The archer sees that his companion has fled. He fires his last arrow, which misses you, then throws down his bow and disappears into the forest."
       },
       "choices": [
         {
           "text": {
             "hu": "A hintó felé fordulsz.",
-            "en": ""
+            "en": "Turn toward the carriage."
           },
           "nextId": 51
         }
@@ -1203,7 +1203,7 @@
         "defense": 2,
         "name": {
           "hu": "Bandita íjász",
-          "en": ""
+          "en": "Bandit Archer"
         }
       }
     },
@@ -1211,17 +1211,17 @@
       "id": 51,
       "title": {
         "hu": "A hercegnő veszélyben",
-        "en": ""
+        "en": "The Princess in Danger"
       },
       "text": {
         "hu": "A banditavezér hatalmas csapást mér kardjával a mágikus védőpajzsra. A halványkék fény megremeg, majd apró, csillogó fényrészecskékre bomlik. Az idős mágus ereje elfogy, és botjára támaszkodva kimerülten térdre rogy.\n\nA komorna ösztönösen a nemeshölgy elé áll, hogy saját testével védelmezze.\n\n– Fenség, vigyázzon! – kiáltja a kocsis.\n\nMost érted meg, hogy a fiatal nő egy hercegnő. A banditavezér ismét kardot emel, és immár akadálytalanul közeledik a két nő felé.\n\nMit teszel?",
-        "en": ""
+        "en": "The bandit leader delivers a mighty blow with his sword against the magical shield. The pale blue light trembles, then breaks apart into tiny, sparkling particles. The elderly mage's strength gives out, and he sinks to his knees in exhaustion, leaning on his staff.\n\nThe maid instinctively steps in front of the noblewoman to shield her with her own body.\n\n“Your Highness, watch out!” the driver cries.\n\nYou now realize that the young woman is a princess. The bandit leader raises his sword again and approaches the two women, with nothing left to stop him.\n\nWhat do you do?"
       },
       "choices": [
         {
           "text": {
             "hu": "A hercegnő elé sietsz, hogy megvédd.",
-            "en": ""
+            "en": "Rush in front of the princess to protect her."
           },
           "nextId": 52,
           "effects": {
@@ -1231,7 +1231,7 @@
         {
           "text": {
             "hu": "Közvetlenül a banditavezért támadod meg.",
-            "en": ""
+            "en": "Attack the bandit leader directly."
           },
           "nextId": 53
         }
@@ -1245,17 +1245,17 @@
       "id": 52,
       "title": {
         "hu": "A mágus segítsége",
-        "en": ""
+        "en": "The Mage's Help"
       },
       "text": {
         "hu": "A hercegnő és a komorna elé lépsz, kardoddal felfogod a banditavezér csapását, majd hátrálásra kényszeríted.\n\nA mágus észreveszi a sebesült karodat. Összeszedi maradék erejét, és halvány, aranyszínű fényt idéz a sebed fölé. A fájdalom enyhül.\n\n– Köszönöm, vándor. Most már rajtad a sor! – mondja kimerülten.\n\nEkkor váratlanul visszatér a korábban elmenekült baltás bandita, és hátulról megragadja a hercegnőt, aki rémülten felkiált.\n\nA kocsis azonnal a segítségére siet. A bandita, látva elszántságotokat, elengedi a hercegnőt, és bizonytalanul hátrál néhány lépést. A komorna kihasználja a pillanatot, és a hintó mögé vezeti a hercegnőt.\n\nA banditavezér azonban nem hajlandó meghátrálni. Megemeli kardját, és fenyegető tekintettel fordul feléd.",
-        "en": ""
+        "en": "You step in front of the princess and her maid, intercept the bandit leader's blow with your sword, and force him back.\n\nThe mage notices your wounded arm. Gathering what little strength remains, he conjures a faint golden light over your wound. The pain subsides.\n\n“Thank you, traveler. It's up to you now!” he says wearily.\n\nSuddenly, the axe-wielding bandit who fled earlier returns and grabs the princess from behind. She cries out in terror.\n\nThe driver immediately rushes to her aid. Seeing your determination, the bandit releases the princess and takes a few uncertain steps backward. The maid seizes the moment and leads the princess behind the carriage.\n\nThe bandit leader, however, refuses to back down. He raises his sword and turns toward you with a threatening glare."
       },
       "choices": [
         {
           "text": {
             "hu": "Szembefordulsz a banditavezérrel.",
-            "en": ""
+            "en": "Face the bandit leader."
           },
           "nextId": 54
         }
@@ -1269,17 +1269,17 @@
       "id": 53,
       "title": {
         "hu": "A közvetlen támadás",
-        "en": ""
+        "en": "A Direct Attack"
       },
       "text": {
         "hu": "A banditavezér felé indulsz, aki észreveszi közeledésedet, és feléd fordul. A kocsis kihasználja a pillanatot, és a komornával együtt a hintó mögé vezeti a hercegnőt. A mágus kimerülten mellettük marad, nincs alkalma ellátni a sebedet.",
-        "en": ""
+        "en": "You head toward the bandit leader, who notices your approach and turns to face you. The driver seizes the moment and, together with the maid, leads the princess behind the carriage. The exhausted mage remains with them and has no opportunity to tend to your wound."
       },
       "choices": [
         {
           "text": {
             "hu": "Megküzdesz a banditavezérrel.",
-            "en": ""
+            "en": "Fight the bandit leader."
           },
           "nextId": 54
         }
@@ -1289,17 +1289,17 @@
       "id": 54,
       "title": {
         "hu": "A banditavezér",
-        "en": ""
+        "en": "The Bandit Leader"
       },
       "text": {
         "hu": "– Megbánod, hogy közénk álltál! – mordul rád a banditavezér.\n\nA férfi erőteljes csapásokkal támad, de az új kardod jól szolgál. A küzdelem során sikerül megtörnöd a védekezését, és fegyverét kiütöd a kezéből.",
-        "en": ""
+        "en": "“You'll regret standing in our way!” the bandit leader snarls at you.\n\nThe man attacks with powerful blows, but your new sword serves you well. As the fight unfolds, you manage to break through his guard and knock the weapon from his hand."
       },
       "choices": [
         {
           "text": {
             "hu": "A győzelem után körülnézel.",
-            "en": ""
+            "en": "Look around after your victory."
           },
           "nextId": 55
         }
@@ -1314,7 +1314,7 @@
         "defense": 5,
         "name": {
           "hu": "Banditavezér",
-          "en": ""
+          "en": "Bandit Leader"
         }
       }
     },
@@ -1322,17 +1322,17 @@
       "id": 55,
       "title": {
         "hu": "A csata véget ért",
-        "en": ""
+        "en": "The Battle Is Over"
       },
       "text": {
         "hu": "A banditavezér fegyvertelenül hátrál, majd társai után menekül az erdőbe. A fegyverek csattogását lassan felváltja a lovak nyugtalan fújtatása.\n\nA kopasz, baltás bandita remegő kézzel fogja a lovak kantárját, és a kocsisnak segít megnyugtatni az állatokat.\n\n– Könyörgöm, bocsássatok meg! Hadd tartsak veletek! A vezér sohasem fogja megbocsátani a gyengeségemet. Ha megtalál, végem van! – esdekel kétségbeesetten.\n\nA hercegnő határozottan elutasítja a kérését. Azok után, ami történt, nem bízhatnak meg benne.\n\nA komorna azonban megszánja a rémült férfit.\n\n– Nem messze innen van egy őrségi előőrs. Menj oda, add meg magad, és kérj védelmet az őröktől. Talán még jóváteheted, amit elkövettél.\n\nA bandita hálásan bólint, elengedi a lovak kantárját, majd rettegve elindul a megjelölt irányba.\n\nA kocsis megnyugtatja az állatokat, a komorna felsegíti a kimerült mágust. A hercegnő kilép a hintó mögül, és feléd fordul. Mind a négyen életben vannak.\n\n– Köszönöm, idegen. Ha nem lépsz közbe, nem tudom, mi történt volna velünk.\n\nLeengeded a kardodat. A csata véget ért.",
-        "en": ""
+        "en": "Disarmed, the bandit leader retreats, then flees into the forest after his companions. The clash of weapons gradually gives way to the restless snorting of the horses.\n\nWith trembling hands, the bald, axe-wielding bandit holds the horses' reins and helps the driver calm the animals.\n\n“Please, forgive me! Let me come with you! The leader will never forgive my weakness. If he finds me, I'm finished!” he pleads desperately.\n\nThe princess firmly refuses his request. After what has happened, they cannot trust him.\n\nThe maid, however, takes pity on the frightened man.\n\n“There is a guard outpost not far from here. Go there, surrender, and ask the guards for protection. Perhaps you can still make amends for what you've done.”\n\nThe bandit nods gratefully, releases the horses' reins, and sets off in the direction she indicated, terrified.\n\nThe driver calms the animals, and the maid helps the exhausted mage to his feet. The princess emerges from behind the carriage and turns to you. All four of them are alive.\n\n“Thank you, stranger. If you hadn't intervened, I don't know what would have happened to us.”\n\nYou lower your sword. The battle is over."
       },
       "choices": [
         {
           "text": {
             "hu": "A hercegnőhöz lépsz.",
-            "en": ""
+            "en": "Approach the princess."
           },
           "nextId": 30
         }
@@ -1346,17 +1346,17 @@
       "id": 56,
       "title": {
         "hu": "A hercegnő bemutatkozása",
-        "en": ""
+        "en": "The Princess Introduces Herself"
       },
       "text": {
         "hu": "– Gergely… – ismétli a hercegnő mosolyogva. – Igazán különös név. Etnoxiában még sohasem hallottam hozzá hasonlót.\n\n– Engem Elenának hívnak, apám a Szirtek Fellegvárának uralkodója. Ő itt Mirena, a komornám és egyben gyermekkori barátnőm, az idős úr pedig Thalion, családunk udvari mágusa és egykori tanítóm. A kocsisunk, Daren, már hosszú évek óta szolgálja a családunkat.\n\nA hercegnő végigtekint társain, majd ismét feléd fordul.\n\n– Éppen hazafelé tartottunk, amikor azok a zsiványok ránk támadtak. Szerencsénk volt, hogy éppen erre jártál.\n\nEgy pillanatra megakad a tekintete a köpenyed alól előbukkanó különös ruházatodon és a hátizsákodon.\n\n– Mondd, Gergely, honnan érkeztél, és merre vezet az utad?",
-        "en": ""
+        "en": "“Gergely…” the princess repeats with a smile. “What an unusual name. I've never heard anything like it in Etnoxia.”\n\n“My name is Elena, and my father is the ruler of the Citadel of the Crags. This is Mirena, my lady's maid and childhood friend, and the elderly gentleman is Thalion, our family's court mage and my former tutor. Our driver, Daren, has served our family for many years.”\n\nThe princess looks around at her companions, then turns back to you.\n\n“We were on our way home when those outlaws attacked us. We were fortunate that you happened to be passing by.”\n\nFor a moment, her gaze settles on the unusual clothing visible beneath your cloak and on your backpack.\n\n“Tell me, Gergely, where have you come from, and where are you headed?”"
       },
       "choices": [
         {
           "text": {
             "hu": "Vízesés-faluból érkezem, és a Fellegvárba tartok. Remélem, ott választ találok néhány kérdésemre.",
-            "en": ""
+            "en": "I've come from Waterfall Village, and I'm heading to the Citadel. I hope to find answers to a few of my questions there."
           },
           "nextId": 3
         }
@@ -1370,17 +1370,17 @@
       "id": 57,
       "title": {
         "hu": "Útban a Fellegvár felé",
-        "en": ""
+        "en": "On the Road to the Citadel"
       },
       "text": {
         "hu": "Mirena félrehúzza a hintó bordó függönyét, és helyet mutat neked Thalion mellett. Elena és Mirena a veletek szemben lévő ülésen foglalnak helyet. A kardod a hüvelyében marad, hátizsákodat pedig a lábad mellé teszed.\n\nDaren óvatosan elindítja a lovakat. A kerekek zörgése és a paták ritmikus dobogása lassan elnyomja az erdő neszeit. A hintó ablakán túl elsuhannak a mohás fatörzsek.\n\n– Hamarosan a Fehér Fellegvárhoz érünk – szólal meg Elena. – Onnan már biztonságban leszünk.",
-        "en": ""
+        "en": "Mirena draws aside the burgundy carriage curtain and shows you a seat beside Thalion. Elena and Mirena take the seats opposite you. Your sword remains in its scabbard, and you set your backpack beside your feet.\n\nDaren carefully sets the horses in motion. The rumbling wheels and the rhythmic beat of hooves gradually drown out the sounds of the forest. Moss-covered tree trunks pass by outside the carriage window.\n\n“We'll reach the White Citadel soon,” Elena says. “We'll be safe from there on.”"
       },
       "choices": [
         {
           "text": {
             "hu": "A Fehér Fellegvárhoz? Nem a Szirtek Fellegvárába tartunk?",
-            "en": ""
+            "en": "The White Citadel? Aren't we heading to the Citadel of the Crags?"
           },
           "nextId": 58
         }
@@ -1394,17 +1394,17 @@
       "id": 58,
       "title": {
         "hu": "A Fellegvár két neve",
-        "en": ""
+        "en": "The Citadel's Two Names"
       },
       "text": {
         "hu": "Elena elmosolyodik a kérdéseden.\n\n– De igen! Ugyanarról a várról beszélünk. A Szirtek Fellegvára a hivatalos neve, hiszen a védművei a völgy fölé magasodó sziklákra épültek. Az emberek és különösen az erdőben élő tündék azonban gyakran Fehér Fellegvárnak nevezik, mert falait világos kőből emelték. Napfényben még messziről is fehéren ragyog.\n\nThalion bólint.\n\n– Mindkét név helyes, fiatal barátom. A krónikákban is előfordul mindkettő.",
-        "en": ""
+        "en": "Elena smiles at your question.\n\n“We certainly are! We're talking about the same castle. The Citadel of the Crags is its official name, since its defenses were built on the rocks towering above the valley. But people, especially the elves who live in the forest, often call it the White Citadel because its walls were built from pale stone. In the sunlight, it gleams white even from a great distance.”\n\nThalion nods.\n\n“Both names are correct, my young friend. You'll find both in the chronicles as well.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Értem. Akkor legalább tudom, hogy jó irányba indultam.",
-            "en": ""
+            "en": "I see. At least I know I set off in the right direction."
           },
           "nextId": 59
         }
@@ -1418,17 +1418,17 @@
       "id": 59,
       "title": {
         "hu": "A különös utazó",
-        "en": ""
+        "en": "The Unusual Traveler"
       },
       "text": {
         "hu": "Elena kíváncsian a kabátod cipzárjára pillant, majd tekintete a lábad mellett heverő hátizsákra vándorol.\n\n– Megbocsátasz a kíváncsiságomért, Gergely, de ilyen öltözéket még sosem láttam. Azt mondtad, Vízesés-faluból érkeztél, mégsem látszol falubelinek.\n\nThalion figyelmesen feléd fordul, de nem sürget a válasszal. Úgy döntesz, hogy egyelőre csak annyit árulsz el, amennyit szükségesnek érzel.",
-        "en": ""
+        "en": "Elena glances curiously at the zipper of your jacket before her gaze moves to the backpack lying beside your feet.\n\n“Forgive my curiosity, Gergely, but I've never seen clothing like yours. You said you came from Waterfall Village, yet you don't look like a local.”\n\nThalion turns toward you attentively, but does not press you for an answer. For now, you decide to reveal only as much as you consider necessary."
       },
       "choices": [
         {
           "text": {
             "hu": "Nem innen származom. Nagyon messziről érkeztem, és a Fellegvár tudósainak segítségét szeretném kérni.",
-            "en": ""
+            "en": "I'm not from around here. I've come a very long way, and I would like to seek the help of the Citadel's scholars."
           },
           "nextId": 60
         }
@@ -1442,17 +1442,17 @@
       "id": 60,
       "title": {
         "hu": "Gyanú az úton",
-        "en": ""
+        "en": "Suspicions on the Road"
       },
       "text": {
         "hu": "Thalion elgondolkodva simít végig szakállán.\n\n– Ha megérkeztünk, szívesen meghallgatlak. A vár könyvtárában számos különös feljegyzést őrzünk.\n\nElena közben elkomolyodik.\n\n– A mai támadás sem hagy nyugodni. Nem sokan tudták előre, hogy ezen az úton térünk haza. Talán egyszerű rablók voltak, de nem szeretnék elhamarkodott következtetéseket levonni. Erről majd apámmal is beszélek.\n\nEgy rövid csend után ismét feléd fordul, és halványan elmosolyodik.\n\n– Mindenesetre megnyugtat, hogy most mellettünk vagy.",
-        "en": ""
+        "en": "Thalion thoughtfully strokes his beard.\n\n“When we arrive, I'd be happy to hear your story. We keep many unusual records in the castle library.”\n\nMeanwhile, Elena grows serious.\n\n“Today's attack is still troubling me. Not many people knew in advance that we would take this road home. They may have been ordinary robbers, but I don't want to jump to conclusions. I'll speak to my father about it.”\n\nAfter a brief silence, she turns to you again with a faint smile.\n\n“In any case, it is reassuring to have you with us now.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Remélem, hamarosan kiderül, mi történt.",
-            "en": ""
+            "en": "I hope we'll soon find out what happened."
           },
           "nextId": 61
         }
@@ -1466,17 +1466,17 @@
       "id": 61,
       "title": {
         "hu": "Egy félreérthető megjegyzés",
-        "en": ""
+        "en": "An Ambiguous Remark"
       },
       "text": {
         "hu": "Elena kényelmesebben elhelyezkedik az ülésen, és egy pillanatra elmereng az ablakon túli tájon.\n\n– Bevallom, Gergely, nem számítottam rá, hogy ilyen kellemes útitársra találok egy erdei rajtaütés után. Szívesen látnálak máskor is magam mellett.\n\nMirena felvonja a szemöldökét a hercegnő kissé félreérthető megjegyzésére. Elena mintha észre sem venné, hogyan hangzott a mondat. A tekintetetek találkozik. Elena várja a válaszodat.",
-        "en": ""
+        "en": "Elena settles more comfortably into her seat and gazes thoughtfully at the scenery outside the window for a moment.\n\n“I must admit, Gergely, I didn't expect to find such pleasant company after an ambush in the forest. I'd be happy to have you beside me again sometime.”\n\nMirena raises an eyebrow at the princess's rather ambiguous remark. Elena seems not to notice how her words sounded. Your eyes meet. Elena waits for your reply."
       },
       "choices": [
         {
           "text": {
             "hu": "Megtisztelsz, Elena. Be kell vallanom, ilyen gyönyörű útitárs mellett még a veszélyes út is kellemesebbnek tűnik.",
-            "en": ""
+            "en": "You honor me, Elena. I must admit that even a dangerous journey seems more pleasant with such a beautiful traveling companion."
           },
           "nextId": 62,
           "flagChange": {
@@ -1487,7 +1487,7 @@
         {
           "text": {
             "hu": "Köszönöm a meghívást, Elena. Jó lesz végre olyan helyre érni, ahol nem kell folyton a hátam mögé néznem.",
-            "en": ""
+            "en": "Thank you for the invitation, Elena. It'll be good to finally reach a place where I don't have to keep looking over my shoulder."
           },
           "nextId": 66
         }
@@ -1501,17 +1501,17 @@
       "id": 62,
       "title": {
         "hu": "A hercegnő zavara",
-        "en": ""
+        "en": "The Princess's Embarrassment"
       },
       "text": {
         "hu": "Elena egy pillanatra elhallgat. Láthatóan nem számított ilyen közvetlen bókra. Arcán finom pír jelenik meg, és zavarában hátrasimít egy gesztenyebarna hajtincset a füle mögé.\n\nTekintetét rövid időre az ablak felé fordítja, ám a szája szélén apró mosoly bujkál. Aztán ismét rád néz.\n\n– Igazán kedves vagy… – mondja halkan. – Én természetesen arra gondoltam, hogy szívesen tudnálak a vendégeink között a Fellegvárban.\n\nMirena jelentőségteljesen megköszörüli a torkát.",
-        "en": ""
+        "en": "Elena falls silent for a moment. She clearly was not expecting such a direct compliment. A faint blush rises to her cheeks, and in her embarrassment she tucks a lock of chestnut-brown hair behind her ear.\n\nShe briefly turns her gaze toward the window, though a little smile lingers at the corner of her lips. Then she looks back at you.\n\n“That's very kind of you…” she says softly. “Of course, I meant that I'd be delighted to have you among our guests at the Citadel.”\n\nMirena clears her throat pointedly."
       },
       "choices": [
         {
           "text": {
             "hu": "Elmosolyodsz, és megvárod, mit szeretne mondani Mirena.",
-            "en": ""
+            "en": "Smile and wait to hear what Mirena has to say."
           },
           "nextId": 63
         }
@@ -1525,17 +1525,17 @@
       "id": 63,
       "title": {
         "hu": "Mirena figyelmeztetése",
-        "en": ""
+        "en": "Mirena's Warning"
       },
       "text": {
         "hu": "– Gergely, engedj meg nekem egy apró jó tanácsot – szólal meg Mirena, komolyabb hangon, de rosszindulat nélkül. – Elena mégiscsak a Fellegvár hercegnője. Az udvarban nem mindenki fogja olyan jóindulatúan fogadni a közvetlenségedet, mint ő.\n\nEgy pillanatra elhallgat, majd enyhül a tekintete.\n\n– Persze nem felejtettük el, hogy ma az életünket mentetted meg. Nem kioktatni szeretnélek, csupán megóvni néhány kellemetlenségtől.\n\nElena elmosolyodik.\n\n– Mirena mindig vigyáz rám. Néha még a bókoktól is megpróbál megvédeni.\n\nThalion halkan felnevet, és a hintóban ismét oldottabbá válik a hangulat.",
-        "en": ""
+        "en": "“Gergely, allow me to offer you a little advice,” Mirena begins in a more serious tone, though without malice. “Elena is the princess of the Citadel, after all. Not everyone at court will take your familiarity as kindly as she does.”\n\nShe pauses briefly, then her expression softens.\n\n“Of course, we haven't forgotten that you saved our lives today. I don't mean to lecture you, only to spare you a few unpleasant situations.”\n\nElena smiles.\n\n“Mirena always looks after me. Sometimes she even tries to protect me from compliments.”\n\nThalion chuckles softly, and the mood inside the carriage lightens again."
       },
       "choices": [
         {
           "text": {
             "hu": "Megértem, Mirena. Köszönöm a tanácsot, igyekszem majd figyelni rá.",
-            "en": ""
+            "en": "I understand, Mirena. Thank you for your advice. I'll try to keep it in mind."
           },
           "nextId": 64
         }
@@ -1549,17 +1549,17 @@
       "id": 64,
       "title": {
         "hu": "A fehér falak",
-        "en": ""
+        "en": "The White Walls"
       },
       "text": {
         "hu": "A beszélgetés lassan elcsendesedik. A hintó egyre magasabbra kapaszkodik a sziklák között kanyargó úton. Az erdő ritkulni kezd, és az ablakon át megpillantod a völgy fölött lebegő szirteket.\n\n– Nézz csak ki, Gergely! – mondja Elena, és félrehúzza a függönyt.\n\nElőttetek hatalmas fehér falak, magas őrtornyok és faragott kőhidak emelkednek. A napsugarak megcsillannak a vár világos kövein, a mélyből pedig a vízesések morajlása hallatszik. Most már érted, miért nevezik Fehér Fellegvárnak is.\n\nDaren lassít a lovakkal. A távolból őrök kiáltása és a kapu láncainak csörgése hallatszik.",
-        "en": ""
+        "en": "The conversation gradually fades. The carriage climbs higher and higher along the road winding among the rocks. The forest begins to thin, and through the window you catch sight of the crags floating above the valley.\n\n“Look outside, Gergely!” Elena says, drawing aside the curtain.\n\nEnormous white walls, tall watchtowers, and carved stone bridges rise before you. Sunlight glints off the castle's pale stone, and the roar of waterfalls rises from the depths below. Now you understand why it is also called the White Citadel.\n\nDaren slows the horses. In the distance, you hear the shouts of guards and the rattling of the gate's chains."
       },
       "choices": [
         {
           "text": {
             "hu": "Ámulva figyeled, ahogy a hintó közeledik a várkapuhoz.",
-            "en": ""
+            "en": "Watch in awe as the carriage approaches the castle gate."
           },
           "nextId": 65
         }
@@ -1573,24 +1573,24 @@
       "id": 65,
       "title": {
         "hu": "Megérkezés a Szirtek Fellegvárába",
-        "en": ""
+        "en": "Arrival at the Citadel of the Crags"
       },
       "text": {
         "hu": "A hatalmas várkapu előtt két páncélos őr lép az út elé. Daren megállítja a hintót, az őrök azonban felismerik a nemesi címert. Elena félrehúzza a függönyt.\n\n– Fenség! – hajt fejet az egyik őr, majd int a társainak, hogy engedjék át a hintót.\n\nA kapuszárnyak lassan kitárulnak. A hintó áthalad a boltíves bejáraton, majd begördül a Fellegvár tágas belső udvarára.\n\nElena feléd fordul.\n\n– Isten hozott a Szirtek Fellegvárában, Gergely! Remélem, itt megtalálod a válaszokat, amelyekért ilyen messzire jöttél.\n\nMegáll a hintó. Az ablakon keresztül figyeled az udvar nyüzsgését. Etnoxia eddig ismeretlen részének küszöbére érkeztél.",
-        "en": ""
+        "en": "Two armored guards step into the road before the enormous castle gate. Daren brings the carriage to a halt, but the guards recognize the noble coat of arms. Elena draws aside the curtain.\n\n“Your Highness!” one guard says, bowing his head before signaling to his companions to let the carriage through.\n\nThe gates slowly swing open. The carriage passes through the arched entrance and rolls into the Citadel's spacious inner courtyard.\n\nElena turns to you.\n\n“Welcome to the Citadel of the Crags, Gergely! I hope you'll find the answers you've come so far to seek.”\n\nThe carriage stops. Through the window, you watch the bustle of the courtyard. You have arrived on the threshold of a part of Etnoxia still unknown to you."
       },
       "choices": [
         {
           "text": {
             "hu": "Kiszállsz, és megállsz a hintó ajtajánál.",
-            "en": ""
+            "en": "Step out and stand beside the carriage door."
           },
           "nextId": 67
         },
         {
           "text": {
             "hu": "Elena feléd nyújtja a kezét. Lesegíted a hintóról.",
-            "en": ""
+            "en": "Elena offers you her hand. Help her down from the carriage."
           },
           "nextId": 68,
           "requireFlag": 3
@@ -1605,17 +1605,17 @@
       "id": 66,
       "title": {
         "hu": "A Fellegvár vendége",
-        "en": ""
+        "en": "A Guest of the Citadel"
       },
       "text": {
         "hu": "Elena a hintó ablakára pillant.\n\n– Azt nem ígérhetem, hogy a várban senki sem lesz kíváncsi rád. De ettől még a vendégem vagy. Ha valaki kérdezősködik, nyugodtan mondd meg neki.\n\n– Az őrök egész nap idegeneket kérdezgetnek – jegyzi meg Mirena. – Ha mogorvák, ne vedd magadra.\n\nA hintó meglódul a meredekebb úton. Egy ideig csak a kerekek zörgése hallatszik.",
-        "en": ""
+        "en": "Elena glances at the carriage window.\n\n“I can't promise that no one in the castle will be curious about you. But you're my guest nonetheless. If anyone asks questions, feel free to tell them that.”\n\n“The guards question strangers all day,” Mirena remarks. “If they're gruff, don't take it personally.”\n\nThe carriage picks up speed along the steeper road. For a while, only the rumbling of the wheels can be heard."
       },
       "choices": [
         {
           "text": {
             "hu": "Kipillantasz az ablakon.",
-            "en": ""
+            "en": "Look out the window."
           },
           "nextId": 64
         }
@@ -1629,24 +1629,24 @@
       "id": 67,
       "title": {
         "hu": "Az udvari őrség",
-        "en": ""
+        "en": "The Royal Guard"
       },
       "text": {
         "hu": "Alighogy kiszállsz a hintóból, Mirena már melletted is terem, hogy ő segítse le Elenát.\n\n– Majd én, Gergely. Az udvarban jobb megvárni, amíg a hercegnő maga nyújtja a kezét.\n\nKözben két udvari őr közeledik felétek, akiknek hamar feltűnik a köpenyed alól előbukkanó különös öltözeted.\n\n– Ki vagy, idegen, és mit keresel a hercegnő mellett? – kérdezi gyanakodva az egyikük.\n\nÉppen válaszolni készülsz, amikor hátizsákod pántja lecsúszik a válladról. Ahogy utánakapsz, az őr azt hiszi, hogy fegyverért nyúlsz a köpenyed alá, és már rántja is elő a kardját.\n\n– Egy mozdulatot se, idegen!\n\nTársa is fegyvert ragad, Elena pedig rémülten figyeli, ahogy az ártatlan félreértésből egyre veszélyesebb helyzet alakul ki.",
-        "en": ""
+        "en": "No sooner have you stepped out of the carriage than Mirena appears beside you to help Elena down herself.\n\n“Allow me, Gergely. At court, it's best to wait until the princess offers her hand herself.”\n\nMeanwhile, two royal guards approach you, and they soon notice the unusual clothing visible beneath your cloak.\n\n“Who are you, stranger, and what are you doing with the princess?” one of them asks suspiciously.\n\nYou are about to answer when the strap of your backpack slips off your shoulder. As you reach to catch it, the guard thinks you are reaching beneath your cloak for a weapon and draws his sword.\n\n“Don't move, stranger!”\n\nHis companion also draws his weapon, and Elena watches in alarm as an innocent misunderstanding turns into an increasingly dangerous situation."
       },
       "choices": [
         {
           "text": {
             "hu": "Lassan felemeled az üres kezed.",
-            "en": ""
+            "en": "Slowly raise your empty hands."
           },
           "nextId": 69
         },
         {
           "text": {
             "hu": "Kardot rántasz.",
-            "en": ""
+            "en": "Draw your sword."
           },
           "nextId": 70,
           "requireFlag": 1
@@ -1657,17 +1657,17 @@
       "id": 68,
       "title": {
         "hu": "A hercegnő vendége",
-        "en": ""
+        "en": "The Princess's Guest"
       },
       "text": {
         "hu": "Amikor Elena a hintó ajtajából feléd nyújtja a kezét, megfogod, és lesegíted a kövezetre. A hercegnő kedves mosollyal fogadja a figyelmességedet.\n\n– Köszönöm, Gergely! Igazán örülök, hogy velünk tartottál.\n\nMég el sem engedte a kezed, amikor két udvari őr lép hozzátok. Egyikük meglepetten végigméri szokatlan öltözetedet, majd kérdőn a hercegnőre pillant.\n\n– Fenség, szabad tudnom, ki a kísérője?\n\n– Ő Gergely, a vendégem. Neki köszönhetjük, hogy épségben hazatértünk – feleli Elena, mire az őr arckifejezése is megenyhül.\n\n– Akkor üdvözöllek a Fellegvárban, vándor!\n\nAz őr tiszteletteljesen meghajol, majd intézkedik, hogy értesítsék a kapitányt a hercegnő érkezéséről.",
-        "en": ""
+        "en": "When Elena reaches out to you from the carriage door, you take her hand and help her down onto the paving stones. The princess greets your thoughtfulness with a warm smile.\n\n“Thank you, Gergely! I'm truly glad you came with us.”\n\nShe has not even released your hand when two royal guards approach. One looks over your unusual clothing in surprise, then glances questioningly at the princess.\n\n“Your Highness, may I ask who your companion is?”\n\n“This is Gergely, my guest. Thanks to him, we returned home unharmed,” Elena replies, and the guard's expression softens.\n\n“Then welcome to the Citadel, traveler!”\n\nThe guard bows respectfully, then arranges for the captain to be informed of the princess's arrival."
       },
       "choices": [
         {
           "text": {
             "hu": "Elenával várod meg a kapitányt.",
-            "en": ""
+            "en": "Wait for the captain with Elena."
           },
           "nextId": 71
         }
@@ -1677,17 +1677,17 @@
       "id": 69,
       "title": {
         "hu": "Üres kézzel",
-        "en": ""
+        "en": "Empty-Handed"
       },
       "text": {
         "hu": "Lassan felemeled mindkét kezed, hogy az őrök lássák, eszed ágában sincs fegyvert ragadni. Elena, látva, hogy nem akarsz harcolni, Mirena mellől az őrökhöz szól.\n\n– Tegyétek el a kardotokat! Ez az ember ma az életét kockáztatta értünk, ti pedig fegyverrel fogadjátok?\n\n– De fenség, mi csak… – próbál magyarázkodni az egyik őr.\n\n– A hercegnő igazat mond – szól közbe Mirena. – Mindannyian neki köszönhetjük az életünket.\n\nAz őrök erre zavartan egymásra néznek, majd visszateszik kardjukat a hüvelyükbe.\n\nElena, immár nyugodtabb hangon, arra kéri őket, hogy értesítsék a kapitányt.",
-        "en": ""
+        "en": "You slowly raise both hands so the guards can see you have no intention of drawing a weapon. Seeing that you do not wish to fight, Elena addresses the guards from beside Mirena.\n\n“Put away your swords! This man risked his life for us today, and you greet him with weapons?”\n\n“But Your Highness, we were only…” one guard tries to explain.\n\n“The princess speaks the truth,” Mirena interrupts. “We all owe him our lives.”\n\nThe guards exchange embarrassed looks, then return their swords to their scabbards.\n\nIn a calmer voice, Elena asks them to notify the captain."
       },
       "choices": [
         {
           "text": {
             "hu": "Leengeded a kezed, és megvárod a kapitányt.",
-            "en": ""
+            "en": "Lower your hands and wait for the captain."
           },
           "nextId": 71
         }
@@ -1697,17 +1697,17 @@
       "id": 70,
       "title": {
         "hu": "A kapitány hangja",
-        "en": ""
+        "en": "The Captain's Voice"
       },
       "text": {
         "hu": "Amint előrántod a kardodat, az őrök is harcra készen emelik fel fegyverüket. Elena ijedten kiált fel, ám mielőtt bárki támadásba lendülhetne, ismerős hang harsan fel az udvaron.\n\n– Elég legyen! Kardokat a hüvelybe!\n\nA hang irányába fordulva meglepetten pillantod meg Aldort, aki ezúttal nem egyszerű vándorként, hanem az udvari őrség kapitányának öltözetében közeledik felétek.\n\n– Gergely, fiam! Hát így kell viszontlátnunk egymást? – kérdezi az öreg, miközben az őrök értetlenül néznek össze.\n\n– Ismerem ezt az embert, nincs okotok fegyvert fogni rá.\n\nAldor aztán feléd fordul, és arcán megjelenik az erdőből már jól ismert, barátságos mosoly.\n\n– Te is tedd el a kardodat, fiam! Most már nincs szükséged rá.",
-        "en": ""
+        "en": "As soon as you draw your sword, the guards raise their weapons, ready to fight. Elena cries out in fright, but before anyone can attack, a familiar voice rings out across the courtyard.\n\n“Enough! Sheathe your swords!”\n\nTurning toward the voice, you are surprised to see Aldor approaching, this time dressed not as an ordinary traveler but as the captain of the royal guard.\n\n“Gergely, my boy! Is this how we meet again?” the old man asks as the guards exchange puzzled glances.\n\n“I know this man. You have no reason to draw weapons against him.”\n\nAldor then turns to you, and the friendly smile you remember from the forest appears on his face.\n\n“Put your sword away too, my boy! You don't need it anymore.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Visszacsúsztatod a kardodat a hüvelyébe.",
-            "en": ""
+            "en": "Slide your sword back into its scabbard."
           },
           "nextId": 71
         }
@@ -1717,24 +1717,24 @@
       "id": 71,
       "title": {
         "hu": "Aldor kapitány",
-        "en": ""
+        "en": "Captain Aldor"
       },
       "text": {
         "hu": "– Kapitány, várjuk a parancsát – szólal meg az egyik őr, mire az ősz szakállú férfi egyetlen intéssel visszaküldi őket az őrhelyükre.\n\nElena örömmel fordul hozzá.\n\n– Aldor, Gergely a vendégem. A Fellegvár bölcseinek segítségét keresi.\n\n– Valóban? – kérdezi a kapitány, miközben érdeklődve végigméri öltözetedet.\n\n– Apámnak mielőbb tudnia kell a történtekről. Kérlek, addig gondoskodj a vendégemről!\n\n– Bízd csak rám, fenség!\n\nElena hálás mosollyal búcsúzik tőled, majd Mirena társaságában elindul a palota felé. Aldor megvárja, amíg eltávolodnak, és csak ezután fordul hozzád.\n\n– Azt hiszem, fiam, jó helyre hozott téged a sors. Ha megengeded, szívesen segítek megtalálni a válaszokat, amelyekért idejöttél.",
-        "en": ""
+        "en": "“Captain, we await your orders,” one of the guards says, and with a single gesture the gray-bearded man sends them back to their posts.\n\nElena turns to him with delight.\n\n“Aldor, Gergely is my guest. He's seeking the help of the Citadel's scholars.”\n\n“Is that so?” the captain asks, looking over your clothing with interest.\n\n“My father needs to learn what happened as soon as possible. Please look after my guest until then!”\n\n“Leave him to me, Your Highness!”\n\nElena bids you farewell with a grateful smile and sets off toward the palace with Mirena. Aldor waits until they have moved away before turning to you.\n\n“I think fate has brought you to the right place, my boy. If you'll allow me, I'd be happy to help you find the answers you've come here for.”"
       },
       "choices": [
         {
           "text": {
             "hu": "„Miért akar segíteni nekem?”",
-            "en": ""
+            "en": "“Why do you want to help me?”"
           },
           "nextId": 72
         },
         {
           "text": {
             "hu": "„Akkor ezért mondtad azt az erdőben, hogy nem hagysz magamra?”",
-            "en": ""
+            "en": "“Is that why you told me in the forest that you wouldn't leave me alone?”"
           },
           "nextId": 73,
           "requireFlag": 1
@@ -1749,17 +1749,17 @@
       "id": 72,
       "title": {
         "hu": "Egy régi fogadalom",
-        "en": ""
+        "en": "An Old Vow"
       },
       "text": {
         "hu": "Kérdésed hallatán Aldor elgondolkodik, és mintha egy régi emlék elevenedne meg előtte, tekintete egy pillanatra a távolba réved.\n\n– Tudod, fiam, sok évvel ezelőtt találkoztam egy emberrel, aki egy másik világból érkezett Etnoxiába. Szegénynek fogalma sem volt arról, hová került, és nem volt senki, akihez segítségért fordulhatott volna.\n\nAz öreg hangjában némi szomorúságot vélsz felfedezni.\n\n– Akkor megfogadtam, hogy ha a sors még egyszer egy ilyen vándort sodor az utamba, nem hagyom magára.\n\nAldor rád emeli tekintetét, és barátságosan elmosolyodik.\n\n– Van benned valami ismerős, Gergely. Ahogy rád nézek, ő jut eszembe, és úgy érzem, most jött el az ideje, hogy beváltsam a fogadalmamat.",
-        "en": ""
+        "en": "At your question, Aldor grows thoughtful, and as if an old memory has come back to him, his gaze drifts into the distance for a moment.\n\n“You see, my boy, many years ago I met a man who had come to Etnoxia from another world. The poor fellow had no idea where he was, and there was no one he could turn to for help.”\n\nYou detect a trace of sadness in the old man's voice.\n\n“I vowed then that if fate ever brought such a traveler into my path again, I would not leave him alone.”\n\nAldor looks at you and smiles warmly.\n\n“There's something familiar about you, Gergely. When I look at you, I'm reminded of him, and I feel that the time has come to fulfill my vow.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Követed Aldort az árkád alatt.",
-            "en": ""
+            "en": "Follow Aldor beneath the arcade."
           },
           "nextId": 74
         }
@@ -1773,17 +1773,17 @@
       "id": 73,
       "title": {
         "hu": "Az erdőben adott szó",
-        "en": ""
+        "en": "A Promise Made in the Forest"
       },
       "text": {
         "hu": "Aldor elmosolyodik, amikor felidézed az erdőben folytatott beszélgetéseteket.\n\n– Örülök, hogy emlékszel rá, fiam! Látom, a tanácsaimat is megfogadtad – jegyzi meg elégedetten, miközben szemügyre veszi új köpenyedet és az oldaladon függő kardot.\n\n– Arra azért nem számítottam, hogy ilyen hamar viszontlátlak, arra pedig végképp nem, hogy a hercegnő társaságában érkezel.\n\nAz öreg jóízűen felnevet, majd barátságosan a válladra teszi a kezét.\n\n– Ahogy az erdőben is mondtam, számíthatsz rám. De most már igazán kíváncsi vagyok, mi minden történt veled, amióta elváltak útjaink.",
-        "en": ""
+        "en": "Aldor smiles when you recall your conversation in the forest.\n\n“I'm glad you remember it, my boy! I see you've followed my advice too,” he remarks approvingly as he examines your new cloak and the sword hanging at your side.\n\n“I certainly didn't expect to see you again so soon, and I definitely didn't expect you to arrive in the princess's company.”\n\nThe old man laughs heartily, then places a friendly hand on your shoulder.\n\n“As I told you in the forest, you can count on me. But now I'm truly curious to hear everything that's happened to you since we parted ways.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Követed Aldort az árkád alatt.",
-            "en": ""
+            "en": "Follow Aldor beneath the arcade."
           },
           "nextId": 74
         }
@@ -1793,17 +1793,17 @@
       "id": 74,
       "title": {
         "hu": "A kapitány vendége",
-        "en": ""
+        "en": "The Captain's Guest"
       },
       "text": {
         "hu": "Aldor int, hogy kövesd, és hamarosan magatok mögött hagyjátok a nyüzsgő udvart. A Fellegvár árkádjai alatt sétálva kíváncsian szemléled a körülötted magasodó épületeket.\n\n– Lesz még időd megcsodálni a Fellegvárat, fiam. Egyelőre azonban keressünk egy nyugodtabb helyet, ahol beszélgethetünk.\n\nA kapitány egy csendes folyosóról nyíló szobába vezet. A kandallóban vidáman pattog a tűz, a falak mentén könyvek, térképek és különféle fegyverek sorakoznak.\n\n– Hosszú napod lehetett. Mit szólnál egy korsó jó etnoxiai sörhöz?\n\nAldor két korsót helyez az asztalra, majd helyet foglal veled szemben.\n\n– Egészségedre, fiam! És üdvözöllek a Fellegvárban!\n\nÖsszekoccintjátok a korsókat. Hosszú idő óta először érzed úgy, hogy végre nyugodtan megpihenhetsz.",
-        "en": ""
+        "en": "Aldor beckons you to follow, and soon you leave the bustling courtyard behind. Walking beneath the Citadel's arcades, you curiously admire the buildings rising around you.\n\n“There'll be plenty of time to admire the Citadel, my boy. For now, let's find somewhere quieter where we can talk.”\n\nThe captain leads you into a room opening off a quiet corridor. A fire crackles cheerfully in the hearth, and books, maps, and various weapons line the walls.\n\n“You must have had a long day. How about a tankard of good Etnoxian ale?”\n\nAldor sets two tankards on the table and takes a seat opposite you.\n\n“To your health, my boy! And welcome to the Citadel!”\n\nYou clink your tankards together. For the first time in a long while, you feel that you can finally rest in peace."
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 75
         }
@@ -1817,17 +1817,17 @@
       "id": 75,
       "title": {
         "hu": "A világok közötti Fátyol",
-        "en": ""
+        "en": "The Veil Between Worlds"
       },
       "text": {
         "hu": "Miközben kortyolgattok a sörből, elmeséled Aldornak, hogyan üldöztek a saját világodban, és miként kerültél a különös, lebegő szirtekkel tarkított vidékre.\n\nA kapitány figyelmesen hallgat, időnként elgondolkodva bólint.\n\n– A világunkat más világoktól egy láthatatlan határ választja el, amelyet a bölcseink Fátyolnak neveznek. Időnként ez a határ meggyengül, és átjáró nyílik rajta. A régi krónikák több hozzád hasonló utazóról is említést tesznek.\n\nAldor belekortyol a sörébe.\n\n– Évszázadokkal ezelőtt még olyan tárgyak is előkerültek, amelyek eredetét a legnagyobb tudósaink sem tudták megmagyarázni. Néhányat közülük ma is itt, a Fellegvárban őriznek.\n\n– Hogy miért éppen téged ragadott magával a köd, arra nem tudom a választ. Az viszont aggasztó, hogy az utóbbi hetekben egyre több különös jelenségről érkezik jelentés.",
-        "en": ""
+        "en": "While you sip your ale, you tell Aldor how you were pursued in your own world and how you ended up in this strange land dotted with floating crags.\n\nThe captain listens attentively, occasionally nodding in thought.\n\n“Our world is separated from other worlds by an invisible boundary that our scholars call the Veil. From time to time, that boundary weakens and a gateway opens through it. The old chronicles mention several travelers like you.”\n\nAldor takes a sip of his ale.\n\n“Centuries ago, even objects were found whose origins our greatest scholars could not explain. Some of them are still kept here in the Citadel.”\n\n“I don't know why the mist chose to sweep you away in particular. What concerns me is that in recent weeks we've received more and more reports of strange phenomena.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 76
         }
@@ -1841,17 +1841,17 @@
       "id": 76,
       "title": {
         "hu": "Etnoxia népei",
-        "en": ""
+        "en": "The Peoples of Etnoxia"
       },
       "text": {
         "hu": "– Bizonyára feltűnt már, hogy Etnoxiát nem csupán emberek lakják – folytatja Aldor.\n\n– A tündék már akkor is itt éltek, amikor az emberek első települései még csak épülni kezdtek. Hosszú életük során olyan tudásra tesznek szert, amelyről mi, emberek, legfeljebb álmodhatunk. Kiváló gyógyítók, mágusok és az ősi hagyományok őrzői.\n\nA kapitány elmosolyodik.\n\n– A törpék egészen más természetűek. A hegyek mélyén hatalmas csarnokokat vájtak a sziklába. Mestereik olyan fegyvereket és páncélokat készítenek, amelyekért távoli vidékek uralkodói is vagyonokat fizetnének.\n\n– Rajtuk kívül számos más nép és különös teremtmény él még Etnoxiában. Vannak közöttük barátságosak, és olyanok is, amelyekkel jobb nem találkozni egy elhagyatott ösvényen.\n\n– Persze nem a származása tesz valakit jóvá vagy gonosszá. Ezt hosszú szolgálatom alatt megtanultam.",
-        "en": ""
+        "en": "“By now you must have noticed that Etnoxia is not inhabited by humans alone,” Aldor continues.\n\n“The elves were already living here when the first human settlements were only beginning to be built. In the course of their long lives, they acquire knowledge that we humans can only dream of. They are excellent healers, mages, and guardians of ancient traditions.”\n\nThe captain smiles.\n\n“Dwarves are quite different by nature. Deep within the mountains, they have carved enormous halls into the rock. Their master craftsmen make weapons and armor that rulers in distant lands would pay fortunes for.”\n\n“Many other peoples and strange creatures live in Etnoxia besides them. Some are friendly, while others are best not encountered on a deserted path.”\n\n“Of course, it isn't someone's ancestry that makes them good or evil. I've learned that over my long years of service.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 77
         }
@@ -1865,17 +1865,17 @@
       "id": 77,
       "title": {
         "hu": "A lebegő szirtek titka",
-        "en": ""
+        "en": "The Secret of the Floating Crags"
       },
       "text": {
         "hu": "– Gondolom, a lebegő szigetek is alaposan megleptek – jegyzi meg Aldor, miközben az ablak felé pillant.\n\n– A legendáink szerint Etnoxia egykor egészen másképp festett. Egy hatalmas, ősi mágikus esemény során egész sziklatömbök szakadtak ki a földből, és emelkedtek a magasba.\n\n– A tudósaink szerint a sziklák mélyén különleges ásványok találhatók, amelyek kapcsolatban állnak a világunkat átszövő mágikus erőkkel. Hogy pontosan miként működnek, azt még a legöregebb tündék sem tudják biztosan.\n\nA kapitány egy falra függesztett térképre mutat.\n\n– Néhány lebegő szirten települések és régi erődítmények állnak. Másokon évszázadok óta elhagyatott romok rejtőznek. Vannak olyan szigetek is, amelyekre emberemlékezet óta senki sem jutott fel.\n\n– Etnoxia még azok számára is tartogat meglepetéseket, akik egész életükben itt éltek.",
-        "en": ""
+        "en": "“I imagine the floating islands surprised you quite a bit too,” Aldor remarks, glancing toward the window.\n\n“According to our legends, Etnoxia once looked quite different. During a great, ancient magical event, entire masses of rock were torn from the earth and rose into the sky.”\n\n“Our scholars believe that special minerals lie deep within the rocks, connected to the magical forces that permeate our world. Not even the oldest elves know for certain exactly how they work.”\n\nThe captain points to a map hanging on the wall.\n\n“Some floating crags are home to settlements and old fortifications. Others conceal ruins that have been abandoned for centuries. There are even islands that no one in living memory has managed to reach.”\n\n“Etnoxia still holds surprises even for those who have lived here all their lives.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 78
         }
@@ -1889,17 +1889,17 @@
       "id": 78,
       "title": {
         "hu": "A Fellegvár öröksége",
-        "en": ""
+        "en": "The Citadel's Legacy"
       },
       "text": {
         "hu": "Aldor hátradől a székében, és büszkén végigtekint a szobán.\n\n– A Szirtek Fellegvára több évszázados múltra tekint vissza. Egykor az emberek, a tündék és a törpék közös erőfeszítésével épült, hogy védelmet nyújtson a völgy lakóinak.\n\n– Azóta kereskedők, kézművesek, tudósok és mágusok otthonává vált. Falain belül nemcsak a királyi palota található, hanem műhelyek, piacok, kertek, lakónegyedek és egy hatalmas könyvtár is.\n\n– Elena apja uralkodik a Fellegvár és a környező vidék felett. Magam már hosszú évek óta szolgálom a családját, és a hercegnőt is gyermekkorától ismerem.\n\nAz öreg arcán szeretetteljes mosoly jelenik meg.\n\n– Elena néha túlságosan is kíváncsi és vakmerő, de jó szíve van. Nagyon sokat jelent számomra, hogy ma megvédted őt és a társait.\n\nAldor hálásan feléd emeli a korsóját.",
-        "en": ""
+        "en": "Aldor leans back in his chair and looks proudly around the room.\n\n“The Citadel of the Crags has a history spanning several centuries. It was built through the combined efforts of humans, elves, and dwarves to provide shelter and protection for the people of the valley.”\n\n“Since then, it has become home to merchants, craftsmen, scholars, and mages. Within its walls stand not only the royal palace but also workshops, markets, gardens, residential districts, and an enormous library.”\n\n“Elena's father rules the Citadel and the surrounding lands. I've served his family for many years, and I've known the princess since childhood.”\n\nAn affectionate smile appears on the old man's face.\n\n“Elena can be a little too curious and reckless at times, but she has a good heart. It means a great deal to me that you protected her and her companions today.”\n\nAldor gratefully raises his tankard to you."
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 79
         }
@@ -1913,17 +1913,17 @@
       "id": 79,
       "title": {
         "hu": "Nyugtalan idők",
-        "en": ""
+        "en": "Troubled Times"
       },
       "text": {
         "hu": "A kapitány arca lassan elkomolyodik.\n\n– Sajnos mostanában egyre több gondunk akad a Fellegvár falain kívül. Megszaporodtak az útonállók támadásai, a kereskedők pedig olyan vidékekről is veszélyes teremtményekről számolnak be, ahol korábban biztonságosan közlekedhettek.\n\n– Még a szirt-sárkányok viselkedése is megváltozott. Ezek a hatalmas teremtmények általában elkerülik a lakott területeket, de az utóbbi időben szokatlanul közel merészkednek a településeinkhez.\n\nAldor egy pillanatra elhallgat.\n\n– Az őrséghez olyan híresztelések is eljutottak, hogy ismeretlen alakok járják a szurdok mélyét és az elhagyatott romokat. Egyelőre nem tudjuk, mennyi igaz ezekből.\n\n– És most még a hercegnő hintóját is megtámadták. Meg kell tudnunk, hogy egyszerű rablótámadás történt-e, vagy valaki szándékosan akarta megakadályozni Elena hazatérését.\n\n– Nem szeretem az ilyen véletlen egybeeséseket, fiam.",
-        "en": ""
+        "en": "The captain's expression gradually grows serious.\n\n“Unfortunately, we've been having more and more trouble beyond the walls of the Citadel lately. Attacks by highwaymen have increased, and merchants are reporting dangerous creatures in areas where they once traveled safely.”\n\n“Even the behavior of the crag dragons has changed. These enormous creatures usually avoid inhabited areas, but lately they've been venturing unusually close to our settlements.”\n\nAldor falls silent for a moment.\n\n“The guard has also heard rumors of unknown figures roaming the depths of the gorge and the abandoned ruins. We don't yet know how much truth there is to those rumors.”\n\n“And now the princess's carriage has been attacked as well. We must find out whether it was an ordinary robbery or whether someone deliberately tried to prevent Elena from returning home.”\n\n“I don't like coincidences of this sort, my boy.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 80
         }
@@ -1937,17 +1937,17 @@
       "id": 80,
       "title": {
         "hu": "A hazatérés reménye",
-        "en": ""
+        "en": "The Hope of Returning Home"
       },
       "text": {
         "hu": "Aldor leteszi a korsóját, és komoly, de barátságos tekintettel fordul feléd.\n\n– Ami pedig a hazatérésedet illeti, a Fellegvár könyvtárában őrzik az Összekötő Tekercseket. Ezek a világok közötti átjárókról szóló legrégebbi feljegyzéseink.\n\n– A bölcsek között vannak olyanok, akik egész életüket a Fátyol kutatásának szentelték. Thalion is jártas az ősi mágia tudományában. Biztos vagyok benne, hogy érdekelni fogja a történeted.\n\n– Egyvalamire azonban megkérlek. Egyelőre ne áruld el akárkinek, hogy egy másik világból érkeztél. Vannak, akik a hozzád hasonló utazókban nem segítségre szoruló embereket, hanem a hatalom és a gazdagság lehetőségét látják.\n\nA kapitány biztatóan elmosolyodik.\n\n– Nem ígérhetem, hogy könnyű lesz megtalálni a hazavezető utat. De amíg itt vagy, számíthatsz rám.\n\n– Addig pedig ki tudja? Talán még meg is kedveled a mi különös világunkat.",
-        "en": ""
+        "en": "Aldor sets down his tankard and turns to you with a serious but friendly expression.\n\n“As for your return home, the Citadel's library houses the Linking Scrolls. They contain our oldest records of gateways between worlds.”\n\n“Some of our scholars have devoted their entire lives to studying the Veil. Thalion is also well versed in the lore of ancient magic. I'm certain he'll be interested in your story.”\n\n“But I have one request. For now, don't tell just anyone that you've come from another world. Some people see travelers like you not as people in need of help, but as an opportunity for power and wealth.”\n\nThe captain smiles encouragingly.\n\n“I can't promise it will be easy to find the way home. But as long as you're here, you can count on me.”\n\n“And in the meantime, who knows? Perhaps you'll even grow fond of our strange world.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Köszönöm, Aldor, hogy mindezt elmesélted nekem! Megbocsátasz egy pillanatra? Merre találom a mosdót?",
-            "en": ""
+            "en": "Thank you, Aldor, for telling me all of this! Would you excuse me for a moment? Where can I find the privy?"
           },
           "nextId": 81
         }
@@ -1961,17 +1961,17 @@
       "id": 81,
       "title": {
         "hu": "Egy kis útbaigazítás",
-        "en": ""
+        "en": "A Few Directions"
       },
       "text": {
         "hu": "Aldor jóízűen felnevet, és a kiürült söröskorsódra pillant.\n\n– Úgy látom, az etnoxiai sör megtette a hatását!\n\nA kapitány az ajtó felé mutat.\n\n– A folyosó végén fordulj balra, aztán a második ajtó jobbra. Visszafelé csak kövesd ugyanezt az utat. Én addig gondoskodom róla, hogy ne maradjanak üresen a korsóink.\n\nMegköszönöd az útbaigazítást, felállsz az asztaltól, és kilépsz a folyosóra.",
-        "en": ""
+        "en": "Aldor laughs heartily and glances at your empty tankard.\n\n“It seems the Etnoxian ale has done its work!”\n\nThe captain points toward the door.\n\n“Turn left at the end of the corridor, then take the second door on the right. Just follow the same route back. In the meantime, I'll make sure our tankards don't stay empty.”\n\nYou thank him for the directions, rise from the table, and step into the corridor."
       },
       "choices": [
         {
           "text": {
             "hu": "Elindulsz a mellékhelyiség felé.",
-            "en": ""
+            "en": "Head toward the privy."
           },
           "nextId": 82
         }
@@ -1985,17 +1985,17 @@
       "id": 82,
       "title": {
         "hu": "Az egyforma ajtók",
-        "en": ""
+        "en": "Identical Doors"
       },
       "text": {
         "hu": "Aldor útbaigazítását követve hamarosan megtalálod a mellékhelyiséget.\n\nVisszafelé azonban elbizonytalanodsz. A Fellegvár vastag kőfalai között húzódó folyosók és a faragott faajtók megtévesztően hasonlítanak egymásra.\n\nAz egyik ajtó előtt megállsz. Úgy emlékszel, innen indultál néhány perccel ezelőtt.\n\nA szobából halk neszek szűrődnek ki. Arra gondolsz, hogy Aldor bizonyára éppen újratölti a korsókat.",
-        "en": ""
+        "en": "Following Aldor's directions, you soon find the privy.\n\nOn the way back, however, you grow uncertain. The corridors running between the Citadel's thick stone walls and their carved wooden doors look deceptively alike.\n\nYou stop in front of one door. As you recall, this is where you set out from a few minutes ago.\n\nFaint noises come from inside the room. You assume Aldor must be refilling the tankards."
       },
       "choices": [
         {
           "text": {
             "hu": "Lenyomod a kilincset és benyitsz a szobába.",
-            "en": ""
+            "en": "Press down the handle and open the door."
           },
           "nextId": 83
         }
@@ -2005,24 +2005,24 @@
       "id": 83,
       "title": {
         "hu": "A váratlan találkozás",
-        "en": ""
+        "en": "The Unexpected Encounter"
       },
       "text": {
         "hu": "Az ajtó kinyílik, ám a kapitány helyett egészen más látvány fogad.\n\nEgy hosszú, ezüsthajú tünde nő áll a szoba közepén. Éppen öltözködik, és egyelőre csak könnyű, világos fehérneműt visel.\n\nAz ajtó nyílására meglepetten feléd fordul. Smaragdzöld szeme elkerekedik, amikor megpillant téged.\n\n– Az ég szerelmére!\n\nMindketten döbbenten álltok egy pillanatig.",
-        "en": ""
+        "en": "The door opens, but instead of the captain, an entirely different sight greets you.\n\nA tall, silver-haired elven woman stands in the middle of the room. She is in the middle of getting dressed and is still wearing only light, pale undergarments.\n\nStartled by the opening door, she turns toward you. Her emerald-green eyes widen when she catches sight of you.\n\n“Heavens above!”\n\nYou both stand frozen in surprise for a moment."
       },
       "choices": [
         {
           "text": {
             "hu": "Zavartan elfordulsz, és bocsánatot kérsz.",
-            "en": ""
+            "en": "Turn away in embarrassment and apologize."
           },
           "nextId": 85
         },
         {
           "text": {
             "hu": "– Lyra?! – kiáltasz fel meglepetten, majd gyorsan elfordulsz.",
-            "en": ""
+            "en": "“Lyra?!” you exclaim in surprise, then quickly turn away."
           },
           "nextId": 84,
           "requireFlag": 2
@@ -2041,17 +2041,17 @@
       "id": 84,
       "title": {
         "hu": "Egy ismerős arc",
-        "en": ""
+        "en": "A Familiar Face"
       },
       "text": {
         "hu": "– Hát ismét találkoztunk, Gergely! – hallod Lyra meglepett hangját.\n\n– Ne haragudj, Lyra! A kapitány szobáját kerestem. Azt hittem, jó ajtón nyitok be.\n\nNéhány pillanatig csak a ruhák halk suhogását hallod.\n\n– Azt hiszem, kezdem megszokni, hogy mindig a legváratlanabb pillanatokban rontasz be hozzám – jegyzi meg Lyra.\n\nHangjából lassan eltűnik a kezdeti zavar, és halk nevetés váltja fel.\n\n– Legutóbb egy sárkány elől menekültél. Most mi üldöz? Egy korsó sör?\n\n– Ezúttal csak a folyosók tréfáltak meg – feleled zavartan.\n\n– Maradj még így egy pillanatig! Mindjárt elkészülök.",
-        "en": ""
+        "en": "“So we meet again, Gergely!” you hear Lyra say in surprise.\n\n“I'm so sorry, Lyra! I was looking for the captain's room. I thought I had the right door.”\n\nFor a few moments, you hear only the soft rustle of clothing.\n\n“I think I'm getting used to you bursting in on me at the most unexpected moments,” Lyra remarks.\n\nThe initial embarrassment gradually fades from her voice, replaced by soft laughter.\n\n“Last time you were running from a dragon. What's chasing you now? A tankard of ale?”\n\n“This time it was just the corridors playing a trick on me,” you reply awkwardly.\n\n“Stay like that for another moment! I'll be ready in a second.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Türelmesen megvárod, amíg Lyra felöltözik.",
-            "en": ""
+            "en": "Wait patiently for Lyra to get dressed."
           },
           "nextId": 88
         }
@@ -2065,17 +2065,17 @@
       "id": 85,
       "title": {
         "hu": "Egy kínos félreértés",
-        "en": ""
+        "en": "An Awkward Misunderstanding"
       },
       "text": {
         "hu": "A tünde kissé megszeppenve közelebb lép hozzád. Ruháját még mindig maga előtt tartja, miközben kíváncsian a szemedbe néz.\n\n– Ki vagy te, kedves idegen?\n\n– Ezer bocsánat! Nem akartalak megzavarni. Aldor kapitány szobáját keresem, és eltévesztettem az ajtót.\n\nZavartan hátat fordítasz neki.\n\nNéhány pillanatig csend honol a szobában, majd a tünde halkan felnevet.\n\n– Bevallom, nem egészen ilyen látogatóra számítottam.\n\n– Tényleg nagyon sajnálom. Már itt sem vagyok.\n\nÉppen az ajtó kilincséért nyúlsz, amikor a tünde ismét megszólal.\n\n– Várj csak! Azt mondtad, Aldor kapitányt keresed?",
-        "en": ""
+        "en": "Somewhat taken aback, the elf steps closer to you. She is still holding her clothes in front of herself as she looks curiously into your eyes.\n\n“Who are you, dear stranger?”\n\n“A thousand apologies! I didn't mean to disturb you. I'm looking for Captain Aldor's room, and I got the wrong door.”\n\nEmbarrassed, you turn your back to her.\n\nSilence fills the room for a few moments, then the elf chuckles softly.\n\n“I must admit, this isn't quite the sort of visitor I was expecting.”\n\n“I really am terribly sorry. I'll be on my way.”\n\nYou are just reaching for the door handle when the elf speaks again.\n\n“Wait a moment! Did you say you were looking for Captain Aldor?”"
       },
       "choices": [
         {
           "text": {
             "hu": "– Igen, a vendége vagyok.",
-            "en": ""
+            "en": "“Yes, I'm his guest.”"
           },
           "nextId": 86
         }
@@ -2089,17 +2089,17 @@
       "id": 86,
       "title": {
         "hu": "A különös idegen",
-        "en": ""
+        "en": "The Unusual Stranger"
       },
       "text": {
         "hu": "– Most már megfordulhatsz – szólal meg a tünde lágy hangon.\n\nÓvatosan visszafordulsz. A nő időközben felöltözött, hosszú, ezüstszínű haja lazán omlik a vállára.\n\nSzemügyre veszi a köpenyed alól előbukkanó különös ruházatodat, majd kíváncsian a szemedbe néz.\n\n– Aldor vendége vagy? Akkor bizonyára érdekes ember lehetsz. A kapitány nem akárkit fogad a vendégévé.\n\nEgy pillanatra elhallgat, majd bájosan elmosolyodik.\n\n– Bár be kell vallanom, ennél különösebb bemutatkozásban már jó ideje nem volt részem.\n\nTekintete egy pillanattal tovább időzik rajtad, mint amennyit az egyszerű kíváncsiság indokolna.\n\n– Nos, ha már ilyen váratlanul megismerkedtünk, elárulod nekem a nevedet?",
-        "en": ""
+        "en": "“You can turn around now,” the elf says softly.\n\nYou cautiously turn back. The woman has finished dressing, and her long silver hair falls loosely over her shoulders.\n\nShe examines the unusual clothing visible beneath your cloak, then looks into your eyes with curiosity.\n\n“You're Aldor's guest? Then you must be an interesting man. The captain doesn't invite just anyone to be his guest.”\n\nShe pauses briefly, then smiles charmingly.\n\n“Though I have to admit, it's been quite some time since I've had an introduction quite like this.”\n\nHer gaze lingers on you a moment longer than simple curiosity would warrant.\n\n“Well, now that we've met so unexpectedly, will you tell me your name?”"
       },
       "choices": [
         {
           "text": {
             "hu": "– Gergelynek hívnak. És még egyszer bocsánatot kérek.",
-            "en": ""
+            "en": "“My name is Gergely. And once again, I'm sorry.”"
           },
           "nextId": 87
         }
@@ -2109,17 +2109,17 @@
       "id": 87,
       "title": {
         "hu": "A tünde bemutatkozása",
-        "en": ""
+        "en": "The Elf Introduces Herself"
       },
       "text": {
         "hu": "– Gergely… Igazán különös név – ismétli meg a tünde mosolyogva.\n\n– Engem Lyrának hívnak. Gyógyító vagyok, és többnyire a vízesések közelében, az erdőben élek. Most azonban néhány napra a Fellegvárba kellett jönnöm.\n\nLyra ismét szemügyre veszi a ruházatodat.\n\n– Én már két évszázada járom ezt a vidéket, de ilyen öltözékkel még nem találkoztam. Azt hiszem, érdekes történeted lehet.\n\n– Valóban nem innen származom – feleled. – Egy másik világból érkeztem, és a Fellegvár bölcseinek segítségét keresem.\n\nLyra arca enyhén elpirul.\n\n– Egy világjáró? Akkor már értem, miért vett a pártfogásába Aldor.\n\nA tünde kacéran elmosolyodik.\n\n– Azt hiszem, Gergely, lesz még miről beszélgetnünk.\n\nKissé játékosan még hozzáteszi:\n\n– Legközelebb azonban kopogj!",
-        "en": ""
+        "en": "“Gergely… What an unusual name,” the elf repeats with a smile.\n\n“My name is Lyra. I'm a healer, and I usually live in the forest near the waterfalls. But I've had to come to the Citadel for a few days.”\n\nLyra examines your clothing again.\n\n“I've been traveling these lands for two centuries, yet I've never encountered clothing like yours. I imagine you have an interesting story.”\n\n“I'm not from around here,” you reply. “I've come from another world, and I'm seeking the help of the Citadel's scholars.”\n\nLyra blushes slightly.\n\n“A worldwalker? Now I understand why Aldor has taken you under his wing.”\n\nThe elf gives you a flirtatious smile.\n\n“I think we'll have a great deal to talk about, Gergely.”\n\nThen she adds playfully:\n\n“But next time, knock!”"
       },
       "choices": [
         {
           "text": {
             "hu": "Elmosolyodsz, és megígéred, hogy legközelebb kopogni fogsz.",
-            "en": ""
+            "en": "Smile and promise to knock next time."
           },
           "nextId": 88
         }
@@ -2129,17 +2129,17 @@
       "id": 88,
       "title": {
         "hu": "Egy kellemes találkozás",
-        "en": ""
+        "en": "A Pleasant Encounter"
       },
       "text": {
         "hu": "Lyra megigazítja a ruháját, majd meleg tekintettel fordul feléd.\n\n– Remélem, nem csupán azért maradsz emlékezetes számomra, mert ilyen ügyesen téveszted el az ajtókat.\n\nMindketten elnevetitek magatokat.\n\n– Egyébként az utóbbi időben gyakrabban kell a Fellegvárba jönnöm. A bölcsekkel közösen vizsgálunk néhány különös jelenséget, amelyek a völgyben történtek. Talán a te érkezésed is összefügg velük.\n\n– De erről majd nyugodtabb körülmények között beszélgetünk.\n\nLyra az ajtóhoz lép, és végigmutat a folyosón.\n\n– Aldor szobája két ajtóval arrébb van, balra. Most már biztosan megtalálod.\n\nMielőtt kilépnél, még egyszer feléd fordul.\n\n– Örülök, hogy találkoztunk, Gergely. Még ha kissé szokatlan módon is.",
-        "en": ""
+        "en": "Lyra adjusts her dress and turns to you with a warm gaze.\n\n“I hope I won't remember you solely for your remarkable ability to find the wrong door.”\n\nYou both burst out laughing.\n\n“As it happens, I've been coming to the Citadel more often lately. The scholars and I are investigating a few unusual phenomena that have occurred in the valley. Perhaps your arrival is connected to them as well.”\n\n“But we'll discuss that under calmer circumstances.”\n\nLyra steps to the door and gestures down the corridor.\n\n“Aldor's room is two doors farther down, on the left. You're sure to find it now.”\n\nBefore you step out, she turns toward you once more.\n\n“I'm glad we met, Gergely, even if it was in rather unusual circumstances.”"
       },
       "choices": [
         {
           "text": {
             "hu": "– Én is örülök, Lyra. Remélem, hamarosan ismét találkozunk!",
-            "en": ""
+            "en": "“I'm glad too, Lyra. I hope we'll meet again soon!”"
           },
           "nextId": 89
         }
@@ -2153,17 +2153,17 @@
       "id": 89,
       "title": {
         "hu": "A kapitány tréfája",
-        "en": ""
+        "en": "The Captain's Joke"
       },
       "text": {
         "hu": "Ezúttal gondosan ellenőrzöd, melyik ajtó előtt állsz, és mielőtt benyitnál, még kopogsz is.\n\n– Gyere csak, fiam! – hallatszik Aldor hangja.\n\nBelépsz a szobába. A kapitány már az asztalnál ül, előtte két frissen megtöltött söröskorsóval.\n\n– Már azt hittem, eltévedtél a Fellegvárban!\n\n– Majdnem – feleled, miközben visszaülsz a helyedre.\n\nAldor kíváncsian végigmér.\n\n– Valami történt?\n\n– Mondjuk úgy, hogy mostantól minden ajtón kopogni fogok.\n\nAz öreg egy pillanatig értetlenül néz rád, majd harsány nevetésben tör ki.\n\n– Helyes, fiam! Látom, máris kezdesz beletanulni az udvari életbe!",
-        "en": ""
+        "en": "This time, you carefully check which door you are standing in front of, and you even knock before opening it.\n\n“Come in, my boy!” Aldor's voice calls.\n\nYou enter the room. The captain is already sitting at the table, with two freshly filled tankards in front of him.\n\n“I was beginning to think you'd gotten lost in the Citadel!”\n\n“Almost,” you reply as you sit back down.\n\nAldor looks you over with curiosity.\n\n“Did something happen?”\n\n“Let's just say I'll be knocking on every door from now on.”\n\nThe old man looks at you in puzzlement for a moment, then bursts into hearty laughter.\n\n“Good, my boy! I see you're already getting the hang of life at court!”"
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 90
         }
@@ -2177,17 +2177,17 @@
       "id": 90,
       "title": {
         "hu": "Váratlan látogató",
-        "en": ""
+        "en": "An Unexpected Visitor"
       },
       "text": {
         "hu": "Éppen a korsódért nyúlsz, amikor halk kopogás hallatszik az ajtó felől.\n\n– Szabad! – kiáltja Aldor.\n\nAz ajtó kitárul, és Elena hercegnő lép be a szobába. Úgy tűnik, időközben átöltözött. Korábbi utazóruháját egy elegáns, aranyszálakkal hímzett, tűzpiros ruhára cserélte. Hullámos barna haja lágyan omlik a vállára, nyakában finoman megcsillan egy arany ékszer.\n\nEgy pillanatra még a korsóról is megfeledkezel.\n\n– Meseszép…\n\nCsak akkor döbbensz rá, hogy hangosan is kimondtad, amit gondoltál, amikor Elena meglepetten rád pillant.\n\nA hercegnő arca enyhén elpirul, ajkán pedig bájos mosoly jelenik meg.\n\nAldor szórakozottan néz hol rád, hol a hercegnőre, majd széles mosollyal belekortyol a sörébe.",
-        "en": ""
+        "en": "You are just reaching for your tankard when a soft knock comes from the door.\n\n“Come in!” Aldor calls.\n\nThe door opens wide and Princess Elena steps into the room. She appears to have changed in the meantime. Her traveling clothes have been replaced by an elegant, fiery-red dress embroidered with gold thread. Her wavy brown hair falls softly over her shoulders, and a piece of gold jewelry gleams gently at her neck.\n\nFor a moment, you even forget about your tankard.\n\n“Absolutely beautiful…”\n\nOnly when Elena looks at you in surprise do you realize that you have spoken your thoughts aloud.\n\nThe princess's cheeks color slightly, and a charming smile appears on her lips.\n\nAldor looks from you to the princess in amusement, then takes a sip of his ale with a broad grin."
       },
       "choices": [
         {
           "text": {
             "hu": "Zavartan felállsz, hogy üdvözöld a hercegnőt.",
-            "en": ""
+            "en": "Rise awkwardly to greet the princess."
           },
           "nextId": 91
         }
@@ -2201,17 +2201,17 @@
       "id": 91,
       "title": {
         "hu": "Királyi meghívás",
-        "en": ""
+        "en": "A Royal Invitation"
       },
       "text": {
         "hu": "Elena kissé elpirul, majd zavart mosollyal pillant rád.\n\n– Gergely, kérem, ne hozzon zavarba!\n\nEbben a pillanatban Mirena is megérkezik. Elena megkönnyebbülten sóhajt fel.\n\n– Még szerencse, hogy ezt nem hallotta! – jegyzi meg halkan, majd zavart mosollyal folytatja.\n\n– Egyébként éppen magát kerestem – folytatja Elena. – Édesapám már értesült arról, mi történt az erdőben. Személyesen szeretné megköszönni, hogy a segítségünkre sietett, és természetesen méltó jutalomban is szeretné részesíteni.\n\nAldor elégedetten bólint.\n\n– Úgy látom, fiam, ma még a királyi udvarban is szerencséd lesz!",
-        "en": ""
+        "en": "Elena blushes slightly and looks at you with an embarrassed smile.\n\n“Gergely, please don't embarrass me!”\n\nJust then, Mirena arrives as well. Elena sighs with relief.\n\n“Fortunately, she didn't hear that!” she remarks softly, then continues with a sheepish smile.\n\n“In fact, I was looking for you,” Elena continues. “My father has already learned what happened in the forest. He would like to thank you personally for coming to our aid, and of course he wishes to reward you as you deserve.”\n\nAldor nods with satisfaction.\n\n“It seems, my boy, that fortune will favor you at the royal court today as well!”"
       },
       "choices": [
         {
           "text": {
             "hu": "Követed Elenát a királyi trónterembe.",
-            "en": ""
+            "en": "Follow Elena to the royal throne room."
           },
           "nextId": 92
         }
@@ -2225,17 +2225,17 @@
       "id": 92,
       "title": {
         "hu": "A király előtt",
-        "en": ""
+        "en": "Before the King"
       },
       "text": {
         "hu": "A monumentális ajtók kitárulnak előttetek, és beléptek a Fellegvár királyi tróntermébe.\n\nA magas kőoszlopok között mélykék zászlók függnek, a hosszú bordó szőnyeg pedig egyenesen a királyi trónhoz vezet.\n\nElena és Mirena társaságában, Aldor kíséretében közelítesz az emelvényhez. A trónon egy méltóságteljes, őszülő uralkodó ül, mellette pedig ismerős alakot pillantasz meg: Thaliont, az udvari mágust.\n\n– Isten hozott a Fellegvárban, Gergely! – szólít meg a király. – Sokat hallottam már rólad, pedig még csak ma érkeztél közénk.\n\nTisztelettel meghajolsz az uralkodó előtt.",
-        "en": ""
+        "en": "The monumental doors swing open before you, and you enter the Citadel's royal throne room.\n\nDeep blue banners hang between the tall stone columns, and a long burgundy carpet leads straight to the royal throne.\n\nIn the company of Elena and Mirena, escorted by Aldor, you approach the dais. A dignified, graying ruler sits on the throne, and beside him you recognize a familiar figure: Thalion, the court mage.\n\n“Welcome to the Citadel, Gergely!” the king addresses you. “I've already heard a great deal about you, though you only arrived among us today.”\n\nYou bow respectfully before the ruler."
       },
       "choices": [
         {
           "text": {
             "hu": "– Megtiszteltetés számomra, felség!",
-            "en": ""
+            "en": "“It is an honor, Your Majesty!”"
           },
           "nextId": 93,
           "effects": {
@@ -2252,17 +2252,17 @@
       "id": 93,
       "title": {
         "hu": "Egy ismerős gyógyító",
-        "en": ""
+        "en": "A Familiar Healer"
       },
       "text": {
         "hu": "– Mielőtt hozzákezdenénk, még várunk valakit – mondja a király.\n\nA trónterem ajtaja ismét kinyílik, és egy ezüsthajú, zöld ruhába öltözött tünde lép be rajta.\n\nLyra elegáns léptekkel közelít felétek, karjában gondosan összehajtogatott ruházattal. Amikor megpillant, meleg mosoly jelenik meg az arcán.\n\n– Úgy látom, Gergely, ezúttal a megfelelő ajtón sikerült bejönnöd!\n\nAldor jóízűen felnevet, Elena pedig kíváncsian pillant rátok.\n\n– Hoztam neked valamit – folytatja Lyra. – Úgy gondoltam, ideje lenne, hogy olyan öltözéked legyen, amely jobban illik ehhez a világhoz.\n\nEgy finoman megmunkált, fekete tünde bőrkabátot, hozzá illő nadrágot és csizmát nyújt át neked. A ruházat egyszerre elegáns és könnyű, mégis rendkívül ellenállónak tűnik.\n\n– És még valami!\n\nLyra egy apró, ezüstszínű levélmintával díszített bőrerszényt vesz elő.\n\n– Ez egy varázserszény. Ne tévesszen meg a mérete! Minden elfér benne, amit abban a hátizsákban magaddal cipelsz, és még a súlyukat sem kell érezned.\n\nHálásan megköszönöd az ajándékokat. Miután magadra öltötted az új ruházatot, hátizsákod tartalmát áthelyezed a varázserszénybe, amelyet az öved jobb oldalára erősítesz.\n\nLyra elégedett mosollyal tekint végig rajtad.\n\n– Nos, így már sokkal inkább közénk illesz!\n\nEzután elfoglalja helyét melletted, majd tisztelettel meghajol az uralkodó előtt.",
-        "en": ""
+        "en": "“Before we begin, we are still waiting for someone,” the king says.\n\nThe throne room doors open once more, and a silver-haired elf dressed in green enters.\n\nLyra approaches with graceful steps, carrying carefully folded clothing in her arms. When she sees you, a warm smile appears on her face.\n\n“I see you've managed to come through the right door this time, Gergely!”\n\nAldor laughs heartily, and Elena looks at you both with curiosity.\n\n“I've brought you something,” Lyra continues. “I thought it was time you had clothing better suited to this world.”\n\nShe hands you a finely crafted black elven leather coat, with matching trousers and boots. The outfit is both elegant and light, yet appears remarkably durable.\n\n“And one more thing!”\n\nLyra produces a small leather pouch decorated with a silver leaf design.\n\n“This is an enchanted pouch. Don't let its size fool you! It can hold everything you've been carrying in that backpack, and you won't even feel the weight.”\n\nYou thank her gratefully for the gifts. Once you have put on your new clothes, you transfer the contents of your backpack into the enchanted pouch and fasten it to the right side of your belt.\n\nLyra looks you over with a satisfied smile.\n\n“Well, now you look much more like one of us!”\n\nShe then takes her place beside you and bows respectfully to the ruler."
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 94,
           "effects": {
@@ -2279,17 +2279,17 @@
       "id": 94,
       "title": {
         "hu": "A kovácsmester titka",
-        "en": ""
+        "en": "The Blacksmith's Secret"
       },
       "text": {
         "hu": "Nehéz léptek visszhangzanak a csarnokban.\n\nMeglepetten ismered fel a közeledő alakot: a törpe kovácsmester az, akitől a kardodat kaptad.\n\nEzúttal azonban nem kovácskötényt visel, hanem harcra alkalmas felszerelést, és egy tekintélyes harci kalapácsot, valamint egy hatalmas pajzsot hord magával.\n\n– No lám, hát bevált a kardom, emberfiú? – kérdezi széles vigyorral.\n\n– Úgy látom, már ismeritek egymást – jegyzi meg a király elégedetten. – Kovácsmesterünk nemcsak a fém megmunkálásában jeleskedik. Kevés olyan harcost ismerek, akit szívesebben tudnék magam mellett egy csatában.\n\nA törpe büszkén kihúzza magát, majd ismét feléd fordul.\n\n– Hallottam, milyen bátran harcoltál a hercegnő védelmében. Úgy gondoltam, megérdemelsz valamit a műhelyem legkiválóbb darabjai közül.\n\nBorin egy gondosan megmunkált kardot nyújt át neked, amelyhez fekete bőrrel borított kardhüvely és hozzá illő fegyveröv tartozik. A felszerelés színe és kidolgozása tökéletesen illik a Lyrától kapott öltözékedhez, mintha csak összebeszéltek volna a tündével.\n\nBorin büszkén folytatja:\n\n– Kiváló acélból kovácsoltam. Könnyű, erős, és olyan éle van, amilyet csak egy törpe kovácsmester képes készíteni!\n\nÓvatosan kihúzod a kardot a hüvelyéből. A penge ezüstösen csillan meg a trónterem fényében. Már az első pillanatban érzed, milyen tökéletes az egyensúlya.\n\nHálásan megköszönöd az ajándékot, majd az új fegyverövet magadra erősíted, és a Lyrától kapott varázserszényt is áthelyezed rá. Korábbi kardodat és felszerelésedet gondosan elteszed a varázserszénybe.\n\n– Viseld becsülettel, emberfiú! – mondja Borin elégedetten, majd elfoglalja helyét a társaságban.",
-        "en": ""
+        "en": "Heavy footsteps echo through the hall.\n\nTo your surprise, you recognize the approaching figure: it is the dwarven master blacksmith who gave you your sword.\n\nThis time, however, he wears battle-ready gear instead of his blacksmith's apron, and carries an imposing war hammer and an enormous shield.\n\n“Well now, did my sword serve you well, young human?” he asks with a broad grin.\n\n“I see you already know one another,” the king remarks with satisfaction. “Our master blacksmith excels at more than working metal. There are few warriors I would rather have at my side in battle.”\n\nThe dwarf straightens proudly, then turns back to you.\n\n“I heard how bravely you fought to protect the princess. I thought you deserved something from among the finest pieces in my workshop.”\n\nBorin presents you with a carefully crafted sword, complete with a black leather-covered scabbard and a matching sword belt. The color and craftsmanship of the equipment perfectly complement the outfit Lyra gave you, as though he and the elf had planned it together.\n\nBorin continues proudly:\n\n“I forged it from the finest steel. It's light, strong, and has an edge only a dwarven master blacksmith could craft!”\n\nYou carefully withdraw the sword from its scabbard. The blade gleams silver in the light of the throne room. From the very first moment, you can feel how perfectly balanced it is.\n\nYou gratefully thank him for the gift, fasten your new sword belt, and attach Lyra's enchanted pouch to it. You carefully put your old sword and equipment into the enchanted pouch.\n\n“Wear it with honor, young human!” Borin says with satisfaction, then takes his place among the company."
       },
       "choices": [
         {
           "text": {
             "hu": "Tovább",
-            "en": ""
+            "en": "Continue"
           },
           "nextId": 95,
           "effects": {
@@ -2308,17 +2308,17 @@
       "id": 95,
       "title": {
         "hu": "A király jutalma",
-        "en": ""
+        "en": "The King's Reward"
       },
       "text": {
         "hu": "A király felemelkedik trónjáról.\n\n– Gergely, bár idegenként érkeztél birodalmunkba, máris bizonyítottad bátorságodat és önzetlenségedet. Megmentetted a lányomat és útitársait, ezért királyságom hálával tartozik neked.\n\nAz uralkodó Thalion felé fordul.\n\n– Öreg barátom, kérlek, részesítsd vendégünket a Fellegvár mágikus áldásában!\n\nThalion rád emeli tekintetét, és felemeli varázsbotját.\n\nMeleg, aranyló fény vesz körül. Érzed, ahogy tested megtelik erővel, fáradtságod enyhül, és érzékeid kiélesednek.\n\nA kardod pengéjén ősi mágikus rúnák rajzolódnak ki.\n\nAmikor a fény elhalványul, már tudod, hogy valami megváltozott benned.",
-        "en": ""
+        "en": "The king rises from his throne.\n\n“Gergely, though you came to our realm as a stranger, you have already proven your courage and selflessness. You saved my daughter and her traveling companions, and for that, my kingdom owes you its gratitude.”\n\nThe ruler turns to Thalion.\n\n“My old friend, please bestow the magical blessing of the Citadel upon our guest!”\n\nThalion looks at you and raises his magical staff.\n\nA warm, golden light surrounds you. You feel strength filling your body, your weariness fading, and your senses sharpening.\n\nAncient magical runes appear along the blade of your sword.\n\nWhen the light fades, you know that something within you has changed."
       },
       "choices": [
         {
           "text": {
-            "hu": "– Köszönöm, felség! Köszönöm, Thalion!",
-            "en": ""
+            "hu": "Köszönöm, felség! Köszönöm, Thalion!",
+            "en": "Thank you, Your Majesty! Thank you, Thalion!"
           },
           "nextId": 96
         }
@@ -2332,17 +2332,17 @@
       "id": 96,
       "title": {
         "hu": "A király küldetése",
-        "en": ""
+        "en": "The King's Quest"
       },
       "text": {
         "hu": "A király visszaül trónjára, arca azonban komolyabbá válik.\n\n– Van még valami, amiről beszélnünk kell.\n\n– Az utóbbi hetekben nyugtalanító hírek érkeztek a szurdok mélyéről. A sárkányok viselkedése megváltozott, az utazókat egyre több támadás éri, és az ősi romok környékén különös mágikus jelenségeket figyeltek meg.\n\nThalion komoran bólint.\n\n– Nem zárhatjuk ki, hogy mindez összefüggésben áll a Fátyol változásaival.\n\n– Szeretném, ha utánajárnátok ezeknek az eseményeknek – folytatja a király. – Aldor tapasztalata, Lyra gyógyító tudása és kovácsmesterünk harci ereje kiváló alapot biztosít ehhez a küldetéshez.\n\nAz uralkodó egyenesen rád tekint.\n\n– Gergely, talán éppen ez az út segíthet megértened azt is, miért kerültél a világunkba. Szívesen venném, ha csatlakoznál hozzájuk.",
-        "en": ""
+        "en": "The king sits back on his throne, but his expression turns more serious.\n\n“There is something else we must discuss.”\n\n“In recent weeks, disturbing news has come from the depths of the gorge. The dragons' behavior has changed, travelers are being attacked more frequently, and unusual magical phenomena have been observed around the ancient ruins.”\n\nThalion nods grimly.\n\n“We cannot rule out the possibility that all of this is connected to changes in the Veil.”\n\n“I would like you to investigate these events,” the king continues. “Aldor's experience, Lyra's knowledge of healing, and our master blacksmith's prowess in battle provide an excellent foundation for this quest.”\n\nThe ruler looks directly at you.\n\n“Gergely, perhaps this very journey will also help you understand why you came to our world. I would be pleased if you joined them.”"
       },
       "choices": [
         {
           "text": {
-            "hu": "– Megtiszteltetés számomra, felség. Vállalom a küldetést!",
-            "en": ""
+            "hu": "Megtiszteltetés számomra, felség. Vállalom a küldetést!",
+            "en": "It is an honor, Your Majesty. I accept the quest!"
           },
           "nextId": 97
         }
@@ -2356,17 +2356,17 @@
       "id": 97,
       "title": {
         "hu": "Indulás előtt",
-        "en": ""
+        "en": "Before Departure"
       },
       "text": {
         "hu": "– Helyes! – mondja elégedetten a király. – Akkor holnap hajnalban útnak indulhattok.\n\nAldor barátságosan a válladra teszi a kezét.\n\n– Úgy látszik, fiam, még sok kaland vár ránk együtt!\n\nA kovácsmester megemeli kalapácsát.\n\n– Remélem, nem csak sétálgatni fogunk!\n\nLyra mosolyogva csóválja a fejét.\n\n– Valakinek majd a sebesüléseiteket is el kell látnia.\n\nA társaság lassan készülődni kezd, Elena azonban még odalép hozzád.\n\n– Gergely, várjon egy pillanatot! Szeretnék még adni magának valamit.",
-        "en": ""
+        "en": "“Excellent!” the king says with satisfaction. “Then you may set out tomorrow at dawn.”\n\nAldor places a friendly hand on your shoulder.\n\n“It seems, my boy, that many more adventures await us together!”\n\nThe master blacksmith raises his hammer.\n\n“I hope we won't just be going for a stroll!”\n\nLyra shakes her head with a smile.\n\n“Someone will have to tend to your wounds, after all.”\n\nThe company gradually begins making preparations, but Elena takes a moment to approach you.\n\n“Gergely, please wait a moment! I'd like to give you something else.”"
       },
       "choices": [
         {
           "text": {
             "hu": "Kíváncsian Elena felé fordulsz.",
-            "en": ""
+            "en": "Turn toward Elena with curiosity."
           },
           "nextId": 100
         }
@@ -2376,11 +2376,11 @@
       "id": 100,
       "title": {
         "hu": "A hercegnő ajándéka",
-        "en": ""
+        "en": "The Princess's Gift"
       },
       "text": {
         "hu": "Elena egy apró, aranyszínű folyadékkal teli, finoman megmunkált üvegcsét nyújt feléd.\n\n– Ez egy különleges királyi elixír. Erőt, kitartást és életerőt kölcsönöz annak, aki elfogyasztja.\n\nA hercegnő gyengéden elmosolyodik.\n\n– Szeretném, ha elfogadná tőlem. És kérem, vigyázzon magára! Szeretném még viszontlátni.\n\nMegköszönöd az ajándékot, majd elfogyasztod az elixírt. Kellemes melegség járja át testedet, és minden korábbinál erősebbnek érzed magad.\n\nNéhány órával ezelőtt még egy ismeretlen világ erdejében próbáltál életben maradni. Most pedig barátokra, szövetségesekre és új célra találtál.\n\nEtnoxia világában az igazi kaland még csak most kezdődik.\n\nAZ ELSŐ FEJEZET VÉGE",
-        "en": ""
+        "en": "Elena offers you a small, delicately crafted glass vial filled with a golden liquid.\n\n“This is a special royal elixir. It grants strength, endurance, and vitality to whoever drinks it.”\n\nThe princess smiles gently.\n\n“I would like you to accept it from me. And please, take care of yourself! I would like to see you again.”\n\nYou thank her for the gift and drink the elixir. A pleasant warmth spreads through your body, and you feel stronger than ever before.\n\nOnly a few hours ago, you were trying to survive in the forest of an unfamiliar world. Now, you have found friends, allies, and a new purpose.\n\nIn the world of Etnoxia, the real adventure is only just beginning.\n\nEND OF CHAPTER ONE"
       },
       "choices": [
         {

@@ -6,7 +6,7 @@
       "id": 9999990,
       "title": {
         "hu": "A folytatás készül",
-        "en": ""
+        "en": "The Next Chapter Is in the Making"
       },
       "text": {
         "hu": "",
@@ -18,11 +18,11 @@
       "id": 9999998,
       "title": {
         "hu": "A kaland, amely el sem kezdődött",
-        "en": ""
+        "en": "The Adventure That Never Began"
       },
       "text": {
         "hu": "Úgy döntöttél, nem lépsz be Etnoxia világába. A lebegő szigetek, az ősi titkok és a rád váró kalandok ezúttal felfedezetlenek maradnak.\n\nA világok közötti átjáró lassan bezárul előtted. Talán majd egy másik alkalommal elég bátorságot gyűjtesz ahhoz, hogy átlépd a küszöbét.\n\nEtnoxia addig is vár rád…",
-        "en": ""
+        "en": "You have decided not to enter the world of Etnoxia. Its floating islands, ancient secrets, and the adventures awaiting you will remain unexplored this time.\n\nThe gateway between worlds slowly closes before you. Perhaps on another occasion, you will gather enough courage to cross its threshold.\n\nUntil then, Etnoxia awaits you…"
       },
       "choices": [],
       "media": {
@@ -34,11 +34,11 @@
       "id": 9999999,
       "title": {
         "hu": "A küldetés nem sikerült",
-        "en": ""
+        "en": "The Quest Has Failed"
       },
       "text": {
         "hu": "Az életerőd elfogyott, így ezúttal nem sikerült teljesítened a küldetést.\n\nMinden próbálkozás tapasztalatot ad – kezdj neki újra, és próbálj ki egy másik utat!",
-        "en": ""
+        "en": "Your health has run out, so you were unable to complete the quest this time.\n\nEvery attempt brings experience—start again and try a different path!"
       },
       "choices": []
     }
