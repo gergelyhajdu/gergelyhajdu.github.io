@@ -1,0 +1,38 @@
+{
+  "fromId": 5201,
+  "toId": 5300,
+  "scenes": [
+    {
+      "id": 5201,
+      "title": {
+        "hu": "53. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 5300,
+      "title": {
+        "hu": "53. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

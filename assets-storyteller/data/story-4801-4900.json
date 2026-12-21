@@ -1,0 +1,38 @@
+{
+  "fromId": 4801,
+  "toId": 4900,
+  "scenes": [
+    {
+      "id": 4801,
+      "title": {
+        "hu": "49. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 4900,
+      "title": {
+        "hu": "49. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

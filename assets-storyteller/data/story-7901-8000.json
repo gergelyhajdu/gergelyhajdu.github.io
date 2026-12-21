@@ -1,0 +1,38 @@
+{
+  "fromId": 7901,
+  "toId": 8000,
+  "scenes": [
+    {
+      "id": 7901,
+      "title": {
+        "hu": "80. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 8000,
+      "title": {
+        "hu": "80. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "fromId": 1201,
+  "toId": 1300,
+  "scenes": [
+    {
+      "id": 1201,
+      "title": {
+        "hu": "13. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 1300,
+      "title": {
+        "hu": "13. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

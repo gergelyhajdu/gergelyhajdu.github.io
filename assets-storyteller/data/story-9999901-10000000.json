@@ -3,6 +3,18 @@
   "toId": 10000000,
   "scenes": [
     {
+      "id": 9999990,
+      "title": {
+        "hu": "A folytatás készül",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
       "id": 9999998,
       "title": {
         "hu": "A kaland, amely el sem kezdődött",

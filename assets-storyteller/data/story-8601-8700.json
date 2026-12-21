@@ -1,0 +1,38 @@
+{
+  "fromId": 8601,
+  "toId": 8700,
+  "scenes": [
+    {
+      "id": 8601,
+      "title": {
+        "hu": "87. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 8700,
+      "title": {
+        "hu": "87. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

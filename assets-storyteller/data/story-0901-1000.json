@@ -3,9 +3,9 @@
   "toId": 1000,
   "scenes": [
     {
-      "id": 999,
+      "id": 901,
       "title": {
-        "hu": "A folytatás készül",
+        "hu": "10. fejezet – Kezdés",
         "en": ""
       },
       "text": {
@@ -13,6 +13,26 @@
         "en": ""
       },
       "choices": []
+    },
+    {
+      "id": 1000,
+      "title": {
+        "hu": "10. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
     }
   ]
 }

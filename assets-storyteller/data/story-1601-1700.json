@@ -1,0 +1,38 @@
+{
+  "fromId": 1601,
+  "toId": 1700,
+  "scenes": [
+    {
+      "id": 1601,
+      "title": {
+        "hu": "17. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 1700,
+      "title": {
+        "hu": "17. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

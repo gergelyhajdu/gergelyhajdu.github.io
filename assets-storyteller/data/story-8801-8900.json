@@ -1,0 +1,38 @@
+{
+  "fromId": 8801,
+  "toId": 8900,
+  "scenes": [
+    {
+      "id": 8801,
+      "title": {
+        "hu": "89. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 8900,
+      "title": {
+        "hu": "89. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

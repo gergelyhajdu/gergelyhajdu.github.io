@@ -1,0 +1,38 @@
+{
+  "fromId": 1101,
+  "toId": 1200,
+  "scenes": [
+    {
+      "id": 1101,
+      "title": {
+        "hu": "12. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 1200,
+      "title": {
+        "hu": "12. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "fromId": 9801,
+  "toId": 9900,
+  "scenes": [
+    {
+      "id": 9801,
+      "title": {
+        "hu": "99. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 9900,
+      "title": {
+        "hu": "99. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "fromId": 301,
+  "toId": 400,
+  "scenes": [
+    {
+      "id": 301,
+      "title": {
+        "hu": "4. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 400,
+      "title": {
+        "hu": "4. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

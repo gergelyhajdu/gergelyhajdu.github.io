@@ -1,0 +1,38 @@
+{
+  "fromId": 601,
+  "toId": 700,
+  "scenes": [
+    {
+      "id": 601,
+      "title": {
+        "hu": "7. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 700,
+      "title": {
+        "hu": "7. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

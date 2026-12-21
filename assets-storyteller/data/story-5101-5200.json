@@ -1,0 +1,38 @@
+{
+  "fromId": 5101,
+  "toId": 5200,
+  "scenes": [
+    {
+      "id": 5101,
+      "title": {
+        "hu": "52. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 5200,
+      "title": {
+        "hu": "52. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

@@ -87,19 +87,6 @@
                 </div>
               </div>
               <div class="storyteller-hud" aria-label="A hős értékei">
-                <div class="storyteller-health-track-wrap">
-                  <div
-                    class="storyteller-health-bar"
-                    data-st-health-bar
-                    role="progressbar"
-                    aria-label="Hős életereje"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-valuenow="100"
-                  >
-                    <div class="storyteller-health-fill" data-st-health-fill></div>
-                  </div>
-                </div>
                 <div class="storyteller-hud-row">
                   <div class="storyteller-stats">
                     <div class="storyteller-stat" data-st-stat-card="health">
@@ -126,6 +113,7 @@
                   </div>
                   <div class="storyteller-hud-actions">
                     <span class="storyteller-scene-badge" data-st-scene-badge></span>
+                    <select class="storyteller-chapter-select" data-st-chapter-select aria-label="Fejezet" hidden></select>
                     <button class="storyteller-reset-link" type="button" data-st-restart-inline hidden>Újrakezdés</button>
                   </div>
                 </div>

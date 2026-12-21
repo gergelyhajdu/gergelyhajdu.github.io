@@ -1,0 +1,38 @@
+{
+  "fromId": 701,
+  "toId": 800,
+  "scenes": [
+    {
+      "id": 701,
+      "title": {
+        "hu": "8. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 800,
+      "title": {
+        "hu": "8. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "fromId": 401,
+  "toId": 500,
+  "scenes": [
+    {
+      "id": 401,
+      "title": {
+        "hu": "5. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 500,
+      "title": {
+        "hu": "5. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

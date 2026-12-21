@@ -1,0 +1,38 @@
+{
+  "fromId": 4101,
+  "toId": 4200,
+  "scenes": [
+    {
+      "id": 4101,
+      "title": {
+        "hu": "42. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 4200,
+      "title": {
+        "hu": "42. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

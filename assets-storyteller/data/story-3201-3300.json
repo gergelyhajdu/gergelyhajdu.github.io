@@ -1,0 +1,38 @@
+{
+  "fromId": 3201,
+  "toId": 3300,
+  "scenes": [
+    {
+      "id": 3201,
+      "title": {
+        "hu": "33. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 3300,
+      "title": {
+        "hu": "33. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

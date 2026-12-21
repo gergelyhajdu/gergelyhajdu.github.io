@@ -1,0 +1,38 @@
+{
+  "fromId": 5001,
+  "toId": 5100,
+  "scenes": [
+    {
+      "id": 5001,
+      "title": {
+        "hu": "51. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 5100,
+      "title": {
+        "hu": "51. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

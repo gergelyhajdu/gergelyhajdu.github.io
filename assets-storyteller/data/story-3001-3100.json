@@ -1,0 +1,38 @@
+{
+  "fromId": 3001,
+  "toId": 3100,
+  "scenes": [
+    {
+      "id": 3001,
+      "title": {
+        "hu": "31. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 3100,
+      "title": {
+        "hu": "31. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "fromId": 101,
+  "toId": 200,
+  "scenes": [
+    {
+      "id": 101,
+      "title": {
+        "hu": "2. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 200,
+      "title": {
+        "hu": "2. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

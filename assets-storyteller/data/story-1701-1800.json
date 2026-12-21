@@ -1,0 +1,38 @@
+{
+  "fromId": 1701,
+  "toId": 1800,
+  "scenes": [
+    {
+      "id": 1701,
+      "title": {
+        "hu": "18. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 1800,
+      "title": {
+        "hu": "18. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

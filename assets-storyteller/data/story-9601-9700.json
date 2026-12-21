@@ -1,0 +1,38 @@
+{
+  "fromId": 9601,
+  "toId": 9700,
+  "scenes": [
+    {
+      "id": 9601,
+      "title": {
+        "hu": "97. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 9700,
+      "title": {
+        "hu": "97. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

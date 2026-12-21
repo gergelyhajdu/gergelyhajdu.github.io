@@ -1,0 +1,38 @@
+{
+  "fromId": 8301,
+  "toId": 8400,
+  "scenes": [
+    {
+      "id": 8301,
+      "title": {
+        "hu": "84. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 8400,
+      "title": {
+        "hu": "84. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

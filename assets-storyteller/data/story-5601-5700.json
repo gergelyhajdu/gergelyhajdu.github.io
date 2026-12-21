@@ -1,0 +1,38 @@
+{
+  "fromId": 5601,
+  "toId": 5700,
+  "scenes": [
+    {
+      "id": 5601,
+      "title": {
+        "hu": "57. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 5700,
+      "title": {
+        "hu": "57. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

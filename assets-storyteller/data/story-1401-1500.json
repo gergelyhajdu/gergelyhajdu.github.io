@@ -1,0 +1,38 @@
+{
+  "fromId": 1401,
+  "toId": 1500,
+  "scenes": [
+    {
+      "id": 1401,
+      "title": {
+        "hu": "15. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 1500,
+      "title": {
+        "hu": "15. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

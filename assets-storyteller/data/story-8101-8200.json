@@ -1,0 +1,38 @@
+{
+  "fromId": 8101,
+  "toId": 8200,
+  "scenes": [
+    {
+      "id": 8101,
+      "title": {
+        "hu": "82. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 8200,
+      "title": {
+        "hu": "82. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

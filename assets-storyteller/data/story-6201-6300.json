@@ -1,0 +1,38 @@
+{
+  "fromId": 6201,
+  "toId": 6300,
+  "scenes": [
+    {
+      "id": 6201,
+      "title": {
+        "hu": "63. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 6300,
+      "title": {
+        "hu": "63. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

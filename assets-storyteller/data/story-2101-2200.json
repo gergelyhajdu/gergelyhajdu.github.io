@@ -1,0 +1,38 @@
+{
+  "fromId": 2101,
+  "toId": 2200,
+  "scenes": [
+    {
+      "id": 2101,
+      "title": {
+        "hu": "22. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 2200,
+      "title": {
+        "hu": "22. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

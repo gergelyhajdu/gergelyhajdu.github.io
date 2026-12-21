@@ -2055,7 +2055,11 @@
           },
           "nextId": 88
         }
-      ]
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/kqN6uCliZ0s"
+      }
     },
     {
       "id": 85,
@@ -2075,7 +2079,11 @@
           },
           "nextId": 86
         }
-      ]
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/KkEKnJuxphE"
+      }
     },
     {
       "id": 86,
@@ -2181,9 +2189,217 @@
             "hu": "Zavartan felállsz, hogy üdvözöld a hercegnőt.",
             "en": ""
           },
-          "nextId": 999
+          "nextId": 91
+        }
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/z__33vda6nU"
+      }
+    },
+    {
+      "id": 91,
+      "title": {
+        "hu": "Királyi meghívás",
+        "en": ""
+      },
+      "text": {
+        "hu": "Elena kissé elpirul, majd zavart mosollyal pillant rád.\n\n– Gergely, kérem, ne hozzon zavarba!\n\nEbben a pillanatban Mirena is megérkezik. Elena megkönnyebbülten sóhajt fel.\n\n– Még szerencse, hogy ezt nem hallotta! – jegyzi meg halkan, majd zavart mosollyal folytatja.\n\n– Egyébként éppen magát kerestem – folytatja Elena. – Édesapám már értesült arról, mi történt az erdőben. Személyesen szeretné megköszönni, hogy a segítségünkre sietett, és természetesen méltó jutalomban is szeretné részesíteni.\n\nAldor elégedetten bólint.\n\n– Úgy látom, fiam, ma még a királyi udvarban is szerencséd lesz!",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Követed Elenát a királyi trónterembe.",
+            "en": ""
+          },
+          "nextId": 92
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/91.webp"
+      }
+    },
+    {
+      "id": 92,
+      "title": {
+        "hu": "A király előtt",
+        "en": ""
+      },
+      "text": {
+        "hu": "A monumentális ajtók kitárulnak előttetek, és beléptek a Fellegvár királyi tróntermébe.\n\nA magas kőoszlopok között mélykék zászlók függnek, a hosszú bordó szőnyeg pedig egyenesen a királyi trónhoz vezet.\n\nElena és Mirena társaságában, Aldor kíséretében közelítesz az emelvényhez. A trónon egy méltóságteljes, őszülő uralkodó ül, mellette pedig ismerős alakot pillantasz meg: Thaliont, az udvari mágust.\n\n– Isten hozott a Fellegvárban, Gergely! – szólít meg a király. – Sokat hallottam már rólad, pedig még csak ma érkeztél közénk.\n\nTisztelettel meghajolsz az uralkodó előtt.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "– Megtiszteltetés számomra, felség!",
+            "en": ""
+          },
+          "nextId": 93,
+          "effects": {
+            "defense": 1
+          }
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/92.webp"
+      }
+    },
+    {
+      "id": 93,
+      "title": {
+        "hu": "Egy ismerős gyógyító",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Mielőtt hozzákezdenénk, még várunk valakit – mondja a király.\n\nA trónterem ajtaja ismét kinyílik, és egy ezüsthajú, zöld ruhába öltözött tünde lép be rajta.\n\nLyra elegáns léptekkel közelít felétek, karjában gondosan összehajtogatott ruházattal. Amikor megpillant, meleg mosoly jelenik meg az arcán.\n\n– Úgy látom, Gergely, ezúttal a megfelelő ajtón sikerült bejönnöd!\n\nAldor jóízűen felnevet, Elena pedig kíváncsian pillant rátok.\n\n– Hoztam neked valamit – folytatja Lyra. – Úgy gondoltam, ideje lenne, hogy olyan öltözéked legyen, amely jobban illik ehhez a világhoz.\n\nEgy finoman megmunkált, fekete tünde bőrkabátot, hozzá illő nadrágot és csizmát nyújt át neked. A ruházat egyszerre elegáns és könnyű, mégis rendkívül ellenállónak tűnik.\n\n– És még valami!\n\nLyra egy apró, ezüstszínű levélmintával díszített bőrerszényt vesz elő.\n\n– Ez egy varázserszény. Ne tévesszen meg a mérete! Minden elfér benne, amit abban a hátizsákban magaddal cipelsz, és még a súlyukat sem kell érezned.\n\nHálásan megköszönöd az ajándékokat. Miután magadra öltötted az új ruházatot, hátizsákod tartalmát áthelyezed a varázserszénybe, amelyet az öved jobb oldalára erősítesz.\n\nLyra elégedett mosollyal tekint végig rajtad.\n\n– Nos, így már sokkal inkább közénk illesz!\n\nEzután elfoglalja helyét melletted, majd tisztelettel meghajol az uralkodó előtt.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 94,
+          "effects": {
+            "attack": 1
+          }
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/93.webp"
+      }
+    },
+    {
+      "id": 94,
+      "title": {
+        "hu": "A kovácsmester titka",
+        "en": ""
+      },
+      "text": {
+        "hu": "Nehéz léptek visszhangzanak a csarnokban.\n\nMeglepetten ismered fel a közeledő alakot: a törpe kovácsmester az, akitől a kardodat kaptad.\n\nEzúttal azonban nem kovácskötényt visel, hanem harcra alkalmas felszerelést, és egy tekintélyes harci kalapácsot, valamint egy hatalmas pajzsot hord magával.\n\n– No lám, hát bevált a kardom, emberfiú? – kérdezi széles vigyorral.\n\n– Úgy látom, már ismeritek egymást – jegyzi meg a király elégedetten. – Kovácsmesterünk nemcsak a fém megmunkálásában jeleskedik. Kevés olyan harcost ismerek, akit szívesebben tudnék magam mellett egy csatában.\n\nA törpe büszkén kihúzza magát, majd ismét feléd fordul.\n\n– Hallottam, milyen bátran harcoltál a hercegnő védelmében. Úgy gondoltam, megérdemelsz valamit a műhelyem legkiválóbb darabjai közül.\n\nBorin egy gondosan megmunkált kardot nyújt át neked, amelyhez fekete bőrrel borított kardhüvely és hozzá illő fegyveröv tartozik. A felszerelés színe és kidolgozása tökéletesen illik a Lyrától kapott öltözékedhez, mintha csak összebeszéltek volna a tündével.\n\nBorin büszkén folytatja:\n\n– Kiváló acélból kovácsoltam. Könnyű, erős, és olyan éle van, amilyet csak egy törpe kovácsmester képes készíteni!\n\nÓvatosan kihúzod a kardot a hüvelyéből. A penge ezüstösen csillan meg a trónterem fényében. Már az első pillanatban érzed, milyen tökéletes az egyensúlya.\n\nHálásan megköszönöd az ajándékot, majd az új fegyverövet magadra erősíted, és a Lyrától kapott varázserszényt is áthelyezed rá. Korábbi kardodat és felszerelésedet gondosan elteszed a varázserszénybe.\n\n– Viseld becsülettel, emberfiú! – mondja Borin elégedetten, majd elfoglalja helyét a társaságban.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": ""
+          },
+          "nextId": 95,
+          "effects": {
+            "health": 5,
+            "attack": 1,
+            "defense": 1
+          }
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/94.webp"
+      }
+    },
+    {
+      "id": 95,
+      "title": {
+        "hu": "A király jutalma",
+        "en": ""
+      },
+      "text": {
+        "hu": "A király felemelkedik trónjáról.\n\n– Gergely, bár idegenként érkeztél birodalmunkba, máris bizonyítottad bátorságodat és önzetlenségedet. Megmentetted a lányomat és útitársait, ezért királyságom hálával tartozik neked.\n\nAz uralkodó Thalion felé fordul.\n\n– Öreg barátom, kérlek, részesítsd vendégünket a Fellegvár mágikus áldásában!\n\nThalion rád emeli tekintetét, és felemeli varázsbotját.\n\nMeleg, aranyló fény vesz körül. Érzed, ahogy tested megtelik erővel, fáradtságod enyhül, és érzékeid kiélesednek.\n\nA kardod pengéjén ősi mágikus rúnák rajzolódnak ki.\n\nAmikor a fény elhalványul, már tudod, hogy valami megváltozott benned.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "– Köszönöm, felség! Köszönöm, Thalion!",
+            "en": ""
+          },
+          "nextId": 96
+        }
+      ],
+      "media": {
+        "type": "video",
+        "src": "https://youtu.be/0TPejlXQ7OE"
+      }
+    },
+    {
+      "id": 96,
+      "title": {
+        "hu": "A király küldetése",
+        "en": ""
+      },
+      "text": {
+        "hu": "A király visszaül trónjára, arca azonban komolyabbá válik.\n\n– Van még valami, amiről beszélnünk kell.\n\n– Az utóbbi hetekben nyugtalanító hírek érkeztek a szurdok mélyéről. A sárkányok viselkedése megváltozott, az utazókat egyre több támadás éri, és az ősi romok környékén különös mágikus jelenségeket figyeltek meg.\n\nThalion komoran bólint.\n\n– Nem zárhatjuk ki, hogy mindez összefüggésben áll a Fátyol változásaival.\n\n– Szeretném, ha utánajárnátok ezeknek az eseményeknek – folytatja a király. – Aldor tapasztalata, Lyra gyógyító tudása és kovácsmesterünk harci ereje kiváló alapot biztosít ehhez a küldetéshez.\n\nAz uralkodó egyenesen rád tekint.\n\n– Gergely, talán éppen ez az út segíthet megértened azt is, miért kerültél a világunkba. Szívesen venném, ha csatlakoznál hozzájuk.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "– Megtiszteltetés számomra, felség. Vállalom a küldetést!",
+            "en": ""
+          },
+          "nextId": 97
+        }
+      ],
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/96.webp"
+      }
+    },
+    {
+      "id": 97,
+      "title": {
+        "hu": "Indulás előtt",
+        "en": ""
+      },
+      "text": {
+        "hu": "– Helyes! – mondja elégedetten a király. – Akkor holnap hajnalban útnak indulhattok.\n\nAldor barátságosan a válladra teszi a kezét.\n\n– Úgy látszik, fiam, még sok kaland vár ránk együtt!\n\nA kovácsmester megemeli kalapácsát.\n\n– Remélem, nem csak sétálgatni fogunk!\n\nLyra mosolyogva csóválja a fejét.\n\n– Valakinek majd a sebesüléseiteket is el kell látnia.\n\nA társaság lassan készülődni kezd, Elena azonban még odalép hozzád.\n\n– Gergely, várjon egy pillanatot! Szeretnék még adni magának valamit.",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Kíváncsian Elena felé fordulsz.",
+            "en": ""
+          },
+          "nextId": 100
         }
       ]
+    },
+    {
+      "id": 100,
+      "title": {
+        "hu": "A hercegnő ajándéka",
+        "en": ""
+      },
+      "text": {
+        "hu": "Elena egy apró, aranyszínű folyadékkal teli, finoman megmunkált üvegcsét nyújt feléd.\n\n– Ez egy különleges királyi elixír. Erőt, kitartást és életerőt kölcsönöz annak, aki elfogyasztja.\n\nA hercegnő gyengéden elmosolyodik.\n\n– Szeretném, ha elfogadná tőlem. És kérem, vigyázzon magára! Szeretném még viszontlátni.\n\nMegköszönöd az ajándékot, majd elfogyasztod az elixírt. Kellemes melegség járja át testedet, és minden korábbinál erősebbnek érzed magad.\n\nNéhány órával ezelőtt még egy ismeretlen világ erdejében próbáltál életben maradni. Most pedig barátokra, szövetségesekre és új célra találtál.\n\nEtnoxia világában az igazi kaland még csak most kezdődik.\n\nAZ ELSŐ FEJEZET VÉGE",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ],
+      "chapterEndStats": {
+        "health": 15,
+        "attack": 10,
+        "defense": 8
+      },
+      "media": {
+        "type": "image",
+        "src": "../assets-storyteller/img/100.webp"
+      }
     }
   ]
 }

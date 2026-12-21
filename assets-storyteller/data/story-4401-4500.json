@@ -1,0 +1,38 @@
+{
+  "fromId": 4401,
+  "toId": 4500,
+  "scenes": [
+    {
+      "id": 4401,
+      "title": {
+        "hu": "45. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 4500,
+      "title": {
+        "hu": "45. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

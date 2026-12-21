@@ -4,6 +4,9 @@
 
   const STAT_KEYS = ['health', 'attack', 'defense'];
   const DEFEAT_SCENE_ID = 9999999;
+  const CONTINUATION_SCENE_ID = 9999990;
+  const CHAPTER_COUNT = 100;
+  const MAX_HEALTH = Number.MAX_SAFE_INTEGER;
   const VIDEO_EXTENSIONS = ['.mp4', '.webm', '.ogg', '.ogv', '.mov', '.m4v'];
   const AUDIO_EXTENSIONS = ['.mp3', '.wav', '.m4a', '.aac', '.flac'];
 
@@ -14,11 +17,13 @@
       endingNotice: 'A kaland véget ért. Újrakezdéssel felfedezhetsz egy másik utat.',
       defeatNotice: 'A hős életereje 0-ra csökkent, ezért a kaland véget ért. Kezdd újra, és próbálj másik utat!',
       translationFallbackNotice: '',
-      healthBarAria: (hp, max) => `Életerő: ${hp} / ${max}`,
+      chapter: (number) => `${number}. fejezet`,
+      noAvailableChapters: 'Még nincs elérhető fejezet.',
       narrationAudioAria: 'Jelenet hangalámondása',
       deltaTooltips: {
         choice: (formatted) => `Előző választás hatása: ${formatted}`,
-        combat: (formatted) => `Harc hatása: ${formatted}`
+        combat: (formatted) => `Harc hatása: ${formatted}`,
+        reward: (formatted) => `Fejezetzáró érték: ${formatted}`
       },
       enemyLabel: 'Ellenség',
       enemyStatLabels: {
@@ -54,11 +59,13 @@
       defeatNotice: 'Your hero’s health has dropped to 0, ending the adventure. Restart to try a different path.',
       translationFallbackNotice:
         'Note: Parts of this scene are currently shown in Hungarian while the English translation is in progress.',
-      healthBarAria: (hp, max) => `Health: ${hp} / ${max}`,
+      chapter: (number) => `Chapter ${number}`,
+      noAvailableChapters: 'No chapter is available yet.',
       narrationAudioAria: 'Scene narration audio',
       deltaTooltips: {
         choice: (formatted) => `Previous choice effect: ${formatted}`,
-        combat: (formatted) => `Combat effect: ${formatted}`
+        combat: (formatted) => `Combat effect: ${formatted}`,
+        reward: (formatted) => `Chapter reward: ${formatted}`
       },
       enemyLabel: 'Enemy',
       enemyStatLabels: {
@@ -100,6 +107,63 @@
 
   function isStat(value) {
     return Number.isSafeInteger(value) && value >= 0;
+  }
+
+  function chapterNumber(id) {
+    return Number.isSafeInteger(id) && id >= 1 && id <= CHAPTER_COUNT * 100
+      ? Math.floor((id - 1) / 100) + 1 : null;
+  }
+
+  function isSpecialScene(id) {
+    return Number.isSafeInteger(id) && id > 9000000;
+  }
+
+  function isChapterEnd(id) {
+    return chapterNumber(id) !== null && id % 100 === 0;
+  }
+
+  function chapterEndTarget(id, story) {
+    return story.chapters.get(chapterNumber(id) + 1) === true ? id + 1 : CONTINUATION_SCENE_ID;
+  }
+
+  function isPlayableScene(id, story) {
+    return !story.chapters || isSpecialScene(id) || story.chapters.get(chapterNumber(id)) === true;
+  }
+
+  function validChapterIndex(story, knownIds) {
+    if (!story.chapters) return true;
+    if (!knownIds || story.startSceneId !== 1 || !story.chapters.has(1) ||
+        !knownIds.has(CONTINUATION_SCENE_ID) ||
+        (Array.from(story.chapters.values()).some(Boolean) && !story.chapters.get(1))) return false;
+    for (const [number, available] of story.chapters) {
+      if (!knownIds.has((number - 1) * 100 + 1) || !knownIds.has(number * 100) ||
+          (available && number > 1 && !knownIds.has((number - 1) * 100))) return false;
+    }
+    return Array.from(knownIds).every(id => isSpecialScene(id) || story.chapters.has(chapterNumber(id)));
+  }
+
+  function validEndStats(stats) {
+    return stats && !Array.isArray(stats) && STAT_KEYS.every(key => isStat(stats[key])) && stats.health > 0;
+  }
+
+  function validChapterScene(scene, story, knownIds) {
+    if (!story.chapters) return true;
+    const number = chapterNumber(scene.id);
+    const choices = scene.choices || [];
+    if (isSpecialScene(scene.id)) return !choices.length && scene.chapterEndStats === undefined;
+    if (!story.chapters.has(number)) return false;
+    const available = story.chapters.get(number);
+    if (isChapterEnd(scene.id)) {
+      const needsReward = available || story.chapters.get(number + 1) === true;
+      if ((needsReward || scene.chapterEndStats !== undefined) && !validEndStats(scene.chapterEndStats)) return false;
+      return choices.length === 1 && choices[0].nextId === chapterEndTarget(scene.id, story) &&
+        choices[0].requireFlag == null && choices[0].flagChange == null &&
+        !Object.values(choices[0].effects || {}).some(Boolean) && scene.exclusiveChoice == null;
+    }
+    if (scene.chapterEndStats !== undefined || (available && !choices.length)) return false;
+    return choices.every(choice =>
+      (isSpecialScene(choice.nextId) || chapterNumber(choice.nextId) === number) &&
+      (!available || knownIds.has(choice.nextId)));
   }
 
   function isValidLocalizedText(value) {
@@ -456,6 +520,17 @@
         defense: Math.max(0, data.initialStats.defense)
       }
     };
+    if (data.chapters !== undefined) {
+      if (!Array.isArray(data.chapters) || !data.chapters.length) return { error: ui.errors.invalidData };
+      story.chapters = new Map();
+      for (const entry of data.chapters) {
+        if (!entry || !Number.isSafeInteger(entry.id) || entry.id < 1 || entry.id > CHAPTER_COUNT ||
+            typeof entry.available !== 'boolean' || story.chapters.has(entry.id)) {
+          return { error: ui.errors.invalidData };
+        }
+        story.chapters.set(entry.id, entry.available);
+      }
+    }
 
     // Format v2: chunked database manifest (lazy-loaded per 100-scene file)
     if (Array.isArray(data.chunks)) {
@@ -516,6 +591,7 @@
         return { error: ui.errors.invalidData };
       }
       const resolvedKnownIds = allHaveSceneIds ? knownSceneIds : null;
+      if (!validChapterIndex(story, resolvedKnownIds)) return { error: ui.errors.invalidData };
       const hasStartChunk = resolvedKnownIds
         ? resolvedKnownIds.has(story.startSceneId)
         : chunks.some((c) => c.sceneIdsSet ? c.sceneIdsSet.has(story.startSceneId)
@@ -558,6 +634,11 @@
 
     if (!sceneMap.has(story.startSceneId)) {
       return { error: ui.errors.missingStartScene(story.startSceneId) };
+    }
+    const inlineIds = new Set(sceneMap.keys());
+    if (!validChapterIndex(story, inlineIds) ||
+        Array.from(sceneMap.values()).some(scene => !validChapterScene(scene, story, inlineIds))) {
+      return { error: ui.errors.invalidData };
     }
 
     return {
@@ -681,13 +762,14 @@
     };
   }
 
-  function matchesSavedCombat(saved, scene, knownIds) {
+  function matchesSavedCombat(saved, scene, knownIds, story) {
     const { combat, stats } = saved;
     const dead = stats.health === 0;
     if (dead && knownIds?.has(DEFEAT_SCENE_ID) && scene.id !== DEFEAT_SCENE_ID) return false;
     if (!combat) return dead || !scene.enemy;
-    if (combat.defeated !== dead || combat.heroAttack !== stats.attack ||
-        combat.heroDefense !== stats.defense || (knownIds && !knownIds.has(combat.sourceSceneId))) {
+    const rewarded = story.chapters && isChapterEnd(scene.id) && !dead;
+    if (combat.defeated !== dead || (!rewarded && (combat.heroAttack !== stats.attack ||
+        combat.heroDefense !== stats.defense)) || (knownIds && !knownIds.has(combat.sourceSceneId))) {
       return false;
     }
     if (combat.sourceSceneId === scene.id) {
@@ -695,10 +777,10 @@
     } else if (!dead || scene.id !== DEFEAT_SCENE_ID) {
       return false;
     }
-    const hit = Math.max(0, combat.enemyStats.attack - stats.defense);
-    const counter = combat.defeatedAtStep !== 1 && stats.attack <= combat.enemyStats.defense ? 1 : 0;
+    const hit = Math.max(0, combat.enemyStats.attack - combat.heroDefense);
+    const counter = combat.defeatedAtStep !== 1 && combat.heroAttack <= combat.enemyStats.defense ? 1 : 0;
     if (combat.enemyHitDamage !== hit || combat.counterDamage !== counter) return false;
-    if (!dead) return combat.defeatedAtStep === 0 && stats.health + hit + counter <= saved.maxHealth;
+    if (!dead) return combat.defeatedAtStep === 0 && (rewarded || Number.isSafeInteger(stats.health + hit + counter));
     return combat.defeatedAtStep === 1 ? hit > 0
       : combat.defeatedAtStep === 2 && counter === 1 && hit < saved.maxHealth;
   }
@@ -735,15 +817,17 @@
         restoredStats[key] = Math.max(0, parsed.stats[key]);
       }
 
-      const restoredMaxHealth = parsed.maxHealth ?? Math.max(story.initialStats.health, restoredStats.health, 1);
+      const restoredMaxHealth = parsed.maxHealth ?? MAX_HEALTH;
       const combat = sanitizeSavedCombat(parsed.combat);
-      if (!isStat(restoredMaxHealth) || restoredMaxHealth < Math.max(restoredStats.health, 1) ||
+      if (!isStat(restoredMaxHealth) ||
           (parsed.combat != null && !combat)) return null;
 
       return {
         sceneId: parsed.sceneId,
         stats: restoredStats,
-        maxHealth: restoredMaxHealth,
+        maxHealth: MAX_HEALTH,
+        ...(story.chapters ? { chapter: chapterNumber(parsed.sceneId) ||
+          (story.chapters.get(parsed.chapter) === true ? parsed.chapter : 1) } : {}),
         combat,
         flags: sanitizeFlags(parsed.flags, story.flagIds)
       };
@@ -760,6 +844,7 @@
       flags: sanitizeFlags(state.flags)
     };
     if (state.combat) payload.combat = state.combat;
+    if (state.chapter) payload.chapter = state.chapter;
     return JSON.stringify(payload);
   }
 
@@ -1164,11 +1249,11 @@
     const storageKey = root.getAttribute('data-storage-key') || `storyteller_state_${lang}`;
 
     const cardEl = root.querySelector('[data-st-app]');
+    const siteHeaderEl = document.querySelector('.site-header');
     const jumpBarEl = root.querySelector('[data-st-jump-bar]');
     const jumpSelectEl = root.querySelector('[data-st-jump-select]');
     const jumpBtnEl = root.querySelector('[data-st-jump-btn]');
-    const healthBarEl = root.querySelector('[data-st-health-bar]');
-    const healthFillEl = root.querySelector('[data-st-health-fill]');
+    const chapterSelectEl = root.querySelector('[data-st-chapter-select]');
     const loadingEl = root.querySelector('[data-st-loading]');
     const errorEl = root.querySelector('[data-st-error]');
     const sceneEl = root.querySelector('[data-st-scene]');
@@ -1202,6 +1287,7 @@
     let state = null;
     let lastDeltas = createEmptyDeltas();
     let isTransitioning = false;
+    let renderedChapter = null;
 
     // A cached history entry can predate a restart in this same tab.
     window.addEventListener('pageshow', (event) => {
@@ -1287,7 +1373,7 @@
             throw err;
           }
           for (const sc of validScenes) {
-            if (sceneMap.has(sc.id) || sc.id < chunk.fromId || sc.id > chunk.toId ||
+            if (!validChapterScene(sc, story, knownSceneIds) || sceneMap.has(sc.id) || sc.id < chunk.fromId || sc.id > chunk.toId ||
                 (chunk.sceneIdsSet && !chunk.sceneIdsSet.has(sc.id))) {
               const err = new Error(`Duplicate scene ID across chunks: ${sc.id}`);
               err.stErrorType = 'invalid';
@@ -1348,6 +1434,7 @@
       if (inlineRestartBtn) {
         inlineRestartBtn.disabled = busy;
       }
+      if (chapterSelectEl) chapterSelectEl.disabled = busy;
     }
 
     function renderStats() {
@@ -1362,12 +1449,14 @@
           const entries = [];
           const choiceDelta = lastDeltas && lastDeltas.choice ? lastDeltas.choice[key] || 0 : 0;
           const combatDelta = lastDeltas && lastDeltas.combat ? lastDeltas.combat[key] || 0 : 0;
+          const rewardDelta = lastDeltas && lastDeltas.reward ? lastDeltas.reward[key] || 0 : 0;
           if (choiceDelta !== 0) {
             entries.push({ value: choiceDelta, source: 'choice' });
           }
           if (combatDelta !== 0) {
             entries.push({ value: combatDelta, source: 'combat' });
           }
+          if (rewardDelta !== 0) entries.push({ value: rewardDelta, source: 'reward' });
 
           for (const entry of entries) {
             const chip = document.createElement('span');
@@ -1388,42 +1477,20 @@
         statCardEls.health.setAttribute('data-st-danger', state.stats.health <= 0 ? 'true' : 'false');
       }
 
-      if (healthBarEl && healthFillEl) {
-        const maxHp = Math.max(state.maxHealth || (story ? story.initialStats.health : 1) || 1, state.stats.health, 1);
-        const ratio = Math.max(0, Math.min(1, state.stats.health / maxHp));
-        const pct = Math.round(ratio * 100);
-        healthFillEl.style.width = `${pct}%`;
-
-        let level = 'high';
-        if (state.stats.health <= 0) {
-          level = 'empty';
-        } else if (ratio <= 0.25) {
-          level = 'low';
-        } else if (ratio <= 0.55) {
-          level = 'mid';
-        }
-        healthBarEl.setAttribute('data-st-health-level', level);
-        healthBarEl.setAttribute('aria-valuemax', String(maxHp));
-        healthBarEl.setAttribute('aria-valuenow', String(state.stats.health));
-        healthBarEl.setAttribute('aria-valuetext', ui.healthBarAria(state.stats.health, maxHp));
-      }
     }
 
-    async function enterScene(targetId, startingStats, choiceDeltas, currentMaxHealth, currentFlags) {
+    async function enterScene(targetId, startingStats, choiceDeltas, currentFlags) {
       let finalSceneId = targetId;
       let finalStats = {
         health: startingStats.health,
         attack: startingStats.attack,
         defense: startingStats.defense
       };
-      const maxHealth = Math.max(
-        currentMaxHealth || (story ? story.initialStats.health : 1) || 1,
-        finalStats.health,
-        1
-      );
-      const nextFlags = cloneFlags(currentFlags);
+      const chapter = story.chapters ? chapterNumber(targetId) || state?.chapter || 1 : null;
+      const nextFlags = story.chapters && chapter !== state?.chapter ? {} : cloneFlags(currentFlags);
       let combatResult = null;
       const combatDeltas = { health: 0, attack: 0, defense: 0 };
+      const rewardDeltas = { health: 0, attack: 0, defense: 0 };
 
       if (finalStats.health <= 0) {
         if (hasDefeatScene()) {
@@ -1449,6 +1516,13 @@
             else if (knownSceneIds && knownSceneIds.has(DEFEAT_SCENE_ID)) throw new Error('Missing defeat scene');
           }
         }
+        if (story.chapters && isChapterEnd(targetId) && finalStats.health > 0) {
+          if (!validEndStats(targetScene.chapterEndStats)) throw new Error('Invalid chapter reward');
+          for (const key of STAT_KEYS) {
+            rewardDeltas[key] = targetScene.chapterEndStats[key] - finalStats[key];
+            finalStats[key] = targetScene.chapterEndStats[key];
+          }
+        }
       }
 
       const deltas = {
@@ -1457,14 +1531,16 @@
           attack: choiceDeltas ? choiceDeltas.attack || 0 : 0,
           defense: choiceDeltas ? choiceDeltas.defense || 0 : 0
         },
-        combat: combatDeltas
+        combat: combatDeltas,
+        reward: rewardDeltas
       };
 
       return {
         state: {
           sceneId: finalSceneId,
           stats: finalStats,
-          maxHealth,
+          maxHealth: MAX_HEALTH,
+          ...(chapter ? { chapter } : {}),
           combat: combatResult,
           flags: nextFlags
         },
@@ -1485,6 +1561,35 @@
 
       wrap.appendChild(btn);
       return wrap;
+    }
+
+    function renderChapterSelect() {
+      if (!chapterSelectEl || !story.chapters) return;
+      if (!chapterSelectEl.options.length) {
+        const available = Array.from(story.chapters.keys()).filter(n => story.chapters.get(n)).sort((a, b) => a - b);
+        for (const number of available) {
+          const option = document.createElement('option');
+          option.value = String(number);
+          option.textContent = ui.chapter(number);
+          chapterSelectEl.appendChild(option);
+        }
+      }
+      chapterSelectEl.hidden = !chapterSelectEl.options.length;
+      if (renderedChapter !== state.chapter) {
+        chapterSelectEl.value = String(state.chapter);
+        renderedChapter = state.chapter;
+      }
+    }
+
+    async function chapterStartStats(number) {
+      if (!story.chapters || number === 1) return story.initialStats;
+      const endScene = await ensureSceneLoaded((number - 1) * 100);
+      if (!endScene || !validEndStats(endScene.chapterEndStats)) {
+        const err = new Error('Missing chapter reward');
+        err.stErrorType = 'invalid';
+        throw err;
+      }
+      return endScene.chapterEndStats;
     }
 
     function renderJumpBar() {
@@ -1519,6 +1624,7 @@
         }
 
         for (const sc of entries) {
+          if (!isPlayableScene(sc.id, story)) continue;
           const opt = document.createElement('option');
           opt.value = String(sc.id);
           const resolved = resolveLocalizedText(sc.title, lang);
@@ -1546,7 +1652,7 @@
       }
       const rawVal = jumpSelectEl.value;
       const targetId = Number(rawVal);
-      if (!isFiniteNumber(targetId)) {
+      if (!isFiniteNumber(targetId) || !isPlayableScene(targetId, story)) {
         showError(ui.errors.missingNextScene(rawVal), false);
         return;
       }
@@ -1565,11 +1671,7 @@
           attack: state.stats.attack,
           defense: state.stats.defense
         };
-        const baseMaxHealth =
-          state.stats.health <= 0 && targetId !== DEFEAT_SCENE_ID
-            ? Math.max(story.initialStats.health, 1)
-            : state.maxHealth;
-        const entered = await enterScene(targetId, baseStats, null, baseMaxHealth, state.flags);
+        const entered = await enterScene(targetId, baseStats, null, state.flags);
         state = entered.state;
         lastDeltas = entered.deltas;
         saveState(storageKey, state);
@@ -1594,6 +1696,7 @@
       }
 
       renderJumpBar();
+      renderChapterSelect();
       renderStats();
 
       if (sceneBadgeEl) {
@@ -1727,7 +1830,7 @@
       }
 
       if (inlineRestartBtn) {
-        inlineRestartBtn.hidden = isDefeat || isEnding || !isModifiedFromStart(state, story);
+        inlineRestartBtn.hidden = story.chapters ? false : isDefeat || isEnding || !isModifiedFromStart(state, story);
       }
 
       if (sceneEl) {
@@ -1737,8 +1840,16 @@
       if (shouldFocusTitle) {
         if (cardEl && typeof cardEl.getBoundingClientRect === 'function') {
           const rect = cardEl.getBoundingClientRect();
-          if (rect.top < 0) {
-            cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const headerPosition = siteHeaderEl ? window.getComputedStyle(siteHeaderEl).position : '';
+          const headerBottom = ['sticky', 'fixed'].includes(headerPosition)
+            ? Math.max(0, siteHeaderEl.getBoundingClientRect().bottom)
+            : 0;
+          const scrollOffset = headerBottom > 0 ? headerBottom + 12 : 0;
+          if (rect.top < scrollOffset) {
+            window.scrollTo({
+              top: Math.max(0, window.scrollY + rect.top - scrollOffset),
+              behavior: 'smooth'
+            });
           }
         }
         if (titleEl && typeof titleEl.focus === 'function') {
@@ -1760,7 +1871,7 @@
         clearError();
 
         const nextId = choice && isFiniteNumber(choice.nextId) ? choice.nextId : null;
-        if (nextId === null) {
+        if (nextId === null || !isPlayableScene(nextId, story)) {
           const shownId = choice && choice.nextId !== undefined ? String(choice.nextId) : '?';
           showError(ui.errors.missingNextScene(shownId), false);
           return;
@@ -1785,8 +1896,7 @@
         }
 
         const nextFlags = applyChoiceFlagChange(state.flags, choice);
-        const nextMaxHealth = Math.max(state.maxHealth || story.initialStats.health || 1, afterChoiceStats.health, 1);
-        const entered = await enterScene(nextId, afterChoiceStats, choiceDeltas, nextMaxHealth, nextFlags);
+        const entered = await enterScene(nextId, afterChoiceStats, choiceDeltas, nextFlags);
         state = entered.state;
         lastDeltas = entered.deltas;
 
@@ -1808,16 +1918,19 @@
       setActionsBusy(true);
       try {
         clearError();
-        const startScene = await ensureSceneLoaded(story.startSceneId);
+        const number = story.chapters ? Number(chapterSelectEl?.value || state?.chapter || 1) : 1;
+        if (story.chapters && story.chapters.get(number) !== true) return;
+        const startId = story.chapters ? (number - 1) * 100 + 1 : story.startSceneId;
+        const startScene = await ensureSceneLoaded(startId);
         if (!startScene) {
-          showError(ui.errors.missingStartScene(story.startSceneId), false);
+          showError(ui.errors.missingStartScene(startId), false);
           return;
         }
+        const startStats = await chapterStartStats(number);
         const entered = await enterScene(
-          story.startSceneId,
-          story.initialStats,
+          startId,
+          startStats,
           null,
-          Math.max(story.initialStats.health, 1),
           {}
         );
         state = entered.state;
@@ -1867,6 +1980,10 @@
         chunkDefs = validated.chunks;
         knownSceneIds = validated.knownSceneIds;
         sceneIndex = validated.sceneIndex;
+        if (story.chapters && !story.chapters.get(1)) {
+          showError(ui.noAvailableChapters, true);
+          return;
+        }
 
         const saved = parseSavedState(storageKey, story);
         let restored = false;
@@ -1875,9 +1992,9 @@
           const savedSceneMayExist = knownSceneIds
             ? knownSceneIds.has(saved.sceneId)
             : sceneMap.has(saved.sceneId) || Boolean(findChunkForSceneId(saved.sceneId));
-          if (savedSceneMayExist) {
+          if (savedSceneMayExist && isPlayableScene(saved.sceneId, story)) {
             const loadedSavedScene = await ensureSceneLoaded(saved.sceneId);
-            if (loadedSavedScene && matchesSavedCombat(saved, loadedSavedScene, knownSceneIds)) {
+            if (loadedSavedScene && matchesSavedCombat(saved, loadedSavedScene, knownSceneIds, story)) {
               state = saved;
               lastDeltas = createEmptyDeltas();
               restored = true;
@@ -1896,7 +2013,6 @@
             story.startSceneId,
             story.initialStats,
             null,
-            Math.max(story.initialStats.health, 1),
             {}
           );
           state = entered.state;

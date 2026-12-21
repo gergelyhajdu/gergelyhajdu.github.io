@@ -1,0 +1,38 @@
+{
+  "fromId": 5501,
+  "toId": 5600,
+  "scenes": [
+    {
+      "id": 5501,
+      "title": {
+        "hu": "56. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 5600,
+      "title": {
+        "hu": "56. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

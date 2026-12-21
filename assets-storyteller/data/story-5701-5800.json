@@ -1,0 +1,38 @@
+{
+  "fromId": 5701,
+  "toId": 5800,
+  "scenes": [
+    {
+      "id": 5701,
+      "title": {
+        "hu": "58. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 5800,
+      "title": {
+        "hu": "58. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

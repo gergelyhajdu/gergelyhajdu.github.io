@@ -1,0 +1,38 @@
+{
+  "fromId": 5801,
+  "toId": 5900,
+  "scenes": [
+    {
+      "id": 5801,
+      "title": {
+        "hu": "59. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 5900,
+      "title": {
+        "hu": "59. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

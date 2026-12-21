@@ -1,0 +1,38 @@
+{
+  "fromId": 2201,
+  "toId": 2300,
+  "scenes": [
+    {
+      "id": 2201,
+      "title": {
+        "hu": "23. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 2300,
+      "title": {
+        "hu": "23. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

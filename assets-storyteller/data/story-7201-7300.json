@@ -1,0 +1,38 @@
+{
+  "fromId": 7201,
+  "toId": 7300,
+  "scenes": [
+    {
+      "id": 7201,
+      "title": {
+        "hu": "73. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 7300,
+      "title": {
+        "hu": "73. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

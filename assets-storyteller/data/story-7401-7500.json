@@ -1,0 +1,38 @@
+{
+  "fromId": 7401,
+  "toId": 7500,
+  "scenes": [
+    {
+      "id": 7401,
+      "title": {
+        "hu": "75. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 7500,
+      "title": {
+        "hu": "75. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

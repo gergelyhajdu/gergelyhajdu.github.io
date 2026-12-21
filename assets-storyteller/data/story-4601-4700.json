@@ -1,0 +1,38 @@
+{
+  "fromId": 4601,
+  "toId": 4700,
+  "scenes": [
+    {
+      "id": 4601,
+      "title": {
+        "hu": "47. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 4700,
+      "title": {
+        "hu": "47. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

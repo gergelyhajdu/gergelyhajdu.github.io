@@ -1,0 +1,38 @@
+{
+  "fromId": 4501,
+  "toId": 4600,
+  "scenes": [
+    {
+      "id": 4501,
+      "title": {
+        "hu": "46. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 4600,
+      "title": {
+        "hu": "46. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

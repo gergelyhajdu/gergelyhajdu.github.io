@@ -1,0 +1,38 @@
+{
+  "fromId": 9001,
+  "toId": 9100,
+  "scenes": [
+    {
+      "id": 9001,
+      "title": {
+        "hu": "91. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 9100,
+      "title": {
+        "hu": "91. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

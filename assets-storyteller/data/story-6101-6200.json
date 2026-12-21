@@ -1,0 +1,38 @@
+{
+  "fromId": 6101,
+  "toId": 6200,
+  "scenes": [
+    {
+      "id": 6101,
+      "title": {
+        "hu": "62. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 6200,
+      "title": {
+        "hu": "62. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

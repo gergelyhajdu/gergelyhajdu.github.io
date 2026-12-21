@@ -155,7 +155,7 @@
   outline-offset: 2px;
 }
 
-/* Hero stats HUD (compact layout: thin health bar above stats + scene badge + restart) */
+/* Compact hero stats and chapter controls */
 .storyteller-hud {
   display: flex;
   flex-direction: column;
@@ -163,40 +163,6 @@
   padding: 0.85rem 1.35rem 0.9rem;
   background: var(--st-surface-subtle);
   border-bottom: 1px solid var(--st-border);
-}
-
-.storyteller-health-track-wrap {
-  width: 100%;
-}
-
-.storyteller-health-bar {
-  position: relative;
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: #e2e8f0;
-  overflow: hidden;
-}
-
-.storyteller-health-bar[data-st-health-level="empty"] {
-  background: #fee2e2;
-}
-
-.storyteller-health-fill {
-  height: 100%;
-  width: 100%;
-  border-radius: 999px;
-  background: #10b981;
-  transition: width 0.25s ease, background-color 0.25s ease;
-}
-
-.storyteller-health-bar[data-st-health-level="mid"] .storyteller-health-fill {
-  background: #f59e0b;
-}
-
-.storyteller-health-bar[data-st-health-level="low"] .storyteller-health-fill,
-.storyteller-health-bar[data-st-health-level="empty"] .storyteller-health-fill {
-  background: #dc2626;
 }
 
 .storyteller-hud-row {
@@ -297,6 +263,8 @@
 
 .storyteller-hud-actions {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: center;
   gap: 0.45rem;
   margin-left: auto;
@@ -317,6 +285,17 @@
 
 .storyteller-scene-badge:empty {
   display: none;
+}
+
+.storyteller-chapter-select {
+  max-width: 100%;
+  padding: 0.28rem 0.45rem;
+  border: 1px solid var(--st-border-strong);
+  border-radius: var(--st-radius-sm);
+  background: #fff;
+  color: var(--st-text-muted);
+  font: inherit;
+  font-size: 0.78rem;
 }
 
 .storyteller-reset-link {
@@ -833,8 +812,7 @@
   .storyteller-choice-index,
   .storyteller-restart-btn,
   .storyteller-reset-link,
-  .storyteller-stat,
-  .storyteller-health-fill {
+  .storyteller-stat {
     animation: none;
     transition: none;
   }

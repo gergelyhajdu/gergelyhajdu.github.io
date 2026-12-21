@@ -1,0 +1,38 @@
+{
+  "fromId": 4001,
+  "toId": 4100,
+  "scenes": [
+    {
+      "id": 4001,
+      "title": {
+        "hu": "41. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 4100,
+      "title": {
+        "hu": "41. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

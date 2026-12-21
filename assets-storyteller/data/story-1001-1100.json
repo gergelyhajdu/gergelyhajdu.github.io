@@ -1,0 +1,38 @@
+{
+  "fromId": 1001,
+  "toId": 1100,
+  "scenes": [
+    {
+      "id": 1001,
+      "title": {
+        "hu": "11. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 1100,
+      "title": {
+        "hu": "11. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

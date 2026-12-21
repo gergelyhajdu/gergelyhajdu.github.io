@@ -1,0 +1,38 @@
+{
+  "fromId": 1301,
+  "toId": 1400,
+  "scenes": [
+    {
+      "id": 1301,
+      "title": {
+        "hu": "14. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 1400,
+      "title": {
+        "hu": "14. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

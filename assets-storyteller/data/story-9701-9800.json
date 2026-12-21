@@ -1,0 +1,38 @@
+{
+  "fromId": 9701,
+  "toId": 9800,
+  "scenes": [
+    {
+      "id": 9701,
+      "title": {
+        "hu": "98. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 9800,
+      "title": {
+        "hu": "98. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "fromId": 9101,
+  "toId": 9200,
+  "scenes": [
+    {
+      "id": 9101,
+      "title": {
+        "hu": "92. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 9200,
+      "title": {
+        "hu": "92. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

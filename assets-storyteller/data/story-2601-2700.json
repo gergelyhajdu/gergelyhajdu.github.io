@@ -1,0 +1,38 @@
+{
+  "fromId": 2601,
+  "toId": 2700,
+  "scenes": [
+    {
+      "id": 2601,
+      "title": {
+        "hu": "27. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 2700,
+      "title": {
+        "hu": "27. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "fromId": 8501,
+  "toId": 8600,
+  "scenes": [
+    {
+      "id": 8501,
+      "title": {
+        "hu": "86. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 8600,
+      "title": {
+        "hu": "86. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}

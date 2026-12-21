@@ -1,0 +1,38 @@
+{
+  "fromId": 2501,
+  "toId": 2600,
+  "scenes": [
+    {
+      "id": 2501,
+      "title": {
+        "hu": "26. fejezet – Kezdés",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": []
+    },
+    {
+      "id": 2600,
+      "title": {
+        "hu": "26. fejezet – Zárás",
+        "en": ""
+      },
+      "text": {
+        "hu": "",
+        "en": ""
+      },
+      "choices": [
+        {
+          "text": {
+            "hu": "Tovább",
+            "en": "Continue"
+          },
+          "nextId": 9999990
+        }
+      ]
+    }
+  ]
+}
