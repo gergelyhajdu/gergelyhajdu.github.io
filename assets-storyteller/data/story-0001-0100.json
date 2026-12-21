@@ -349,7 +349,7 @@
         "en": "Fleeing into the Woods"
       },
       "text": {
-        "hu": "A sárkány sivítása a csontodig hatol. Nem vársz tovább: megfordulsz, és lélekszakadva rohanni kezdesz a sziklaszirtről lefelé, a sűrű, mohás fák közé.\n\nA szíved a torkodban dobog, a lábad alatt recsegnek a gyökerek, amikor egyszer csak megpillantasz egy különös, élő fák törzsébe simuló, lámpással megvilágított házat. Gondolkodás nélkül oda menekülsz.\n\nDörömbölsz a faragott faajtón. Amikor bentről behívnak, benyitsz.",
+        "hu": "A sárkány sivítása a csontodig hatol. Nem vársz tovább: megfordulsz, és lélekszakadva rohanni kezdesz a sziklaszirtről lefelé, a sűrű, mohás fák közé.\n\nA szíved a torkodban dobog, a lábad alatt recsegnek a gyökerek, amikor egyszer csak megpillantasz egy különös, élő fák törzsébe simuló, lámpással megvilágított házat. Gondolkodás nélkül odamenekülsz.\n\nDörömbölsz a faragott faajtón. Amikor bentről behívnak, benyitsz.",
         "en": "The dragon's shriek chills you to the bone. You wait no longer: you turn and run for your life down from the rocky ledge into the dense, moss-covered woods.\n\nYour heart pounds in your throat and roots crack beneath your feet when you suddenly spot an unusual house built into the trunks of living trees, lit by a lantern. Without a second thought, you run there for shelter.\n\nYou pound on the carved wooden door. When someone inside calls for you to come in, you open it."
       },
       "choices": [
@@ -524,7 +524,7 @@
         "en": "The Elf's Gift"
       },
       "text": {
-        "hu": "Lyra feláll, és egy faragott faládából egyszerű, sötétzöld utazóköpenyt, valamint egy kicsi, ezüstözött fa levélmedált vesz elő.\n\n– A köpenyt vedd magadra, így a kabátod nem tűnik fel messziről. Ezt a medált pedig mutasd meg a faluban a kovácsmesternek – tudni fogja, hogy én küldtelek. Én itt maradok őrizni az erdő határát, de a szélben mindig hallani fogom, ha bajba kerülsz.",
+        "hu": "Lyra feláll, és egy faragott faládából egyszerű, sötétzöld utazóköpenyt, valamint egy kicsi, ezüstözött, fából faragott levélmedált vesz elő.\n\n– A köpenyt vedd magadra, így a kabátod nem tűnik fel messziről. Ezt a medált pedig mutasd meg a faluban a kovácsmesternek – tudni fogja, hogy én küldtelek. Én itt maradok őrizni az erdő határát, de a szélben mindig hallani fogom, ha bajba kerülsz.",
         "en": "Lyra rises and takes a simple dark green traveling cloak and a small silver-plated wooden pendant shaped like a leaf from a carved wooden chest.\n\n“Put the cloak on, so your jacket won't draw attention from a distance. Show this pendant to the blacksmith in the village, and he'll know I sent you. I'll stay here to guard the forest's edge, but the wind will always tell me if you're in trouble.”"
       },
       "choices": [
@@ -672,7 +672,7 @@
         "en": "Lyra's Message"
       },
       "text": {
-        "hu": "A műhely előtt egy széles vállú, bőrkötényes férfi dolgozik egy üllő mellett. Amikor észrevesz, leteszi a kalapácsát.\n\n– Miben segíthetek, vándor?\n\nElőveszed a Lyrától kapott ezüstözött fa levélmedált, és felé nyújtod.",
+        "hu": "A műhely előtt egy széles vállú, bőrkötényes férfi dolgozik egy üllő mellett. Amikor észrevesz, leteszi a kalapácsát.\n\n– Miben segíthetek, vándor?\n\nElőveszed a Lyrától kapott ezüstözött, fából faragott levélmedált, és felé nyújtod.",
         "en": "Outside the forge, a broad-shouldered man in a leather apron is working beside an anvil. When he notices you, he puts down his hammer.\n\n“How can I help you, traveler?”\n\nYou take out the silver-plated wooden leaf pendant Lyra gave you and hold it out to him."
       },
       "choices": [
@@ -2180,7 +2180,7 @@
         "en": "An Unexpected Visitor"
       },
       "text": {
-        "hu": "Éppen a korsódért nyúlsz, amikor halk kopogás hallatszik az ajtó felől.\n\n– Szabad! – kiáltja Aldor.\n\nAz ajtó kitárul, és Elena hercegnő lép be a szobába. Úgy tűnik, időközben átöltözött. Korábbi utazóruháját egy elegáns, aranyszálakkal hímzett, tűzpiros ruhára cserélte. Hullámos barna haja lágyan omlik a vállára, nyakában finoman megcsillan egy arany ékszer.\n\nEgy pillanatra még a korsóról is megfeledkezel.\n\n– Meseszép…\n\nCsak akkor döbbensz rá, hogy hangosan is kimondtad, amit gondoltál, amikor Elena meglepetten rád pillant.\n\nA hercegnő arca enyhén elpirul, ajkán pedig bájos mosoly jelenik meg.\n\nAldor szórakozottan néz hol rád, hol a hercegnőre, majd széles mosollyal belekortyol a sörébe.",
+        "hu": "Éppen a korsódért nyúlsz, amikor halk kopogás hallatszik az ajtó felől.\n\n– Szabad! – kiáltja Aldor.\n\nAz ajtó kitárul, és Elena hercegnő lép be a szobába. Úgy tűnik, időközben átöltözött. Korábbi utazóruháját egy elegáns, aranyszálakkal hímzett, tűzpiros ruhára cserélte. Hullámos barna haja lágyan omlik a vállára, nyakában finoman megcsillan egy aranyékszer.\n\nEgy pillanatra még a korsóról is megfeledkezel.\n\n– Meseszép…\n\nCsak akkor döbbensz rá, hogy hangosan is kimondtad, amit gondoltál, amikor Elena meglepetten rád pillant.\n\nA hercegnő arca enyhén elpirul, ajkán pedig bájos mosoly jelenik meg.\n\nAldor szórakozottan néz hol rád, hol a hercegnőre, majd széles mosollyal belekortyol a sörébe.",
         "en": "You are just reaching for your tankard when a soft knock comes from the door.\n\n“Come in!” Aldor calls.\n\nThe door opens wide and Princess Elena steps into the room. She appears to have changed in the meantime. Her traveling clothes have been replaced by an elegant, fiery-red dress embroidered with gold thread. Her wavy brown hair falls softly over her shoulders, and a piece of gold jewelry gleams gently at her neck.\n\nFor a moment, you even forget about your tankard.\n\n“Absolutely beautiful…”\n\nOnly when Elena looks at you in surprise do you realize that you have spoken your thoughts aloud.\n\nThe princess's cheeks color slightly, and a charming smile appears on her lips.\n\nAldor looks from you to the princess in amusement, then takes a sip of his ale with a broad grin."
       },
       "choices": [
